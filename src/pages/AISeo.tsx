@@ -95,14 +95,25 @@ export default function AISeo() {
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Dominate Search Rankings</h2>
-          <Link
-            to="/booking"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all"
-          >
-            Book Free SEO Audit
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+          <h2 className="text-3xl font-bold mb-4">Dominate Your Target Population Across Google &amp; AI Search</h2>
+          <p className="text-white/65 mb-8 max-w-2xl mx-auto">
+            We come to you, engineer full AEO/GEO pipelines for your exact target audience, and train your staff until your team owns search visibility like Gold.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/offer?offer=audit_99"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all"
+            >
+              Lock $99 Audit + 48h Prototype
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              to="/booking?service=free_ai_consultation"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/10 transition-all"
+            >
+              Book Free 15-Min Triage
+            </Link>
+          </div>
         </div>
       </section>
     </div>

@@ -29,8 +29,9 @@ export default function Simulation() {
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white">
       <SEO
-        title="AI Simulation — Test Strategies Before You Spend"
-        description="Run thousands of business simulations to find the optimal strategy before committing real resources."
+        title="AI Operational Simulation — Save Money & Scale Until Gold | AI Dynamic Pro"
+        description="Model staffing, pricing, and target-market workflows before deploying capital—built and trained hands-on with your team."
+        canonical="https://www.aidynamic.pro/simulation"
       />
 
       {/* Navigation */}
@@ -89,12 +90,15 @@ export default function Simulation() {
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Test Before You Invest</h2>
+          <h2 className="text-3xl font-bold mb-4">Eliminate Guesswork &amp; Train Your Team Until Gold</h2>
+          <p className="text-white/65 mb-8 max-w-2xl mx-auto">
+            Start with our $99 60-minute workflow audit + 48-hour live prototype ($2,500+/mo documented savings guarantee or $0).
+          </p>
           <Link
-            to="/booking"
+            to="/offer?offer=audit_99"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition-all"
           >
-            Book Free Simulation Demo
+            Lock $99 Audit + 48h Prototype
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>

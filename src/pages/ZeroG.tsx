@@ -29,8 +29,9 @@ export default function ZeroG() {
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white">
       <SEO
-        title="Zero-G Platform — Business Simulation Engine"
-        description="Simulate business scenarios in zero-gravity environments. Test strategies before you spend."
+        title="Zero-G Business Simulation — Built & Trained Until Gold | AI Dynamic Pro"
+        description="Stress-test pricing, operations, and target-population reach before spending capital—engineered and trained side-by-side with your team."
+        canonical="https://www.aidynamic.pro/zero-g"
       />
 
       {/* Navigation */}
@@ -83,12 +84,15 @@ export default function ZeroG() {
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Simulate Before You Spend</h2>
+          <h2 className="text-3xl font-bold mb-4">Simulate Your Operation — Then Build Until Gold</h2>
+          <p className="text-white/65 mb-8 max-w-2xl mx-auto">
+            We analyze your costs &amp; target population, build your custom decision models, and stay training your staff until everyone uses them effortlessly.
+          </p>
           <Link
-            to="/booking"
+            to="/offer?offer=audit_99"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-orange-600 text-white font-semibold hover:bg-orange-700 transition-all"
           >
-            Book Free Demo
+            Lock $99 Audit + 48h Prototype
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>

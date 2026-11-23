@@ -225,11 +225,11 @@ export default function Projects() {
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white mb-4 leading-tight">
-                Applied AI Systems & Venture Showcase
+                Custom AI Apps &amp; Production Systems — Built Until You Are Gold
               </h1>
 
               <p className="text-base sm:text-lg text-luxury-silver/80 leading-relaxed mb-6">
-                Technical architectures engineered by AI Dynamic Pro. Explore real system pipelines across computer vision, digital health, sports science, voice telephony, and high-scale data intelligence.
+                Explore {PROJECTS.length} architectures engineered by AI Dynamic Pro. We come directly to you, analyze your workflows and target population, custom-build apps like these around your operation, cut payroll waste, and stay training your staff until everyone masters it.
               </p>
 
               {/* Status Transparency & Legend Toggle */}

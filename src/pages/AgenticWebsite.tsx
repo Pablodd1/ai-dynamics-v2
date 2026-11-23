@@ -20,8 +20,9 @@ export default function AgenticWebsite() {
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white">
       <SEO
-        title="Agentic Websites — Self-Optimizing Web Presence"
-        description="Websites that learn from visitors and auto-optimize for conversions without human intervention."
+        title="Agentic Websites — Built & Staff-Trained Until You Are Gold | AI Dynamic Pro"
+        description="Custom self-optimizing agentic websites engineered around your target population—with hands-on team training until your staff masters every conversion workflow."
+        canonical="https://www.aidynamic.pro/agentic-website"
       />
 
       {/* Navigation */}
@@ -141,17 +142,25 @@ export default function AgenticWebsite() {
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready for a Self-Optimizing Website?</h2>
-          <p className="text-white/60 mb-8 max-w-2xl mx-auto">
-            Book a free consultation and see how agentic technology can transform your web presence.
+          <h2 className="text-3xl font-bold mb-4">We Build Your Agentic App &amp; Train Your Team Until Gold</h2>
+          <p className="text-white/65 mb-8 max-w-2xl mx-auto">
+            We analyze your target population, build your custom self-optimizing platform, and stay beside your team until everyone runs it cold. Start with our $99 Audit + 48h Prototype or a free 15-minute triage call.
           </p>
-          <Link
-            to="/booking"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 transition-all"
-          >
-            Book Free Consultation
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/offer?offer=audit_99"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 transition-all"
+            >
+              Lock $99 Audit + 48h Prototype
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              to="/booking?service=free_ai_consultation"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/10 transition-all"
+            >
+              Book Free 15-Min Triage
+            </Link>
+          </div>
         </div>
       </section>
     </div>

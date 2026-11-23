@@ -143,10 +143,10 @@ export default function Blog() {
             AI Dynamic Knowledge Hub
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold font-serif mb-6 leading-tight">
-            Latest Insights from the <span className="text-luxury-gold">Automation Lab</span>
+            Playbooks From Embedded <span className="text-luxury-gold">AI Builders</span>
           </h1>
           <p className="text-lg sm:text-xl text-luxury-silver max-w-2xl mx-auto leading-relaxed">
-            Real workflows, real numbers, and tested playbooks for businesses in Miami and across North America. No fluff.
+            How we embed inside clinics, law firms, and service businesses—building custom apps, serving target populations faster, cutting waste, and training staff until they are Gold.
           </p>
 
           {/* Category Filter Pills */}

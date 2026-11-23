@@ -24,134 +24,134 @@ const steps = [
   {
     id: 'consultation',
     number: '00',
-    title: 'Free Consultation',
-    subtitle: 'Let\'s Talk First',
+    title: 'We Come To You (Triage & Audit)',
+    subtitle: 'Embedded Day 1',
     icon: MessageCircle,
     color: 'from-luxury-gold/30 to-amber-600/30',
     borderColor: 'border-luxury-gold/40',
     glowColor: 'shadow-luxury-gold/20',
     accentColor: '#c9a96e',
     description:
-      'Every engagement starts with a free consultation. We discuss your challenges, goals, and how AI automation can transform your operations.',
+      'We come straight to your operation (on-site in South Florida or live embedded). Start with a free 15-minute triage call or lock in our $99 60-minute deep audit to dissect your real bottlenecks and target population.',
     details: [
-      '30-minute strategy call',
-      'Business challenge assessment',
-      'AI automation opportunity mapping',
-      'Custom roadmap preview',
-      'No commitment required',
+      'Free 15-minute workflow triage or $99 60-min deep audit',
+      'On-site / live workflow & payroll bottleneck dissection',
+      'Target population intake & conversion gap analysis',
+      '$2,500+/mo documented savings guarantee (or pay $0)',
+      '100% of $99 credited toward your build or bootcamp',
     ],
-    stats: { label: 'Consultation', value: 'Free' },
+    stats: { label: 'Entry Option', value: '$99 / Free 15m' },
     iconBg: 'bg-luxury-gold/20',
   },
   {
     id: 'audit',
     number: '01',
-    title: 'AI Readiness Audit',
-    subtitle: 'First Audit',
+    title: '48-Hour Working App Prototype',
+    subtitle: 'Prove It Before You Commit',
     icon: Search,
     color: 'from-violet-500/30 to-purple-600/30',
     borderColor: 'border-violet-500/40',
     glowColor: 'shadow-violet-500/20',
     accentColor: '#8b5cf6',
     description:
-      'We begin with a comprehensive assessment of your current operations, identifying where AI automation can deliver immediate impact.',
+      'No slide decks or empty promises. Within 48 hours of analyzing your operation, our developers engineer a working custom AI or app prototype around your slowest bottleneck so you see it run live.',
     details: [
-      'Process mapping & workflow analysis',
-      'Data infrastructure evaluation',
-      'AI automation opportunity scoring',
-      'Feasibility & risk assessment',
-      'Integration readiness check',
+      'Working custom prototype built in 48 hours',
+      'Tailored to how you serve your target population',
+      'Live voice, WhatsApp, vision, or back-office demo',
+      'Data security & HIPAA/compliance architecture check',
+      'Exact fixed-scope timeline & ROI projection',
     ],
-    stats: { label: 'Audit Duration', value: '3-5 Days' },
+    stats: { label: 'Prototype Delivery', value: '48 Hours' },
     iconBg: 'bg-violet-500/20',
   },
   {
     id: 'implementation',
     number: '02',
-    title: 'AI Implementation',
-    subtitle: 'Solutions Deployed',
+    title: 'Custom App & 24/7 AI Build',
+    subtitle: 'Engineered In Code',
     icon: Cpu,
     color: 'from-cyan-500/30 to-blue-600/30',
     borderColor: 'border-cyan-500/40',
     glowColor: 'shadow-cyan-500/20',
     accentColor: '#06b6d4',
     description:
-      'We build and deploy custom AI solutions tailored to your specific workflows. Minimal disruption, maximum impact.',
+      'We build custom full-stack applications, 24/7 bilingual EN/ES voice & WhatsApp receptionists, private RAG, and computer vision wired directly into your CRM, EHR, or ERP ($997 turnkey or $297/mo managed).',
     details: [
-      'Custom AI automation development',
-      'Integration with existing tools',
-      'API connections & automation',
-      'Real-time data pipelines',
-      'Security & compliance setup',
+      'Custom web/mobile apps built around your team',
+      'Ring-1 EN/ES voice & WhatsApp intake 24/7',
+      'Direct CRM, EHR, calendar & billing integration',
+      'Zero-data-retention private AI pipelines',
+      'Production launch in 7–14 days',
     ],
-    stats: { label: 'Typical Timeline', value: '2-4 Weeks' },
+    stats: { label: 'Turnkey Launch', value: '7–14 Days' },
     iconBg: 'bg-cyan-500/20',
   },
   {
     id: 'roi',
     number: '03',
-    title: 'Savings & ROI Analysis',
-    subtitle: 'Cost Analysis',
+    title: 'Cut Waste & Serve Better',
+    subtitle: 'Efficiency + Target Reach',
     icon: TrendingUp,
     color: 'from-emerald-500/30 to-green-600/30',
     borderColor: 'border-emerald-500/40',
     glowColor: 'shadow-emerald-500/20',
     accentColor: '#10b981',
     description:
-      'We quantify the financial impact with detailed cost savings analysis, ROI projections, and performance dashboards for AI automation investments.',
+      'Every app and workflow we deploy does two jobs simultaneously: cuts manual payroll overhead and makes your company faster, sharper, and far more effective to your target population.',
     details: [
-      'Cost-benefit analysis',
-      'ROI projection modeling',
-      'Efficiency gain metrics',
-      'Performance dashboards',
-      'Monthly savings reports',
+      'Eliminate 40–60% of repetitive manual admin',
+      'Zero missed lunch-hour or after-hours inquiries',
+      '3-second bilingual response to your target audience',
+      'Real-time ROI & recovered-lead telemetry',
+      'Scale volume without adding payroll bloat',
     ],
-    stats: { label: 'Avg. Client Savings', value: '40-60%' },
+    stats: { label: 'Admin Overhead Cut', value: '40–60%' },
     iconBg: 'bg-emerald-500/20',
   },
   {
     id: 'staff-training',
     number: '04',
-    title: 'Staff Training',
-    subtitle: 'The Foundation',
+    title: 'Hands-On Staff AI Bootcamp',
+    subtitle: '1 Employee = 5x Output',
     icon: Users,
     color: 'from-amber-500/30 to-orange-600/30',
     borderColor: 'border-amber-500/40',
     glowColor: 'shadow-amber-500/20',
     accentColor: '#f59e0b',
     description:
-      'Your team is the key to success. We provide hands-on training to ensure everyone is confident and empowered with the new AI tools.',
+      'Software fails when teams are left guessing. In our $497 Staff AI Bootcamp (or included with Enterprise builds), we train up to 15 staff shoulder-to-shoulder in English & Spanish on role-specific SOPs.',
     details: [
-      'Role-based training sessions',
-      'Hands-on workshops',
-      'Documentation & guides',
-      'Q&A and support sessions',
-      'Certification program',
+      'On-site in South Florida or live interactive bootcamp',
+      'Role-by-role SOPs for front desk, ops, sales & billing',
+      'Bilingual English & Spanish hands-on drills',
+      'Safe AI data-privacy & accuracy guardrails',
+      '1 AI-trained employee produces the output of 5',
     ],
-    stats: { label: 'Training Hours', value: '10-20 hrs' },
+    stats: { label: 'Team Bootcamp', value: '$497 (Up to 15)' },
     iconBg: 'bg-amber-500/20',
     featured: true,
   },
   {
     id: 'use-case-training',
     number: '05',
-    title: 'Use Case Training',
-    subtitle: 'Advanced Application',
+    title: 'We Stay Until You Are Gold',
+    subtitle: 'Zero Drop-And-Run',
     icon: Target,
     color: 'from-rose-500/30 to-pink-600/30',
     borderColor: 'border-rose-500/40',
     glowColor: 'shadow-rose-500/20',
     accentColor: '#f43f5e',
     description:
-      'We train your team on specific AI automation use cases for your industry — ensuring they know exactly how to leverage advanced systems for daily operations.',
+      'Here is our ironclad difference: we do not leave until you and every single staff member know how to do it, use it confidently every day, and your operation runs like Gold.',
     details: [
-      'Industry-specific use cases',
-      'Advanced prompt engineering',
-      'Workflow optimization',
-      'Troubleshooting & debugging',
-      'Continuous learning plans',
+      'Side-by-side live adoption until every person masters it',
+      'Real-world call, intake & app stress-testing with staff',
+      'Custom quick-reference playbooks for new hires',
+      '30-day included engineering tuning & support',
+      'Sign-off only when you and your team are Gold',
     ],
-    stats: { label: 'Use Cases Covered', value: '15+' },
+    stats: { label: 'Sign-Off Standard', value: '100% Mastery' },
     iconBg: 'bg-rose-500/20',
   },
 ]
@@ -208,8 +208,8 @@ export default function OurProcess() {
   return (
     <div className="min-h-screen bg-dark text-white overflow-x-hidden">
       <SEO
-        title="Our Process & AI Engineering Methodology | AI Dynamic Pro"
-        description="Our proven 5-stage AI engineering process: Free Discovery Consultation, Workflow Architecture, Model Training & Integration, Live Deployment, and 24/7 Monitored Evolution."
+        title="Our Embedded Process · Built & Trained Until You Are Gold | AI Dynamic Pro"
+        description="We come to you, analyze your workflows and target population, ship a 48-hour custom AI prototype, build your custom apps, cut waste, and stay training your staff until everyone masters it and you are Gold."
         canonical="https://www.aidynamic.pro/process"
       />
       <Navigation />
@@ -231,17 +231,16 @@ export default function OurProcess() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-luxury-gold/30 bg-luxury-gold/5 text-luxury-gold text-xs uppercase tracking-[0.2em] font-medium mb-8">
               <Workflow className="w-4 h-4" />
-              How We Work
+              Embedded AI Developers &amp; Consultants
             </span>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 font-serif">
-              <span className="text-white">Our </span>
-              <span className="gradient-text">Process</span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 font-serif">
+              <span className="text-white">We Come To You. </span>
+              <span className="gradient-text">Until You Are Gold.</span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-luxury-silver max-w-3xl mx-auto leading-relaxed">
-              From first audit to fully trained team — experience how we transform
-              your business with AI, step by step.
+            <p className="text-lg md:text-2xl text-luxury-silver max-w-3xl mx-auto leading-relaxed">
+              We analyze your operation, understand your target population, build custom apps, save you money, and train your staff—never leaving until you and your team master every tool.
             </p>
           </motion.div>
 
@@ -639,26 +638,25 @@ export default function OurProcess() {
                 <div className="relative">
                   <Brain className="w-12 h-12 text-luxury-gold mx-auto mb-6" />
                   <h2 className="text-3xl md:text-4xl font-bold font-serif text-white mb-4">
-                    Ready to Transform Your Business?
+                    Ready To Turn Your Operation To Gold?
                   </h2>
                   <p className="text-lg text-luxury-silver max-w-2xl mx-auto mb-8">
-                    Let's start with a free AI readiness audit. No commitment, just insights
-                    into how AI can work for your specific industry and workflows.
+                    Start with a free 15-minute triage call or lock in our $99 60-minute workflow audit + 48-hour custom prototype ($2,500+/mo documented savings guarantee or you pay $0).
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a
-                      href="/#contact"
+                      href="/offer?offer=audit_99"
                       className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-luxury-gold text-dark font-semibold hover:bg-luxury-gold-light transition-all hover:shadow-xl hover:shadow-luxury-gold/20"
                     >
                       <Search className="w-5 h-5" />
-                      Book Free Audit
+                      Lock $99 Audit + 48h Prototype
                     </a>
                     <a
-                      href="/"
+                      href="/booking?service=free_ai_consultation"
                       className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/5 transition-all"
                     >
                       <GraduationCap className="w-5 h-5" />
-                      Back to Home
+                      Book Free 15-Min Triage Call
                     </a>
                   </div>
                 </div>

@@ -6,33 +6,33 @@ import SEO from '../components/SEO'
 const founders = [
   {
     name: 'Jasmel Acosta',
-    role: 'Founder & CEO',
-    bio: 'Serial entrepreneur with 15+ years building tech solutions for healthcare and small businesses. Founded AI Dynamics to bridge cutting-edge AI with real-world business results.',
+    role: 'Founder & Applied AI Systems Architect',
+    bio: '15+ years building mission-critical healthcare and business software. Founded AI Dynamic Pro around one relentless standard: we come directly to your company, analyze your real workflows & target population, build custom apps that cut waste, and stay training your staff until everyone runs it cold and you are Gold.',
     image: '/founder-3d.jpg',
     linkedin: 'https://www.linkedin.com/in/ai-dynamic-75983a407/',
     email: 'jasmel@aidynamic.pro',
-    specialties: ['AI Strategy', 'Healthcare Tech', 'Business Automation'],
-    stats: { projects: '150+', experience: '15+ yrs', revenue: '$2M+' }
+    specialties: ['Embedded AI Apps', 'Healthcare & Voice AI', 'On-Site Staff Mastery'],
+    stats: { projects: '50+', experience: '15+ yrs', revenue: '$2M+' }
   },
   {
     name: 'Juan Diaz',
-    role: 'Co-Founder & CTO',
-    bio: 'Technical architect and strategic leader with deep expertise in logistics, construction, and business development. Co-founder of Building Innovation. Leads the engineering team building intelligent automation solutions.',
+    role: 'Co-Founder & Chief Technology Officer',
+    bio: 'Systems architect and full-stack AI lead with deep expertise across construction, logistics, computer vision, and enterprise operations. Co-founder of Building Innovation—architects custom production apps and trains client teams side-by-side until 100% operational adoption.',
     image: '/juan-diaz.jpg',
     linkedin: 'https://www.linkedin.com/in/ai-dynamic-75983a407/',
     email: 'jasmel@aidynamic.pro',
-    specialties: ['Machine Learning', 'System Architecture', 'Business Strategy'],
-    stats: { projects: '80+', experience: '10+ yrs', companies: '2' }
+    specialties: ['Custom App Engineering', 'Computer Vision & RAG', 'Workflow Architecture'],
+    stats: { projects: '50+', experience: '10+ yrs', companies: '2' }
   }
 ];
 
 const companies = [
   {
-    name: 'AI Dynamics Pro',
-    description: 'AI automation and digital transformation for businesses of all sizes.',
+    name: 'AI Dynamic Pro',
+    description: 'Embedded AI developers & consultants—we come to you, build custom apps, cut waste, and train your staff until you are Gold.',
     icon: Globe,
     color: 'from-cyan-500 to-blue-600',
-    url: 'https://aidynamic.pro',
+    url: 'https://www.aidynamic.pro',
   },
   {
     name: 'Medical Billing Miami Beach',
@@ -150,8 +150,9 @@ export default function Founders() {
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
       <SEO
-        title="Our Founders — AI Dynamics Pro"
-        description="Meet Jasmel Acosta and Juan, founders of AI Dynamics Pro — building AI-powered solutions for business growth."
+        title="Founders — Embedded AI Developers & Consultants | AI Dynamic Pro"
+        description="Meet Jasmel Acosta and Juan Diaz, founders of AI Dynamic Pro in Miami—hands-on AI developers who embed inside your company, build custom apps, and train your staff until you are Gold."
+        canonical="https://www.aidynamic.pro/founders"
       />
 
       {/* 3D Neural Network Background */}
@@ -192,14 +193,13 @@ export default function Founders() {
             Meet the Founders
           </div>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 text-white">
-            The Minds Behind{' '}
-            <span className="text-purple-400">AI Dynamics</span>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 text-white">
+            Aggressive Builders Who Stay{' '}
+            <span className="text-purple-400">Until You Are Gold.</span>
           </h1>
 
-          <p className="text-xl text-white/60 mb-12 max-w-3xl mx-auto">
-            Two founders, one vision: making AI work for real businesses. 
-            No buzzwords, just results.
+          <p className="text-xl text-white/70 mb-12 max-w-3xl mx-auto">
+            We don&apos;t drop software logins and vanish. We come to you, understand your operation &amp; target population, build custom apps, save you money, and train your staff until everyone runs it cold.
           </p>
         </div>
       </section>
@@ -343,19 +343,26 @@ export default function Founders() {
       <section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-white">
-            Ready to{' '}
-            <span className="text-purple-400">Transform Your Business?</span>
+            Ready For Us To Build &amp; Train{' '}
+            <span className="text-purple-400">Until You Are Gold?</span>
           </h2>
-          <p className="text-white/50 mb-10 max-w-2xl mx-auto">
-            Book a free consultation and discover how AI can automate your workflows,
-            reduce costs, and accelerate growth.
+          <p className="text-white/65 mb-10 max-w-2xl mx-auto">
+            Start with a free 15-minute triage call or lock in our $99 60-minute workflow audit + 48-hour custom app prototype ($2,500+/mo savings guarantee or $0).
           </p>
-          <Link
-            to="/booking"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 transition-all"
-          >
-            Book Free Consultation
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/offer?offer=audit_99"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 transition-all"
+            >
+              Lock $99 Audit + 48h Prototype
+            </Link>
+            <Link
+              to="/booking?service=free_ai_consultation"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/10 transition-all"
+            >
+              Book Free 15-Min Triage
+            </Link>
+          </div>
         </div>
       </section>
     </div>

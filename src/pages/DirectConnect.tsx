@@ -343,7 +343,7 @@ export default function DirectConnect() {
               Connect with Jasmel Acosta
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-              No 10-field intake forms. Pick whichever takes you 10 seconds.
+              We come to you, build your custom AI apps &amp; train your staff until you are Gold. Pick 10-second option below:
             </p>
           </div>
 

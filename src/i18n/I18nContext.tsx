@@ -157,10 +157,10 @@ const translations: Record<Language, Translations> = {
     // Contact Section
     contact: {
       badge: 'Get In Touch',
-      title1: 'Ready to Transform',
-      title2: 'Your Business?',
-      subtitle: "Let's discuss how AI Dynamics can help you achieve your goals. Book a free consultation with our AI experts.",
-      infoTitle: 'Contact Information',
+      title1: 'We Come To You.',
+      title2: 'Until You Are Gold.',
+      subtitle: "We analyze your operation, understand your target population, build custom apps, cut payroll waste, and train your staff—and we don't leave until you and your team run it cold.",
+      infoTitle: 'Direct Executive Line',
       email: 'Email',
       phone: 'Phone',
       location: 'Location',
@@ -184,7 +184,7 @@ const translations: Record<Language, Translations> = {
     },
     // Footer
     footer: {
-      description: 'Transforming businesses with cutting-edge AI solutions. We build intelligent systems that drive growth and innovation.',
+      description: 'Aggressive embedded AI developers & consultants in Miami. We come to you, analyze your workflows, build custom apps, cut waste, and train your staff—never leaving until your team masters it and you are Gold.',
       services: 'Services',
       company: 'Company',
       resources: 'Resources',
@@ -347,10 +347,10 @@ const translations: Record<Language, Translations> = {
     // Contact Section
     contact: {
       badge: 'Contáctanos',
-      title1: '¿Listo para Transformar',
-      title2: 'tu Negocio?',
-      subtitle: 'Hablemos de cómo AI Dynamics puede ayudarte a alcanzar tus objetivos. Reserva una consulta gratuita con nuestros expertos en IA.',
-      infoTitle: 'Información de Contacto',
+      title1: 'Vamos a Tu Empresa.',
+      title2: 'Hasta Que Seas Oro.',
+      subtitle: 'Analizamos tu operación y público objetivo, creamos apps a medida, reducimos costos y entrenamos a tu personal—no nos vamos hasta que todo tu equipo lo domine.',
+      infoTitle: 'Línea Ejecutiva Directa',
       email: 'Correo',
       phone: 'Teléfono',
       location: 'Ubicación',
@@ -374,7 +374,7 @@ const translations: Record<Language, Translations> = {
     },
     // Footer
     footer: {
-      description: 'Transformando negocios con soluciones de IA de vanguardia. Construimos sistemas inteligentes que impulsan el crecimiento y la innovación.',
+      description: 'Desarrolladores y consultores de IA en terreno: vamos a tu empresa, creamos tus apps a medida, ahorramos costos y entrenamos a tu personal hasta que todo tu equipo lo domine.',
       services: 'Servicios',
       company: 'Empresa',
       resources: 'Recursos',
@@ -630,6 +630,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useI18n() {
   const context = useContext(I18nContext)
   if (context === undefined) {

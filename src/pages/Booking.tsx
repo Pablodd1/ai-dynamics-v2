@@ -293,8 +293,10 @@ const Booking = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-4xl font-bold text-white mb-2 font-serif text-center">Book Your AI Consultation</h1>
-          <p className="text-luxury-silver text-center mb-6">Available Monday–Friday, 10:00 AM – 5:00 PM EST</p>
+          <h1 className="text-4xl font-bold text-white mb-2 font-serif text-center">Book Your Embedded AI Session</h1>
+          <p className="text-luxury-silver text-center mb-6">
+            Available Monday–Friday, 10:00 AM – 5:00 PM EST · We Come To You, Build Custom Apps &amp; Train Your Staff Until Gold
+          </p>
 
           {/* Direct Miami Line & WhatsApp Callout */}
           <div className="mb-10 p-4 rounded-xl border border-luxury-gold/30 bg-gradient-to-r from-luxury-gold/15 via-luxury-gold/5 to-transparent flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-lg">

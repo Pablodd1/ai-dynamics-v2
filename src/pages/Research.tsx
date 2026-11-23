@@ -29,8 +29,9 @@ export default function Research() {
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white">
       <SEO
-        title="AI Research — Know Your Customer Better"
-        description="Deep learning models analyze customer behavior, sentiment, and purchasing patterns."
+        title="Target Population & AI Intent Research — Built Until Gold | AI Dynamic Pro"
+        description="Understand your target population deeply, build custom conversion apps, and train your staff until your outreach runs like Gold."
+        canonical="https://www.aidynamic.pro/research"
       />
 
       {/* Navigation */}
@@ -83,12 +84,15 @@ export default function Research() {
       {/* CTA */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Understand Your Market</h2>
+          <h2 className="text-3xl font-bold mb-4">Understand Your Target Population &amp; Win Faster</h2>
+          <p className="text-white/65 mb-8 max-w-2xl mx-auto">
+            We come to you, map your target audience intent, build custom intake &amp; outreach apps, and train your staff until everyone masters it.
+          </p>
           <Link
-            to="/booking"
+            to="/offer?offer=audit_99"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-pink-600 text-white font-semibold hover:bg-pink-700 transition-all"
           >
-            Book Free Research Consultation
+            Lock $99 Audit + 48h Prototype
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
