@@ -6,6 +6,7 @@ import {
   LogOut, ChevronRight, Loader2, Briefcase, Clock, CheckCircle2
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import SEO from '../../components/SEO'
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
@@ -40,6 +41,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-dark flex">
+      <SEO title="Client Dashboard | AI Dynamic Pro" noindex />
       {/* Sidebar */}
       <aside className="w-64 bg-dark-50/50 border-r border-white/10 hidden lg:flex flex-col">
         <div className="p-6">

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -15,8 +16,22 @@ const defaultDescription = "Miami-based AI Consulting, $99 Workflow Audits, Cust
 
 const defaultOgImage = "https://www.aidynamic.pro/og-image.jpg"
 
+const HREFLANG_ALTERNATES: { hreflang: string; href: string }[] = [
+  { hreflang: 'en', href: 'https://www.aidynamic.pro/' },
+  { hreflang: 'en-US', href: 'https://www.aidynamic.pro/' },
+  { hreflang: 'es', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-419', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-CL', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-CO', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-PE', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-AR', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-MX', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'es-VE', href: 'https://www.aidynamic.pro/latam' },
+  { hreflang: 'x-default', href: 'https://www.aidynamic.pro/' },
+]
+
 export function SEO({
-  title = "AI Consulting, Workflow Automation & Staff Training | AI Dynamic Pro | Miami",
+  title = "Embedded AI Developers & Consultants · Built & Staff-Trained Until Gold | AI Dynamic Pro",
   description = defaultDescription,
   ogImage = defaultOgImage,
   ogType = "website",
@@ -25,7 +40,9 @@ export function SEO({
   schema
 }: SEOProps) {
   const location = useLocation()
-  const url = `https://www.aidynamic.pro${location.pathname}`
+  const normalizedPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '')
+  const url = `https://www.aidynamic.pro${normalizedPath}`
+  const resolvedCanonical = canonical || url
 
   useEffect(() => {
     document.title = title
@@ -35,8 +52,8 @@ export function SEO({
       'keywords': 'AI consulting Miami, business workflow audit, enterprise staff AI training, AI automation, small business automation, workflow automation, business process automation, AI for healthcare, AI for legal, AI for real estate, AI for construction, 24/7 bilingual AI receptionist, AI Dynamic Pro, Jasmel Acosta',
       'author': 'AI Dynamic Pro',
       'robots': noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-      'googlebot': 'index, follow',
-      'bingbot': 'index, follow',
+      'googlebot': noindex ? 'noindex, nofollow' : 'index, follow',
+      'bingbot': noindex ? 'noindex, nofollow' : 'index, follow',
       'viewport': 'width=device-width, initial-scale=1.0',
       'theme-color': '#0a0a0f',
       'format-detection': 'telephone=no',
@@ -45,31 +62,24 @@ export function SEO({
       'og:title': title,
       'og:description': description,
       'og:type': ogType,
-      'og:url': canonical || url,
+      'og:url': resolvedCanonical,
       'og:image': ogImage,
       'og:image:width': '1200',
       'og:image:height': '630',
       'og:image:alt': title,
       'og:site_name': 'AI Dynamic Pro',
-      'og:locale': 'en_US',
-      'og:locale:alternate': 'es_ES',
+      'og:locale': normalizedPath === '/latam' ? 'es_ES' : 'en_US',
+      'og:locale:alternate': normalizedPath === '/latam' ? 'en_US' : 'es_ES',
 
       // Twitter/X
       'twitter:card': 'summary_large_image',
+      'twitter:url': resolvedCanonical,
       'twitter:site': '@aidynamicpro',
       'twitter:creator': '@jasmelacosta',
       'twitter:title': title,
       'twitter:description': description,
       'twitter:image': ogImage,
       'twitter:image:alt': title,
-
-      // AI SEO / LLM discoverability
-      'ai-content-type': 'enterprise-ai-consulting-agency',
-      'ai-purpose': 'AI consulting, $99 business workflow audits, custom enterprise automation, 24/7 bilingual voice receptionists, and corporate staff AI training across all industries',
-      'ai-target-audience': 'small-to-medium businesses, mid-market enterprises, healthcare clinics, law firms, real estate brokerages, construction & AEC firms, logistics operators',
-      'ai-service-category': 'ai-consulting, workflow-auditing, enterprise-automation, corporate-staff-ai-training, voice-ai-receptionists',
-      'ai-region': 'Miami-Dade, South Florida, United States, LATAM',
-      'ai-language': 'en, es',
 
       // Apple / iOS
       'apple-mobile-web-app-capable': 'yes',
@@ -94,7 +104,7 @@ export function SEO({
           document.head.appendChild(meta)
         }
       } else {
-        meta = document.querySelector(`meta[name="${name}"]`)
+        meta = document.querySelector(`meta[name="${name}"], meta[property="${name}"]`)
         if (!meta) {
           meta = document.createElement('meta')
           meta.setAttribute('name', name)
@@ -104,14 +114,30 @@ export function SEO({
       meta.setAttribute('content', content)
     }
 
-    // Update canonical link
+    // Update or remove canonical link (never place a canonical on 404/noindex pages unless explicit)
     let linkCanonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
-    if (!linkCanonical) {
-      linkCanonical = document.createElement('link')
-      linkCanonical.setAttribute('rel', 'canonical')
-      document.head.appendChild(linkCanonical)
+    if (noindex && !canonical) {
+      linkCanonical?.remove()
+    } else {
+      if (!linkCanonical) {
+        linkCanonical = document.createElement('link')
+        linkCanonical.setAttribute('rel', 'canonical')
+        document.head.appendChild(linkCanonical)
+      }
+      linkCanonical.setAttribute('href', resolvedCanonical)
     }
-    linkCanonical.setAttribute('href', canonical || url)
+
+    // Keep hreflang alternates strictly on localized pair routes ('/' <-> '/latam')
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove())
+    if (!noindex && (normalizedPath === '/' || normalizedPath === '/latam')) {
+      for (const alt of HREFLANG_ALTERNATES) {
+        const linkAlt = document.createElement('link')
+        linkAlt.setAttribute('rel', 'alternate')
+        linkAlt.setAttribute('hreflang', alt.hreflang)
+        linkAlt.setAttribute('href', alt.href)
+        document.head.appendChild(linkAlt)
+      }
+    }
 
     // Add JSON-LD schema
     if (schema) {
@@ -129,7 +155,7 @@ export function SEO({
       // Cleanup only our dynamically added tags on unmount
       document.querySelectorAll('meta[data-dynamic="seo"]').forEach(el => el.remove())
     }
-  }, [title, description, ogImage, ogType, canonical, noindex, schema, url])
+  }, [title, description, ogImage, ogType, canonical, noindex, schema, normalizedPath, resolvedCanonical])
 
   return null
 }

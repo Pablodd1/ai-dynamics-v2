@@ -8,6 +8,7 @@ import {
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
+import SEO from '../../components/SEO'
 
 export default function Profile() {
   const { user, profile, isLoading, signOut, refreshProfile } = useAuth()
@@ -32,6 +33,7 @@ export default function Profile() {
 
   useEffect(() => {
     if (profile) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setForm({
         fullName: profile.full_name || '',
         phone: profile.phone || '',
@@ -84,6 +86,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-dark py-12 px-4">
+      <SEO title="Account Settings | AI Dynamic Pro" noindex />
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
       </div>

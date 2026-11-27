@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Mail, User, Phone, Building2, ArrowLeft, Loader2, Sparkles, CheckCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import SEO from '../../components/SEO'
 
 export default function Signup() {
   const { signInWithOtp } = useAuth()
@@ -52,6 +53,7 @@ export default function Signup() {
 
   return (
     <div className="min-h-screen bg-dark flex items-center justify-center px-4 py-12">
+      <SEO title="Create Client Account | AI Dynamic Pro" noindex />
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-luxury-gold/5 rounded-full blur-3xl" />

@@ -1,36 +1,59 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /profile
+Disallow: /login
+Disallow: /signup
+Disallow: /success
+Disallow: /hero-lab
 
 # Explicitly allow AI Search & Answer Engines (AEO / GEO / LLMO)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /api/
+Disallow: /admin
 
 Sitemap: https://www.aidynamic.pro/sitemap.xml
 # LLMs & Generative AI Knowledge Index: https://www.aidynamic.pro/llms.txt
