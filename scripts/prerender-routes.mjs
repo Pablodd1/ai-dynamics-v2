@@ -508,7 +508,10 @@ function renderRouteHtml(baseHtml, route) {
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLdBlock)
 
   // Replace #root static fallback HTML with route-specific semantic markup
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/, `${buildFallbackBody(route)}\n    `)
+  html = html.replace(
+    /<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>|<script type="module")/,
+    `${buildFallbackBody(route)}\n  `
+  )
 
   return html
 }
