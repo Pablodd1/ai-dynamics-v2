@@ -65,7 +65,7 @@ const HERO_CONCEPTS: HeroConceptMeta[] = [
         headlineTop: 'Architect Your',
         headlineAccent: 'Autonomous Company.',
         subtitle:
-          'Crystallized sovereign software deployed in 5–10 days with a $2,500+/mo payroll savings guarantee.',
+          'Crystallized sovereign software deployed in 5–10 days with a $999+/mo payroll savings guarantee.',
       },
     ],
   },
@@ -164,7 +164,7 @@ const HERO_CONCEPTS: HeroConceptMeta[] = [
       'Ultra-clean full-stack AI platforms and natural human-grade voice intelligence tailored around your exact operation.',
     primaryCta: 'Claim 48-Hour Prototype',
     secondaryCta: 'Hear Live Voice AI',
-    metrics: ['$2,500+/mo Guarantee', 'EN / ES Native Voice', '5–10 Day Delivery'],
+    metrics: ['$999+/mo Guarantee', 'EN / ES Native Voice', '5–10 Day Delivery'],
   },
   {
     id: 4,

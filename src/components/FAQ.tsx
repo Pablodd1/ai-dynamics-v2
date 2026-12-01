@@ -12,7 +12,7 @@ const FAQ = () => {
     },
     {
       question: 'How much does it cost to start, and what are the options?',
-      answer: 'Option 1 ($99 Workflow Audit + Free 48h Prototype): zero-risk guarantee to uncover $2,500+/mo in savings or pay $0, credited 100% toward your build. Option 2 ($497 Staff AI Bootcamp): we train up to 15 staff shoulder-to-shoulder until everyone knows it. Option 3 ($997 Turnkey Custom App & 24/7 AI Agent or $297/mo). Option 4 ($4,900–$15,000 Full Enterprise AI Takeover).',
+      answer: 'Option 1 ($99 Workflow Audit + Free 48h Prototype): zero-risk guarantee to uncover $999+/mo in savings or pay $0, credited 100% toward your build. Option 2 ($497 Staff AI Bootcamp): we train up to 15 staff shoulder-to-shoulder until everyone knows it. Option 3 ($997 Turnkey Custom App & 24/7 AI Agent or $297/mo). Option 4 ($4,900–$15,000 Full Enterprise AI Takeover).',
     },
     {
       question: 'How fast do you analyze, build, and launch custom apps?',

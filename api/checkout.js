@@ -26,8 +26,8 @@ export const OFFER_CATALOG = {
     title: '48-Hour AI Workflow Audit + Live Prototype',
     titleEs: 'Auditoría IA 48h + Prototipo en Vivo',
     bookingService: 'Automation Blueprint',
-    guarantee: 'Guaranteed $2,500+/mo in documented savings or 100% refunded ($0 cost)',
-    guaranteeEs: 'Garantía: encontramos $2,500+ USD/mes en ahorros o devolvemos el 100%',
+    guarantee: 'Guaranteed $999+/mo in documented savings or 100% refunded ($0 cost)',
+    guaranteeEs: 'Garantía: encontramos $999+ USD/mes en ahorros o devolvemos el 100%',
   },
   training_497: {
     id: 'training_497',
@@ -134,8 +134,8 @@ export const OFFER_CATALOG = {
     title: 'LATAM SME AI Audit + Live Spanish Team Bootcamp',
     titleEs: 'Auditoría + Bootcamp IA PyME LATAM (Hasta 15 Personas)',
     bookingService: 'AI Strategy Session',
-    guarantee: 'Encontramos $1,500+ USD/mes en ahorro o devolvemos el 100%',
-    guaranteeEs: 'Encontramos $1,500+ USD/mes en ahorro o devolvemos el 100%',
+    guarantee: 'Encontramos $999+ USD/mes en ahorro o devolvemos el 100%',
+    guaranteeEs: 'Encontramos $999+ USD/mes en ahorro o devolvemos el 100%',
   },
 }
 

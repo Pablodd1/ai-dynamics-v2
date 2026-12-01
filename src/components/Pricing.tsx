@@ -22,13 +22,13 @@ const Pricing = () => {
       isPopular: false,
       cta: 'Book $99 Audit (or Free 15m Call)',
       ctaAction: '/booking',
-      subGuarantee: '$0 Risk Guarantee: Pay $0 unless we uncover $2,500+/mo ($30k/yr) in payroll savings',
+      subGuarantee: '$0 Risk Guarantee: Pay $0 unless we uncover $999+/mo ($12K/yr) in payroll savings',
       features: [
         'Department-by-department workflow & payroll review',
         'Identify 3+ manual tasks/roles to automate this week',
         'Includes Free 48-Hour Live AI Voice/Workflow Prototype',
         '100% of $99 credited toward any build or training',
-        'Guaranteed $2,500+/mo in found savings or you pay $0',
+        'Guaranteed $999+/mo in found savings or you pay $0',
       ],
     },
     {
@@ -188,7 +188,7 @@ const Pricing = () => {
       isPopular: false,
       cta: 'Agendar Auditoría + Bootcamp ($199)',
       ctaAction: '/connect?mode=virtual&segment=latam_bootcamp_199',
-      subGuarantee: 'Garantía: encontramos $1,500+ USD/mes en ahorro o devolvemos el 100%',
+      subGuarantee: 'Garantía: encontramos $999+ USD/mes en ahorro o devolvemos el 100%',
       features: [
         'Auditoría de procesos (60 min) + Prototipo IA funcional en 48 horas',
         'Bootcamp práctico en español en vivo (hasta 15 colaboradores)',
@@ -272,7 +272,7 @@ const Pricing = () => {
           <p className="text-base sm:text-xl text-luxury-silver max-w-3xl mx-auto mb-7">
             {regionMode === 'us' ? (
               <>
-                Start with a <strong className="text-white">$99 On-Site / Workflow Audit + 48-Hour App Prototype</strong> (guaranteed to uncover <strong className="text-emerald-400">$2,500+/mo in payroll savings</strong> or pay $0) — we analyze, build, implement, and train your staff until you are Gold.
+                Start with a <strong className="text-white">$99 On-Site / Workflow Audit + 48-Hour App Prototype</strong> (guaranteed to uncover <strong className="text-emerald-400">$999+/mo in payroll savings</strong> or pay $0) — we analyze, build, implement, and train your staff until you are Gold.
               </>
             ) : (
               <>

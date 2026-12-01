@@ -98,8 +98,8 @@ const CAMPAIGNS = {
     description: 'YC 5-sentence <80-word 1:1 cold email for South Florida CEOs & owners (pain-point opener + $99 48-hr prototype proof + 1 easy reply ask).',
     getLines: ({ comp }) => ({
       hookLine: `Saw ${comp} in Miami and noticed how fast local callers hang up when phones hit voicemail at lunch or after 5:30pm.`,
-      plainPitchAndProof: `I'm an AI engineer in Brickell—we build custom bilingual voice &amp; workflow agents in 48 hours, with 21 live systems cutting $2,500+/mo in manual admin across Miami firms.`,
-      valueLine: `Our $99 60-minute audit comes with a working prototype built around ${comp} (full refund on the spot if it doesn't prove $2,500+/mo saved).`,
+      plainPitchAndProof: `I'm an AI engineer in Brickell—we build custom bilingual voice &amp; workflow agents in 48 hours, with 21 live systems cutting $999+/mo in manual admin across Miami firms.`,
+      valueLine: `Our $99 60-minute audit comes with a working prototype built around ${comp} (full refund on the spot if it doesn't prove $999+/mo saved).`,
       easyAsk: `Worth sending a 60-second demo customized for ${comp}, or should I pass?`,
     }),
   }),
@@ -119,7 +119,7 @@ const CAMPAIGNS = {
     getLines: ({ comp }) => ({
       hookLine: `Noticed ${comp} serves Miami patients where 38% of lunch and after-5pm new-patient calls book elsewhere if they hit voicemail.`,
       plainPitchAndProof: `We build Ring-1 English/Spanish AI receptionists and pre-claim scrubbers here in Brickell—already running across clinical workflows to cut evening charting and front-desk hold times.`,
-      valueLine: `For a flat $99 audit, we mystery-test your call flow and build a working 48-hour prototype for ${comp}—or refund the $99 immediately if it doesn't map $2,500+/mo in recovered bookings.`,
+      valueLine: `For a flat $99 audit, we mystery-test your call flow and build a working 48-hour prototype for ${comp}—or refund the $99 immediately if it doesn't map $999+/mo in recovered bookings.`,
       easyAsk: `Open to a 60-second audio sample of how it answers for ${comp} (or our 1-page Miami Clinic Missed-Call PDF)?`,
     }),
   }),
@@ -138,7 +138,7 @@ const CAMPAIGNS = {
     getLines: ({ comp }) => ({
       hookLine: `Saw ${comp}'s work in South Florida—most crews I meet lose good bids when jobsite calls go unanswered for an hour or estimates take days.`,
       plainPitchAndProof: `I'm a Brickell AI developer building 24/7 English/Spanish call &amp; WhatsApp coordinators plus smartphone photo-to-quote tools for local trades.`,
-      valueLine: `For $99, I'll build a working 48-hour prototype around ${comp}'s exact intake and quote flow ($0 if it doesn't save $2,500+/mo in estimator hours).`,
+      valueLine: `For $99, I'll build a working 48-hour prototype around ${comp}'s exact intake and quote flow ($0 if it doesn't save $999+/mo in estimator hours).`,
       easyAsk: `Want me to reply with a 60-second sample built for ${comp}?`,
     }),
   }),
@@ -158,7 +158,7 @@ const CAMPAIGNS = {
     getLines: ({ comp }) => ({
       hookLine: `78% of South Florida legal inquiries and property buyers sign with whoever answers first, especially after 6pm.`,
       plainPitchAndProof: `At AI Dynamic Pro in Brickell, we build 3-second bilingual intake agents (phone, WhatsApp, IG) and private-cloud contract screeners that save paralegals 15+ hours a week.`,
-      valueLine: `We start with a $99 60-minute audit and hand you a live 48-hour prototype for ${comp}—100% refunded if it doesn't prove $2,500+/mo in value.`,
+      valueLine: `We start with a $99 60-minute audit and hand you a live 48-hour prototype for ${comp}—100% refunded if it doesn't prove $999+/mo in value.`,
       easyAsk: `Worth a quick "yes" so I can send a 60-second intake demo for ${comp} (or our 1-page SFL Legal Intake PDF)?`,
     }),
   }),
@@ -197,7 +197,7 @@ const CAMPAIGNS = {
     getLines: ({ comp }) => ({
       hookLine: `Reaching out because ${comp} backs applied AI founders building revenue-generating vertical software across the Americas.`,
       plainPitchAndProof: `AI Dynamic Pro builds bilingual (EN/ES) voice receptionists and workflow automation for healthcare, legal, and spatial design—21 production systems live today, expanding from Miami into LATAM SaaS ($29–$69/mo).`,
-      valueLine: `Customers recover $2,500+/mo in missed calls and manual admin within 48 hours of onboarding.`,
+      valueLine: `Customers recover $999+/mo in missed calls and manual admin within 48 hours of onboarding.`,
       easyAsk: `Open to a 3-slide brief or a 10-minute intro next week?`,
     }),
   }),
@@ -300,11 +300,11 @@ const GOOGLE_BUSINESS_POSTS = [
   {
     id: 'gbp_post_1_audit_offer',
     type: 'OFFER POST (CODE: SCALE99)',
-    title: '$99 CEO AI Audit + Free 48-Hr Custom Prototype (Save $2,500+/mo or Pay $0)',
+    title: '$99 CEO AI Audit + Free 48-Hr Custom Prototype (Save $999+/mo or Pay $0)',
     ctaButton: 'Book Online',
     ctaUrl: 'https://www.aidynamic.pro/booking?utm_source=google_business&utm_medium=gbp_offer&utm_campaign=scale99',
     imageUrl: 'https://www.aidynamic.pro/social/vision-deck/vision_slide_06.png',
-    content: `FOR MIAMI & SOUTH FLORIDA CEOS & BUSINESS OWNERS: Stop overpaying for slow manual work and missed calls.\n\nAs hands-on AI Developers & Creators, we come directly into your business, show you how to make your company faster and more profitable, build custom AI applications around your workflow in 48 hours, and stay with your staff to train them until 1 employee produces the output of 5.\n\nWHAT YOU GET FOR $99 (USE CODE SCALE99):\n01. 60-Min On-Site or Executive Department Efficiency Audit.\n02. Free 48-Hour Live Custom AI Prototype built for your exact business.\n03. $2,500+/Month ($30,000/yr) Savings Guarantee — or you pay $0.\n\nEN ESPAÑOL: Vamos a tu empresa en Miami y el Sur de la Florida, creamos tu prototipo de Inteligencia Artificial en 48 horas y entrenamos a tu personal paso a paso para reducir costos y multiplicar tu productividad (1 empleado = 5).`,
+    content: `FOR MIAMI & SOUTH FLORIDA CEOS & BUSINESS OWNERS: Stop overpaying for slow manual work and missed calls.\n\nAs hands-on AI Developers & Creators, we come directly into your business, show you how to make your company faster and more profitable, build custom AI applications around your workflow in 48 hours, and stay with your staff to train them until 1 employee produces the output of 5.\n\nWHAT YOU GET FOR $99 (USE CODE SCALE99):\n01. 60-Min On-Site or Executive Department Efficiency Audit.\n02. Free 48-Hour Live Custom AI Prototype built for your exact business.\n03. $999+/Month ($12,000/yr) Savings Guarantee — or you pay $0.\n\nEN ESPAÑOL: Vamos a tu empresa en Miami y el Sur de la Florida, creamos tu prototipo de Inteligencia Artificial en 48 horas y entrenamos a tu personal paso a paso para reducir costos y multiplicar tu productividad (1 empleado = 5).`,
   },
   {
     id: 'gbp_post_2_ceo_vision',

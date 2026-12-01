@@ -45,7 +45,7 @@ At AI Dynamic Pro, we do not sell generic software subscriptions. As hands-on AI
 03 / AUTONOMOUS REVOPS & VOICE (JAss) — 3-second Ring-1 bilingual voice and sub-minute multi-channel CRM conversion ($997 Turnkey / $297/mo).
 04 / PRIVATE RAG & DEAL INTELLIGENCE — Sovereign legal contract screening, escrow deadline telemetry, and vector real estate deal matching.
 05 / BIOMECHANICS & AGENTIC WEB — 33-joint markerless kinematics, daily biometric adaptation, and self-learning Agentic Websites built for LLM Answer Engines.
-06 / ON-SITE WORKFORCE MULTIPLICATION — $99 60-Min Department Efficiency Audit + Free 48-Hr Prototype (guaranteed to uncover $2,500+/mo in savings or you pay $0) + $497 Corporate Staff Bootcamp.
+06 / ON-SITE WORKFORCE MULTIPLICATION — $99 60-Min Department Efficiency Audit + Free 48-Hr Prototype (guaranteed to uncover $999+/mo in savings or you pay $0) + $497 Corporate Staff Bootcamp.
 
 Comment "SCALE" or schedule your $99 Audit / 48-Hour Prototype directly at https://www.aidynamic.pro/booking
 Direct Executive Line: +1 (786) 643-2099`,
@@ -118,9 +118,9 @@ Direct Executive Line: +1 (786) 643-2099`,
         sectorHeader: 'ARCHITECTURE 06 OF 06 • WORKFORCE MULTIPLICATION',
         title: '48-Hr Build & Staff Bootcamp',
         description:
-          'We build a working AI prototype in 48 hours—guaranteed to uncover $2,500+/month ($30K/yr) in savings or you pay $0—and stay on-site training your staff so 1 employee equals 5.',
+          'We build a working AI prototype in 48 hours—guaranteed to uncover $999+/month ($12K/yr) in savings or you pay $0—and stay on-site training your staff so 1 employee equals 5.',
         roiMetric: '$99 60-MIN AUDIT • $497 CORPORATE BOOTCAMP (1 STAFF = 5X)',
-        setupPills: ['48-HOUR LIVE PROTOTYPE', '$30,000/YR GUARANTEE', 'ON-SITE TEAM TRAINING'],
+        setupPills: ['48-HOUR LIVE PROTOTYPE', '$12,000/YR GUARANTEE', 'ON-SITE TEAM TRAINING'],
       },
       {
         id: 's7_cta',
@@ -130,13 +130,13 @@ Direct Executive Line: +1 (786) 643-2099`,
         sectorHeader: 'EXECUTIVE DECISION PROTOCOL',
         title: 'Comment "SCALE"',
         description:
-          'We will walk into your company, engineer a live 48-hour AI prototype guaranteed to save $2,500+/month—or you pay $0—and train your staff.',
+          'We will walk into your company, engineer a live 48-hour AI prototype guaranteed to save $999+/month—or you pay $0—and train your staff.',
         roiMetric: 'AIDYNAMIC.PRO/BOOKING • +1 (786) 643-2099',
         setupPills: ['AIDYNAMIC.PRO/BOOKING', '+1 (786) 643-2099'],
         isCtaSlide: true,
         ctaKeyword: '"SCALE"',
         ctaSubtext:
-          'We will engineer a live 48-hour AI prototype for your company—guaranteed to uncover $2,500+/mo in savings or you pay $0—and train your team.',
+          'We will engineer a live 48-hour AI prototype for your company—guaranteed to uncover $999+/mo in savings or you pay $0—and train your team.',
       },
     ],
   },
@@ -432,7 +432,7 @@ export function renderVisionGlassSlideToCanvas(
     wrapCanvasText(
       ctx,
       slide.ctaSubtext ||
-        'We will engineer a live 48-hour AI prototype for your company—guaranteed to uncover $2,500+/mo in savings or you pay $0—and train your team.',
+        'We will engineer a live 48-hour AI prototype for your company—guaranteed to uncover $999+/mo in savings or you pay $0—and train your team.',
       W / 2,
       boxY + boxH + 74,
       cardW - 150,

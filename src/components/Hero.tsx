@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ExternalLink, Play, ShieldCheck, Volume2 } from 'lucide-react'
+import { ArrowRight, ExternalLink, Mail, Phone, PhoneCall, Play, ShieldCheck, Volume2 } from 'lucide-react'
 import { AnalyticsEvents } from '../lib/analytics'
 import { PendulumHero } from './PendulumHero'
 
@@ -18,11 +18,11 @@ const SERVICE_OPTIONS: HeroServiceOption[] = [
   {
     id: 'audit_99',
     num: '01',
-    shortTitle: 'On-Site / Workflow Audit + 48h App Prototype',
+    shortTitle: '$99 On-Site Office / HQ Visit + 48h Prototype',
     price: '$99',
     detail:
-      'We come to you (or meet live), dissect bottlenecks, map how to reach your target population better, and ship a working custom AI prototype in 48h. Save $2,500+/mo or pay $0.',
-    ctaLabel: 'Lock $99 Audit + 48h Prototype',
+      'We come directly to your office or headquarters (or start with a free phone call), dissect bottlenecks, map how to reach your target population better, and ship a working custom AI prototype in 48h. Save $999+/mo documented or pay $0.',
+    ctaLabel: 'Book $99 Office / HQ Visit',
     ctaHref: '/offer?offer=audit_99',
   },
   {
@@ -161,11 +161,20 @@ export default function Hero() {
 
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           <Link
+            to="/booking?service=free_ai_consultation"
+            onClick={() => AnalyticsEvents.clickBooking('Free Phone Consultation', 'hero_free_call')}
+            className="px-4 sm:px-5 py-2.5 rounded-full bg-[#07070c]/92 border border-[#c9a96e]/70 text-[#f7e7ce] font-bold text-xs sm:text-sm tracking-wide inline-flex items-center gap-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] hover:bg-[#07070c] transition-all whitespace-nowrap"
+          >
+            <Phone className="w-3.5 h-3.5 text-[#c9a96e] shrink-0" />
+            <span>Free Phone Call</span>
+          </Link>
+
+          <Link
             to="/offer?offer=audit_99"
-            onClick={() => AnalyticsEvents.clickBooking('Lock $99 Audit + 48h Prototype', 'hero_primary')}
+            onClick={() => AnalyticsEvents.clickBooking('$99 On-Site Office Visit + 48h Prototype', 'hero_primary')}
             className="px-4 sm:px-5 py-2.5 rounded-full bg-[#c9a96e] text-[#050507] font-bold text-xs sm:text-sm tracking-wide inline-flex items-center gap-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] hover:bg-[#d8bc85] transition-all whitespace-nowrap"
           >
-            <span>$99 Audit + 48h Prototype</span>
+            <span>$99 Office / HQ Visit + 48h Prototype</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
 
@@ -202,23 +211,27 @@ export default function Hero() {
         </div>
       </PendulumHero>
 
-      {/* Transparent 4-Tier Service Selector & Live Proof Strip — Unified Pendulum Gold (#c9a96e) */}
+      {/* Transparent 4-Tier Service Selector & Direct Connect Bar — Unified Pendulum Gold (#c9a96e) */}
       <div
         id="services"
         className="relative z-10 border-y border-[#07070c]/20 bg-[#c9a96e] text-[#07070c] py-8 sm:py-10 px-5 sm:px-8"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
-            <div>
-              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#07070c]/80 mb-1">
-                Service Options · We Come To You, Build Your App &amp; Train Staff Until Gold
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+            <div className="max-w-3xl">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#07070c]/75 mb-1.5">
+                Free Phone Consultation · Or $99 On-Site Office / HQ Visit
               </div>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#07070c]">
-                Pick Your Entry Point — <span className="italic underline decoration-[#07070c]/40 underline-offset-4">$2,500+/mo Documented Savings Guarantee or $0</span>
+              <h2 className="text-2xl sm:text-3xl font-sans font-extrabold tracking-tight text-[#07070c] leading-tight">
+                Start Free by Phone — or Bring Us to Your Office for $99
               </h2>
+              <p className="text-sm text-[#07070c]/85 mt-1.5 leading-relaxed">
+                Every $99 on-site office / HQ visit includes a 48-hour working prototype, backed by our{' '}
+                <strong className="font-bold text-[#07070c]">$999+/mo documented savings guarantee</strong> — or you pay $0.
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#07070c]/85">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#07070c]/85 shrink-0">
               <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[11px] text-[#07070c]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#07070c]" />
                 LIVE DEPLOYMENTS:
@@ -236,6 +249,43 @@ export default function Hero() {
                 </a>
               ))}
             </div>
+          </div>
+
+          {/* Direct Contact & Free Consultation Action Row */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-5">
+            <Link
+              to="/booking?service=free_ai_consultation"
+              onClick={() => AnalyticsEvents.clickBooking('Free Over-the-Phone Consultation', 'services_bar')}
+              className="px-4 py-2.5 rounded-xl bg-[#07070c] text-[#f7e7ce] font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-[#141420] transition-all shadow-md"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#c9a96e]" />
+              <span>Free Over-the-Phone Consultation</span>
+            </Link>
+
+            <Link
+              to="/connect?mode=call"
+              onClick={() => AnalyticsEvents.clickBooking('Call Me', 'services_bar')}
+              className="px-4 py-2.5 rounded-xl bg-[#07070c]/90 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-[#07070c] transition-all"
+            >
+              <PhoneCall className="w-3.5 h-3.5 text-[#c9a96e]" />
+              <span>Call Me</span>
+            </Link>
+
+            <a
+              href="tel:+17866432099"
+              className="px-4 py-2.5 rounded-xl border-2 border-[#07070c] bg-[#f7e7ce]/45 text-[#07070c] font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-[#f7e7ce]/75 transition-all"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>I&apos;ll Call You · (786) 643-2099</span>
+            </a>
+
+            <a
+              href="mailto:jasmel@aidynamic.pro"
+              className="px-4 py-2.5 rounded-xl border border-[#07070c]/40 bg-transparent text-[#07070c] font-semibold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-[#07070c]/10 transition-all"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Email Me · jasmel@aidynamic.pro</span>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">

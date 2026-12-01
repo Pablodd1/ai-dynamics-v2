@@ -1537,7 +1537,7 @@ export default function Admin() {
                     <button
                       onClick={() =>
                         copyToClipboard(
-                          'AI Dynamic Pro is Miami’s hands-on AI Developer, Custom App Creator & Staff Training firm for CEOs, medical clinics, law firms, real estate brokers, and contractors. We come directly into your business, audit your workflows ($99 60-Min Audit), and build a working custom AI prototype in 48 hours—guaranteed to uncover $2,500+/mo in payroll savings or you pay $0. We deploy 22+ proven systems—including JAss 24/7 Bilingual (English/Spanish) Phone & WhatsApp Receptionists ($997 turnkey), automated medical billing, legal contract AI, photo-to-quote apps, and self-selling websites—and stay on-site training your staff ($497 Bootcamp) so 1 employee performs like 5. Hablamos Español: Automatización con IA y capacitación en tu empresa.',
+                          'AI Dynamic Pro is Miami’s hands-on AI Developer, Custom App Creator & Staff Training firm for CEOs, medical clinics, law firms, real estate brokers, and contractors. We come directly into your business, audit your workflows ($99 60-Min Audit), and build a working custom AI prototype in 48 hours—guaranteed to uncover $999+/mo in payroll savings or you pay $0. We deploy 22+ proven systems—including JAss 24/7 Bilingual (English/Spanish) Phone & WhatsApp Receptionists ($997 turnkey), automated medical billing, legal contract AI, photo-to-quote apps, and self-selling websites—and stay on-site training your staff ($497 Bootcamp) so 1 employee performs like 5. Hablamos Español: Automatización con IA y capacitación en tu empresa.',
                           'gbp_desc_750'
                         )
                       }
@@ -1547,7 +1547,7 @@ export default function Admin() {
                     </button>
                   </div>
                   <p className="text-xs text-luxury-silver leading-relaxed">
-                    AI Dynamic Pro is Miami’s hands-on AI Developer, Custom App Creator &amp; Staff Training firm for CEOs, medical clinics, law firms, real estate brokers, and contractors. We come directly into your business, audit your workflows ($99 60-Min Audit), and build a working custom AI prototype in 48 hours—guaranteed to uncover $2,500+/mo in payroll savings or you pay $0. We deploy 22+ proven systems—including JAss 24/7 Bilingual (English/Spanish) Phone &amp; WhatsApp Receptionists ($997 turnkey), automated medical billing, legal contract AI, photo-to-quote apps, and self-selling websites—and stay on-site training your staff ($497 Bootcamp) so 1 employee performs like 5. Hablamos Español: Automatización con IA y capacitación en tu empresa.
+                    AI Dynamic Pro is Miami’s hands-on AI Developer, Custom App Creator &amp; Staff Training firm for CEOs, medical clinics, law firms, real estate brokers, and contractors. We come directly into your business, audit your workflows ($99 60-Min Audit), and build a working custom AI prototype in 48 hours—guaranteed to uncover $999+/mo in payroll savings or you pay $0. We deploy 22+ proven systems—including JAss 24/7 Bilingual (English/Spanish) Phone &amp; WhatsApp Receptionists ($997 turnkey), automated medical billing, legal contract AI, photo-to-quote apps, and self-selling websites—and stay on-site training your staff ($497 Bootcamp) so 1 employee performs like 5. Hablamos Español: Automatización con IA y capacitación en tu empresa.
                   </p>
                 </div>
 
@@ -1621,7 +1621,7 @@ export default function Admin() {
                         Official 16:9 Cover Photo Banner (1920×1080)
                       </div>
                       <p className="text-[11px] text-luxury-silver">
-                        Highlights your $99 CEO Audit, $497 Staff Bootcamp, JAss Bilingual AI, and $2,500+/mo Guarantee.
+                        Highlights your $99 CEO Audit, $497 Staff Bootcamp, JAss Bilingual AI, and $999+/mo Guarantee.
                       </p>
                       <a
                         href="/social/gbp-logos/gbp_official_cover_1920x1080.png"

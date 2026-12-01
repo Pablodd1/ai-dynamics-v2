@@ -22,8 +22,8 @@ export function ViralReferralBox({ referrerName = '', referrerEmail = '', isEs =
   )
 
   const shareText = isEs
-    ? `Te comparto mi pase VIP con AI Dynamic Pro: hacen tu Auditoría IA de 48h + prototipo funcional por $99 (garantizan $2,500+/mes en ahorro o devuelven el 100%). Usa mi enlace prioritario: ${referralUrl}`
-    : `Sharing my VIP partner link for AI Dynamic Pro: they run a 48-hour AI Workflow Audit + live prototype for $99 backed by a $2,500+/mo savings guarantee. Lock a priority slot here: ${referralUrl}`
+    ? `Te comparto mi pase VIP con AI Dynamic Pro: hacen tu Auditoría IA de 48h + prototipo funcional por $99 (garantizan $999+/mes en ahorro o devuelven el 100%). Usa mi enlace prioritario: ${referralUrl}`
+    : `Sharing my VIP partner link for AI Dynamic Pro: they run a 48-hour AI Workflow Audit + live prototype for $99 backed by a $999+/mo savings guarantee. Lock a priority slot here: ${referralUrl}`
 
   const handleCopy = async () => {
     try {

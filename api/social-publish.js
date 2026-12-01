@@ -28,7 +28,7 @@ At AI Dynamic Pro, we do not sell generic software subscriptions. As hands-on AI
 03 / AUTONOMOUS REVOPS & VOICE (JAss) — 3-second Ring-1 bilingual voice and sub-minute multi-channel CRM conversion ($997 Turnkey / $297/mo).
 04 / PRIVATE RAG & DEAL INTELLIGENCE — Sovereign legal contract screening, escrow deadline telemetry, and vector real estate deal matching.
 05 / BIOMECHANICS & AGENTIC WEB — 33-joint markerless kinematics, daily biometric adaptation, and self-learning Agentic Websites built for LLM Answer Engines.
-06 / ON-SITE WORKFORCE MULTIPLICATION — $99 60-Min Department Efficiency Audit + Free 48-Hr Prototype (guaranteed to uncover $2,500+/mo in savings or you pay $0) + $497 Corporate Staff Bootcamp.
+06 / ON-SITE WORKFORCE MULTIPLICATION — $99 60-Min Department Efficiency Audit + Free 48-Hr Prototype (guaranteed to uncover $999+/mo in savings or you pay $0) + $497 Corporate Staff Bootcamp.
 
 Comment "SCALE" or schedule your $99 Audit / 48-Hour Prototype directly at https://www.aidynamic.pro/booking
 Direct Executive Line: +1 (786) 643-2099`,
@@ -240,7 +240,7 @@ We did not sell them another software login that collects dust.
 
 Over 48 hours, we wired a custom bilingual AI intake workflow directly into their phone line and WhatsApp, then sat with their front desk for a half-day until that 3-hour-40-minute block dropped to 19 minutes.
 
-That is why we start every engagement the exact same way: a flat $99 60-minute workflow audit and a working 48-hour custom AI prototype built around your slowest bottleneck. If the prototype does not show a clear path to saving at least $2,500 a month in payroll and recovered leads, I refund the $99 on the spot.
+That is why we start every engagement the exact same way: a flat $99 60-minute workflow audit and a working 48-hour custom AI prototype built around your slowest bottleneck. If the prototype does not show a clear path to saving at least $999 a month in payroll and recovered leads, I refund the $99 on the spot.
 
 Which single task in your office still eats 2+ hours of manual copy-pasting every day?
 
@@ -250,7 +250,7 @@ P.S. Test our 10-second Direct Connect card (Call Me, Text Me, or Free 15-Min Vi
 Instead of pitching bloated software contracts, my team at AI Dynamic Pro comes into your business for a flat $99 60-minute workflow audit and builds a working custom AI prototype in 48 hours.
 
 Swipe through to see how we combine:
-• 48-Hour Custom AI Prototypes ($2,500+/mo savings guarantee or $0)
+• 48-Hour Custom AI Prototypes ($999+/mo savings guarantee or $0)
 • JAss 24/7 Bilingual (EN/ES) Voice & WhatsApp Receptionist ($997 turnkey)
 • Clinical, Legal, Real Estate & Contractor Vision Workflows
 • $497 Half-Day On-Site Staff AI Bootcamp (1 trained employee = 5)
@@ -265,7 +265,7 @@ Which bottleneck in your business would you automate first?
 Most Miami business owners are not short on demand—they are losing hours every day to manual data entry, slow estimate follow-ups, and after-hours voicemails.
 
 How our Direct Connect Hub works in 10 seconds:
-01. $99 60-Min Workflow Audit + Working 48-Hour Custom AI Prototype built for your company (save $2,500+/mo or pay $0).
+01. $99 60-Min Workflow Audit + Working 48-Hour Custom AI Prototype built for your company (save $999+/mo or pay $0).
 02. JAss 24/7 Bilingual (English & Español) Voice & WhatsApp Receptionist ($997 turnkey).
 03. $497 Half-Day On-Site Staff AI Bootcamp for up to 15 employees (1 trained employee = 5).
 
@@ -302,7 +302,7 @@ Here is what changes when we install our Clinical & Front-Desk AI inside your pr
 • Automated clinical notes and pre-submission claim scrubbing (-45% admin load)
 • On-site $497 staff training so your front desk and billers run 4x faster without burnout
 
-Start with our $99 60-Minute Practice Audit + Free 48-Hour Custom Prototype at aidynamic.pro/connect (guaranteed to uncover $2,500+/mo in savings or you pay $0).
+Start with our $99 60-Minute Practice Audit + Free 48-Hour Custom Prototype at aidynamic.pro/connect (guaranteed to uncover $999+/mo in savings or you pay $0).
 
 How does your practice handle calls when the front desk is tied up with a patient?
 
@@ -312,7 +312,7 @@ How does your practice handle calls when the front desk is tied up with a patien
 We build custom healthcare & front-desk AI around your practice in 48 hours and train your receptionists and billers on-site:
 01. 24/7 Bilingual (EN/ES) Ring-1 Patient Scheduling across Phone, SMS & WhatsApp.
 02. Instant Mobile Insurance Card Verification & Pre-Claim Scrubbing (-45% admin overhead).
-03. $99 60-Min Practice Audit + Working 48-Hour Prototype ($2,500+/mo savings guarantee or $0).
+03. $99 60-Min Practice Audit + Working 48-Hour Prototype ($999+/mo savings guarantee or $0).
 
 Click Book Below to connect with our Miami engineering team via Call, Text, or 15-Min Virtual Consult.`,
           },
@@ -648,7 +648,7 @@ We come directly into your business, audit your workflows ($99 60-Min Audit), bu
 01. 22+ Proven Systems for Medical & Dental Clinics, Law Firms, Real Estate Brokers, Contractors, and Retail.
 02. JAss 24/7 Bilingual (English/Spanish) AI Phone & WhatsApp Receptionist ($997 turnkey).
 03. On-Site Corporate Staff AI Bootcamp ($497 flat for up to 15 staff members).
-04. $2,500+/Month ($30,000/yr) Savings Guarantee — or you pay $0.
+04. $999+/Month ($12,000/yr) Savings Guarantee — or you pay $0.
 
 Hablamos Español: Automatización con IA, aplicaciones a medida y capacitación de personal en tu empresa en Miami y el Sur de la Florida.`,
           },
@@ -658,7 +658,7 @@ Hablamos Español: Automatización con IA, aplicaciones a medida y capacitación
             img: 'https://www.aidynamic.pro/social/gbp-logos/gbp_official_cover_1920x1080.png?v=bright3',
             btn: 'book',
             link: 'https://www.aidynamic.pro/booking?utm_source=google_business&utm_medium=gbp_official_cover',
-            txt: `WE COME INTO YOUR BUSINESS, BUILD CUSTOM AI IN 48 HOURS & TRAIN YOUR STAFF — Save $2,500+/Mo in Payroll & Time or You Pay $0.
+            txt: `WE COME INTO YOUR BUSINESS, BUILD CUSTOM AI IN 48 HOURS & TRAIN YOUR STAFF — Save $999+/Mo in Payroll & Time or You Pay $0.
 
 Why South Florida CEOs, Clinic Owners, Attorneys, Real Estate Brokers, and Contractors choose AI Dynamic Pro:
 
@@ -673,7 +673,7 @@ Click Book Below to claim your $99 Audit + Free 48-Hr Custom AI Prototype.`,
             googleType: 'offer',
             offerTitle: '$99 CEO AI Audit + Free 48-Hr Custom AI Prototype',
             offerCode: 'SCALE99',
-            offerTerms: 'Guaranteed to uncover at least $2,500/month ($30,000/yr) in payroll and time savings for your business or we refund your $99 immediately. Includes a working 48-hour AI prototype built for your company.',
+            offerTerms: 'Guaranteed to uncover at least $999/month ($12,000/yr) in payroll and time savings for your business or we refund your $99 immediately. Includes a working 48-hour AI prototype built for your company.',
             startDate: '2026-11-09T12:00:00Z',
             endDate: '2026-12-31T23:59:00Z',
             img: 'https://www.aidynamic.pro/social/vision-deck/vision_slide_06.png?v=bright3',
@@ -686,7 +686,7 @@ As hands-on AI Developers & Creators, we come directly into your business, show 
 WHAT YOU GET FOR $99 (USE CODE SCALE99):
 01. 60-Min On-Site or Executive Department Efficiency Audit.
 02. Free 48-Hour Live Custom AI Prototype built for your exact business.
-03. $2,500+/Month ($30,000/yr) Savings Guarantee — or you pay $0.
+03. $999+/Month ($12,000/yr) Savings Guarantee — or you pay $0.
 
 EN ESPAÑOL: Vamos a tu empresa en Miami y el Sur de la Florida, creamos tu prototipo de Inteligencia Artificial en 48 horas y entrenamos a tu personal paso a paso para reducir costos y multiplicar tu productividad (1 empleado = 5).`,
           },

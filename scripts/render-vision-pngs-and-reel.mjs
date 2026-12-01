@@ -362,7 +362,7 @@ function buildCoverPhotoHtml() {
   <div class="right-card">
     ${AI_LOGO_SVG(210)}
     <div class="right-tag">EXECUTIVE GUARANTEE</div>
-    <div class="right-guarantee">Save $2,500+/Mo in Payroll &amp; Time — Or You Pay $0.</div>
+    <div class="right-guarantee">Save $999+/Mo in Payroll &amp; Time — Or You Pay $0.</div>
     <div class="right-es">Hablamos Espa&ntilde;ol &bull; Automatizaci&oacute;n con IA y Capacitaci&oacute;n en tu Empresa</div>
   </div>
 </body>
@@ -471,8 +471,8 @@ const SLIDES = [
     sector: 'ON-SITE AUDIT, 48-HR PROTOTYPE & STAFF BOOTCAMP',
     metric: '$99 60-MIN AUDIT • $497 STAFF BOOTCAMP (1 EMPLOYEE = 5)',
     title: '48-Hr Build & Staff Training',
-    desc: 'We come to your business, build a working custom AI prototype in 48 hours—guaranteed to save $2,500+/month ($30K/yr) or you pay $0—and stay on-site training your staff until 1 employee equals 5.',
-    pills: ['48-HOUR LIVE PROTOTYPE', '$2,500+/MO GUARANTEE', 'ON-SITE TEAM BOOTCAMP'],
+    desc: 'We come to your business, build a working custom AI prototype in 48 hours—guaranteed to save $999+/month ($12K/yr) or you pay $0—and stay on-site training your staff until 1 employee equals 5.',
+    pills: ['48-HOUR LIVE PROTOTYPE', '$999+/MO GUARANTEE', 'ON-SITE TEAM BOOTCAMP'],
   },
   {
     step: 6,
@@ -483,7 +483,7 @@ const SLIDES = [
     bgFilter: 'brightness(0.96) contrast(1.06) saturate(1.16)',
     isCta: true,
     ctaWord: 'CODE: SCALE99',
-    ctaSub: 'We come into your business, build a working 48-hour AI prototype—guaranteed to uncover $2,500+/mo in payroll savings or you pay $0—and train your staff (English & Español).',
+    ctaSub: 'We come into your business, build a working 48-hour AI prototype—guaranteed to uncover $999+/mo in payroll savings or you pay $0—and train your staff (English & Español).',
   },
 ]
 

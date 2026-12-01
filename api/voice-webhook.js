@@ -81,7 +81,7 @@ export default async function handler(req, res) {
           packages: [
             {
               name: '$99 60-Min Workflow Audit + Free 48-Hr Custom AI Prototype',
-              price: '$99 flat (100% refunded if <$2,500/mo savings)',
+              price: '$99 flat (100% refunded if <$999/mo savings)',
               description: 'Full bottleneck map + working custom AI prototype in 48 hours',
             },
             {

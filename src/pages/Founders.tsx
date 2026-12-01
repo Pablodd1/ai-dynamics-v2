@@ -347,7 +347,7 @@ export default function Founders() {
             <span className="text-purple-400">Until You Are Gold?</span>
           </h2>
           <p className="text-white/65 mb-10 max-w-2xl mx-auto">
-            Start with a free 15-minute triage call or lock in our $99 60-minute workflow audit + 48-hour custom app prototype ($2,500+/mo savings guarantee or $0).
+            Start with a free 15-minute triage call or lock in our $99 60-minute workflow audit + 48-hour custom app prototype ($999+/mo savings guarantee or $0).
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link

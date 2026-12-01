@@ -447,7 +447,7 @@ export default function SystemArchitectureShowcase() {
                   Build Your Custom Web/Mobile App or 48-Hr AI Prototype
                 </h4>
                 <p className="text-xs text-luxury-silver leading-relaxed mb-4">
-                  Start with a flat <strong className="text-white">$99 60-Min Workflow Audit + Free 48-Hour Custom AI Prototype</strong> (guaranteed to uncover $2,500+/mo in savings or you pay $0), or launch a full custom application in 5 to 10 days.
+                  Start with a flat <strong className="text-white">$99 60-Min Workflow Audit + Free 48-Hour Custom AI Prototype</strong> (guaranteed to uncover $999+/mo in savings or you pay $0), or launch a full custom application in 5 to 10 days.
                 </p>
               </div>
 

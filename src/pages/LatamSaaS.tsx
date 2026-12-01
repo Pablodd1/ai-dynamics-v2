@@ -136,7 +136,7 @@ const LATAM_PLANS: LatamPlan[] = [
       'Auditoría ejecutiva de 60 min + Prototipo IA personalizado en 48 horas',
       'Taller práctico de medio día en español (hasta 15 integrantes del equipo)',
       'Flujos de trabajo IA listos para Administración, Ventas, Cobranzas y Operaciones',
-      'Garantía de ROI: identificamos $1,500+ USD/mes en ahorro operativo o te devolvemos el 100%',
+      'Garantía de ROI: identificamos $999+ USD/mes en ahorro operativo o te devolvemos el 100%',
       '100% del valor abonado se acredita si contratas una implementación llave en mano',
     ],
   },

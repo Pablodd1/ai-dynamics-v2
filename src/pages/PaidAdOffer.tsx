@@ -53,8 +53,8 @@ const OFFERS: OfferTier[] = [
     badgeEs: 'Inicio Más Rápido',
     titleEn: '48-Hour AI Workflow Audit + Live Prototype',
     titleEs: 'Auditoría IA 48h + Prototipo en Vivo',
-    guaranteeEn: 'Guaranteed $2,500+/mo in documented savings or 100% refunded.',
-    guaranteeEs: 'Garantizamos $2,500+/mes en ahorro documentado o devolvemos el 100%.',
+    guaranteeEn: 'Guaranteed $999+/mo in documented savings or 100% refunded.',
+    guaranteeEs: 'Garantizamos $999+/mes en ahorro documentado o devolvemos el 100%.',
     bulletsEn: [
       '60-min executive process & margin teardown with lead architects',
       'Live working AI prototype shipped within 48 hours of kickoff',
@@ -191,8 +191,8 @@ const OFFERS: OfferTier[] = [
     badgeEs: 'Auditoría + Bootcamp PyME',
     titleEn: 'LATAM SME AI Audit + Spanish Team Bootcamp',
     titleEs: 'Auditoría + Bootcamp IA PyME LATAM',
-    guaranteeEn: 'Uncover $1,500+/mo in LATAM operating savings or 100% refunded.',
-    guaranteeEs: 'Encontramos $1,500+ USD/mes en ahorro o devolvemos el 100%.',
+    guaranteeEn: 'Uncover $999+/mo in LATAM operating savings or 100% refunded.',
+    guaranteeEs: 'Encontramos $999+ USD/mes en ahorro o devolvemos el 100%.',
     bulletsEn: [
       '60-min executive operational audit + 48-hour working prototype',
       'Live Spanish workshop for up to 15 staff members',
@@ -914,8 +914,8 @@ export default function PaidAdOffer() {
               {
                 q: isEs ? '¿Qué cubre la garantía?' : 'How does the guarantee work?',
                 a: isEs
-                  ? 'Si no documentamos al menos $2,500 USD/mes ($1,500+ en LATAM) en ahorros reales de nómina o tiempo, devolvemos el 100%.'
-                  : 'If our audit fails to map at least $2,500+/mo in documented payroll or recovered-lead ROI, we refund 100% on the spot.',
+                  ? 'Si no documentamos al menos $999+ USD/mes en ahorros reales de nómina o tiempo, devolvemos el 100%.'
+                  : 'If our audit fails to map at least $999+/mo in documented payroll or recovered-lead ROI, we refund 100% on the spot.',
               },
               {
                 q: isEs ? '¿Mis datos entrenan modelos públicos?' : 'Is our data kept private?',

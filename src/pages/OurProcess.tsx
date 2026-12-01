@@ -37,7 +37,7 @@ const steps = [
       'Free 15-minute workflow triage or $99 60-min deep audit',
       'On-site / live workflow & payroll bottleneck dissection',
       'Target population intake & conversion gap analysis',
-      '$2,500+/mo documented savings guarantee (or pay $0)',
+      '$999+/mo documented savings guarantee (or pay $0)',
       '100% of $99 credited toward your build or bootcamp',
     ],
     stats: { label: 'Entry Option', value: '$99 / Free 15m' },
@@ -641,7 +641,7 @@ export default function OurProcess() {
                     Ready To Turn Your Operation To Gold?
                   </h2>
                   <p className="text-lg text-luxury-silver max-w-2xl mx-auto mb-8">
-                    Start with a free 15-minute triage call or lock in our $99 60-minute workflow audit + 48-hour custom prototype ($2,500+/mo documented savings guarantee or you pay $0).
+                    Start with a free 15-minute triage call or lock in our $99 60-minute workflow audit + 48-hour custom prototype ($999+/mo documented savings guarantee or you pay $0).
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a

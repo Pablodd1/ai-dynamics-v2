@@ -75,9 +75,9 @@ const EXECUTIVE_ARCHITECTURE_DECK: VisionArchitectureCard[] = [
     sectorTag: 'ARCHITECTURE 06 / 06 — WORKFORCE MULTIPLICATION',
     title: 'On-Site Corporate AI Bootcamp & 48-Hr Prototype',
     executiveThesis:
-      '83% of corporate AI fails because teams are handed software without training. We build a working prototype in 48 hours—guaranteed to uncover $2,500+/month in savings or you pay $0—and stay on-site training your staff so 1 employee produces the output of 5.',
+      '83% of corporate AI fails because teams are handed software without training. We build a working prototype in 48 hours—guaranteed to uncover $999+/month in savings or you pay $0—and stay on-site training your staff so 1 employee produces the output of 5.',
     financialImpact: '$99 Dept Audit • $497 Staff Bootcamp (1 Staff = 5x)',
-    architectureStack: ['48-Hour Live Prototype', '$2,500+/mo Guarantee', 'On-Site Staff Bootcamp'],
+    architectureStack: ['48-Hour Live Prototype', '$999+/mo Guarantee', 'On-Site Staff Bootcamp'],
     ctaKeyword: 'SCALE',
   },
 ]
@@ -256,7 +256,7 @@ export default function VisionGlassSystemsDeck() {
                           &ldquo;SCALE&rdquo;
                         </div>
                         <p className="text-base sm:text-lg font-serif text-white max-w-md mx-auto leading-relaxed mb-6">
-                          We engineer a live 48-hour AI prototype for your company—guaranteed to uncover $2,500+/month in savings or you pay $0—and stay to train your staff.
+                          We engineer a live 48-hour AI prototype for your company—guaranteed to uncover $999+/month in savings or you pay $0—and stay to train your staff.
                         </p>
                         <Link
                           to="/booking?utm_source=website&utm_medium=vision_architecture_deck&utm_campaign=ceo_decision"
@@ -297,7 +297,7 @@ export default function VisionGlassSystemsDeck() {
               </div>
               <div className="space-y-2 text-xs sm:text-sm text-luxury-silver leading-relaxed">
                 <p>
-                  <strong className="text-white font-mono">01 / AUDIT &amp; PROTOTYPE:</strong> We walk into your operation, audit your slowest department ($99), and build a working prototype in 48 hours—guaranteed to uncover <strong className="text-luxury-champagne">$2,500+/mo ($30K/yr)</strong> in savings or you pay $0.
+                  <strong className="text-white font-mono">01 / AUDIT &amp; PROTOTYPE:</strong> We walk into your operation, audit your slowest department ($99), and build a working prototype in 48 hours—guaranteed to uncover <strong className="text-luxury-champagne">$999+/mo ($12K/yr)</strong> in savings or you pay $0.
                 </p>
                 <p>
                   <strong className="text-white font-mono">02 / PROPRIETARY AI APPS:</strong> From Computer Vision and Clinical AI to 24/7 Bilingual Voice (JAss), we engineer custom software around your exact workflow.

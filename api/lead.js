@@ -111,7 +111,7 @@ export default async function handler(req, res) {
           utmCampaign: 'playbook_welcome_hub',
           openingPara1: `Here is your direct copy of our <strong><a href="https://www.aidynamic.pro/AI-Automation-Playbook-2026.pdf" style="color: #9a7b3e; text-decoration: underline;">2026 AI Automation Playbook (PDF)</a></strong>—no hoops, you can open or save it anytime.`,
           openingPara2: `Most business owners who grab the playbook are trying to fix one of two headaches: missed phone/WhatsApp inquiries or staff spending 15+ hours a week on repetitive admin. For a flat <strong>$99</strong>, my team runs a 60-minute workflow audit and builds a <strong>working custom AI prototype for your company in 48 hours</strong>.`,
-          closingPara1: `If the audit doesn't uncover at least <strong>$2,500/month ($30,000/year)</strong> in hard time and payroll savings, I refund your $99 on the spot. Pick whichever option above is easiest if you want us to map your workflow this week.`,
+          closingPara1: `If the audit doesn't uncover at least <strong>$999/month ($12,000/year)</strong> in hard time and payroll savings, I refund your $99 on the spot. Pick whichever option above is easiest if you want us to map your workflow this week.`,
         });
 
         await fetch('https://api.brevo.com/v3/smtp/email', {

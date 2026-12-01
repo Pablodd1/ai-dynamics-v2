@@ -92,7 +92,7 @@ export default function Simulation() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Eliminate Guesswork &amp; Train Your Team Until Gold</h2>
           <p className="text-white/65 mb-8 max-w-2xl mx-auto">
-            Start with our $99 60-minute workflow audit + 48-hour live prototype ($2,500+/mo documented savings guarantee or $0).
+            Start with our $99 60-minute workflow audit + 48-hour live prototype ($999+/mo documented savings guarantee or $0).
           </p>
           <Link
             to="/offer?offer=audit_99"

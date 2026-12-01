@@ -139,7 +139,7 @@ export default async function handler(req, res) {
           utmCampaign: 'contact_autoresponder_hub',
           openingPara1: `Got your note just now—thank you for reaching out to me at AI Dynamic Pro.`,
           openingPara2: `I personally review every inquiry that comes across my desk. If you don't want to wait on email tag—whether it's about our <strong>$99 60-minute workflow audit + free 48-hour custom AI prototype</strong>, 24/7 bilingual voice &amp; WhatsApp AI, or our <strong>$497 on-site staff bootcamp</strong>—use whichever option below is fastest for you right now:`,
-          closingPara1: `Every $99 workflow audit is backed by a straightforward guarantee: if we don't map at least <strong>$2,500/month ($30,000/year)</strong> in measurable time and payroll savings for ${company || 'your team'}, you pay $0.`,
+          closingPara1: `Every $99 workflow audit is backed by a straightforward guarantee: if we don't map at least <strong>$999/month ($12,000/year)</strong> in measurable time and payroll savings for ${company || 'your team'}, you pay $0.`,
         });
 
         await fetch('https://api.brevo.com/v3/smtp/email', {

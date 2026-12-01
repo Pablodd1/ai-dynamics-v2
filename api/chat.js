@@ -11,7 +11,7 @@ CORE SERVICES & 4-TIER COMPETITIVE PRICING:
 1. Executive AI Consultation & Efficiency Audit (Two-Speed Front Door):
    - Free 15-Minute Executive Triage Call OR $99 Full 60-Min Department AI Efficiency Audit (normally $500) at https://www.aidynamic.pro/booking
    - Includes a Free 48-Hour Live AI Voice/Workflow Prototype customized for their business.
-   - Zero-Risk Guarantee: Guaranteed to uncover at least $2,500+/month ($30,000/year) in manual payroll savings they can automate immediately, or they pay $0 (100% of the $99 is credited toward any solution or training).
+   - Zero-Risk Guarantee: Guaranteed to uncover at least $999+/month ($12,000/year) in manual payroll savings they can automate immediately, or they pay $0 (100% of the $99 is credited toward any solution or training).
 
 2. Corporate AI Staff Bootcamp ($497 Half-Day Team Workshop, normally $1,500):
    - Fast-entry team training for up to 15 staff members (on-site in South Florida or live virtual, English & Spanish).
@@ -88,12 +88,12 @@ function matchIntentAndStudioAudio(userText) {
   if (/\b(audit|consulting|consultoría|consultoria|auditoría|auditoria|99|\$99|bottleneck|cuello)\b/i.test(lower)) {
     return isSpanish
       ? {
-          text: '⚡ Puedes agendar una llamada ejecutiva de 15 min gratis o nuestra Auditoría Profunda de 60 min por $99 (incluye un prototipo IA en 48 horas). Garantizamos encontrar al menos $2,500+/mes en ahorros de nómina automatizables o pagas $0. Resérvala en https://www.aidynamic.pro/booking',
+          text: '⚡ Puedes agendar una llamada ejecutiva de 15 min gratis o nuestra Auditoría Profunda de 60 min por $99 (incluye un prototipo IA en 48 horas). Garantizamos encontrar al menos $999+/mes en ahorros de nómina automatizables o pagas $0. Resérvala en https://www.aidynamic.pro/booking',
           audioUrl: '/audio/sofia_audit_es.mp3',
           lang: 'es',
         }
       : {
-          text: '⚡ You can book a Free 15-Minute Executive Triage Call or our 60-minute $99 Efficiency Audit (which includes a Free 48-Hour Live AI Prototype). We guarantee to uncover at least $2,500+/month in payroll savings or you pay $0! Lock in your spot at https://www.aidynamic.pro/booking',
+          text: '⚡ You can book a Free 15-Minute Executive Triage Call or our 60-minute $99 Efficiency Audit (which includes a Free 48-Hour Live AI Prototype). We guarantee to uncover at least $999+/month in payroll savings or you pay $0! Lock in your spot at https://www.aidynamic.pro/booking',
           audioUrl: '/audio/sofia_audit_en.mp3',
           lang: 'en',
         };
@@ -103,12 +103,12 @@ function matchIntentAndStudioAudio(userText) {
   if (/\b(price|pricing|cost|how much|cuánto|cuanto|precio|cuesta|tarifa|planes)\b/i.test(lower)) {
     return isSpanish
       ? {
-          text: '💼 Tenemos 4 opciones claras: 1) Llamada de 15 min Gratis o Auditoría de $99 (garantía de ahorrar $2,500+/mes o pagas $0), 2) Bootcamp Corporativo de IA para tu personal por $497, 3) Solución IA o Agente 24/7 por $997 (o $297/mes), y 4) Transformación Empresarial desde $4,900. Agenda en https://www.aidynamic.pro/booking',
+          text: '💼 Tenemos 4 opciones claras: 1) Llamada de 15 min Gratis o Auditoría de $99 (garantía de ahorrar $999+/mes o pagas $0), 2) Bootcamp Corporativo de IA para tu personal por $497, 3) Solución IA o Agente 24/7 por $997 (o $297/mes), y 4) Transformación Empresarial desde $4,900. Agenda en https://www.aidynamic.pro/booking',
           audioUrl: '/audio/sofia_pricing_es.mp3',
           lang: 'es',
         }
       : {
-          text: "💼 We offer 4 transparent tiers: 1) Free 15-Min Triage Call or $99 Full Audit (guaranteed to find $2,500+/mo in payroll savings or $0), 2) $497 Corporate AI Staff Bootcamp, 3) $997 Turnkey AI Solution or $297/mo Managed Agent, and 4) Enterprise AI Transformation from $4,900+. Book at https://www.aidynamic.pro/booking",
+          text: "💼 We offer 4 transparent tiers: 1) Free 15-Min Triage Call or $99 Full Audit (guaranteed to find $999+/mo in payroll savings or $0), 2) $497 Corporate AI Staff Bootcamp, 3) $997 Turnkey AI Solution or $297/mo Managed Agent, and 4) Enterprise AI Transformation from $4,900+. Book at https://www.aidynamic.pro/booking",
           audioUrl: '/audio/sofia_pricing_en.mp3',
           lang: 'en',
         };

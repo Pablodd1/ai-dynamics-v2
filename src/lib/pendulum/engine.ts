@@ -423,11 +423,11 @@ export function createPendulum(
     pivot = { x: W / 2, y: calcPivotY() }
     const targetLen = box.b + 1.05 * tilePx - pivot.y
     let targetAngle = Math.atan(
-      (Math.max(W / 2 - box.l, box.r - W / 2) + (isMobile ? 12 : 26)) / (box.t - pivot.y)
+      (Math.max(W / 2 - box.l, box.r - W / 2) + (isMobile ? 26 : 54)) / (box.t - pivot.y)
     )
     targetAngle = Math.min(
       targetAngle,
-      Math.asin(Math.min(0.98, (W / 2 - tilePx * (isMobile ? 0.5 : 0.75)) / targetLen))
+      Math.asin(Math.min(0.98, (W / 2 - tilePx * (isMobile ? 0.42 : 0.6)) / targetLen))
     )
 
     cordLen = snap || !cordLen ? targetLen : cordLen + (targetLen - cordLen) * 0.15
@@ -536,9 +536,9 @@ export function createPendulum(
 
     solveLayout(false)
 
-    phase += (Math.PI * 2 * dt) / (3.4 / opts.speed)
-    const motionAmp = reducedMotion ? 0.55 : 1
-    const baseAngle = maxAngle * motionAmp * Math.sin(phase)
+    const tempo = reducedMotion ? 0.68 : 1
+    phase += (Math.PI * 2 * dt * tempo) / (3.4 / opts.speed)
+    const baseAngle = maxAngle * 1.08 * Math.sin(phase)
 
     if (drag) {
       extraAngle = drag.theta - baseAngle
@@ -581,7 +581,7 @@ export function createPendulum(
     wipeEl!.style.clipPath = opts.wipe ? qClip : ''
 
     const dir = Math.sign(angVel)
-    if (dir < 0 && lastDir > 0 && theta > 0.55 * maxAngle && !drag && qs.length > 1) {
+    if (dir < 0 && lastDir > 0 && theta > 0.42 * maxAngle && qs.length > 1) {
       qIdx = (qIdx + 1) % qs.length
       qSpan!.textContent = qs[qIdx].text
     }
