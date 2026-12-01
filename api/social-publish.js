@@ -207,6 +207,14 @@ export default async function handler(req, res) {
         const targets = scheduledPosts.filter((p) => /\$2,500/i.test(p.text || ''))
         const updates = []
 
+        const introRes = await bufferGraphQL(
+          `{ __type(name: "EditPostInput") { inputFields { name } } }`,
+          {},
+          token
+        )
+        const fieldNames = (introRes?.data?.__type?.inputFields || []).map((f) => f.name)
+        const idField = fieldNames.includes('postId') ? 'postId' : 'id'
+
         for (const p of targets) {
           const newText = p.text
             .replace(/\$2,500\+\/MO/g, '$999+/MO')
@@ -217,20 +225,20 @@ export default async function handler(req, res) {
             .replace(/\$30,000\/yr/gi, '$12,000/yr')
 
           const upd = await bufferGraphQL(
-            `mutation UpdateScheduledPost($input: UpdatePostInput!) {
-              updatePost(input: $input) {
+            `mutation EditScheduledPost($input: EditPostInput!) {
+              editPost(input: $input) {
                 ... on PostActionSuccess { post { id status dueAt text } }
                 ... on MutationError { message }
               }
             }`,
-            { input: { id: p.id, text: newText } },
+            { input: { [idField]: p.id, text: newText } },
             token
           )
           updates.push({
             id: p.id,
             service: p.channelService,
             dueAt: p.dueAt,
-            result: upd?.data?.updatePost || upd?.errors || upd,
+            result: upd?.data?.editPost || upd?.errors || upd,
           })
         }
 
