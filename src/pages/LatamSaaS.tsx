@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Navigation from '../components/Navigation'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
+import { PendulumHero } from '../components/PendulumHero'
 import {
   ArrowRight,
   Building2,
@@ -182,7 +183,38 @@ export default function LatamSaaS() {
       />
       <Navigation />
 
-      <main className="pt-28 pb-24">
+      <PendulumHero
+        questions={[
+          { text: '¿Pierdes llamadas?', link: '/latam#planes' },
+          { text: '¿Notas médicas lentas?', link: '/latam#clinico' },
+          { text: '¿Contratos sin revisar?', link: '/latam#legal' },
+          { text: '¿Planos lentos?', link: '/latam#arquitectura' },
+        ]}
+        answer="Listo con IA."
+        answerLink="/latam#planes"
+        colors={{
+          bg: '#07070c',      // Answer side background
+          bg2: '#10b981',     // Question side wipe background (e.g. Emerald for LATAM)
+          paper: '#ecfdf5',   // Answer text colour
+          ink: '#064e3b',     // Fallback question text if wipe={false}
+          tile: '#0d1512',    // Glossy 3D tile colour
+        }}
+        cordColor="#34d399"
+        wipe={true}
+        speed={1}
+        tileScale={1.05}
+        letters="IA"
+        logo="/ai-dynamic-tile-logo.svg"
+        uppercase={true}
+        font="'Archivo', 'Inter', system-ui, sans-serif"
+        tracking="-0.035em"
+      >
+        <span className="px-4 py-1.5 rounded-full bg-black/80 border border-emerald-400/35 text-xs font-mono text-emerald-300 shadow-lg">
+          PLANES SAAS LATAM · DESDE $29 USD/MES
+        </span>
+      </PendulumHero>
+
+      <main className="pt-14 pb-24">
         {/* Top Institutional & Cross-Border Hub Strip */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <div className="rounded-2xl border border-luxury-gold/35 bg-gradient-to-r from-luxury-gold/10 via-[#0d101b] to-emerald-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -215,13 +247,13 @@ export default function LatamSaaS() {
                 <span>División Sudamérica &amp; Latinoamérica • SaaS Autogestionado</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-[1.08] mb-5">
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-[1.08] mb-5">
                 Inteligencia Artificial en Español para{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-luxury-gold via-amber-200 to-emerald-300">
                   Médicos, Abogados y Arquitectos
                 </span>{' '}
                 en Latinoamérica
-              </h1>
+              </h2>
 
               <p className="text-base sm:text-lg text-luxury-silver leading-relaxed mb-7 max-w-2xl">
                 Desplegamos nuestras <strong className="text-white">21 arquitecturas de Inteligencia Artificial en producción</strong> con planes SaaS accesibles desde <strong className="text-luxury-gold">$29 a $69 USD/mes</strong> para profesionales, clínicas, estudios jurídicos, inmobiliarias y constructoras en <strong className="text-white">Chile, Colombia, Perú, Argentina, México y toda Sudamérica</strong>.
@@ -332,8 +364,8 @@ export default function LatamSaaS() {
         </section>
 
         {/* LATAM Pricing Cards ($29 - $69/mes + $199 Bootcamp) */}
-        <section id="planes-latam" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+        <section id="planes" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+          <div id="planes-latam" className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-block px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-mono uppercase tracking-wider mb-3">
               Tarifas Oficiales para Sudamérica y Latinoamérica
             </span>
@@ -348,10 +380,19 @@ export default function LatamSaaS() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {LATAM_PLANS.map((plan) => {
               const Icon = plan.icon
+              const planAnchorId =
+                plan.id === 'latam_medicos_29'
+                  ? 'clinico'
+                  : plan.id === 'latam_abogados_49'
+                  ? 'legal'
+                  : plan.id === 'latam_arquitectos_69'
+                  ? 'arquitectura'
+                  : 'bootcamp'
               return (
                 <div
                   key={plan.id}
-                  className={`relative rounded-2xl p-6 flex flex-col justify-between transition-all ${
+                  id={planAnchorId}
+                  className={`scroll-mt-28 relative rounded-2xl p-6 flex flex-col justify-between transition-all ${
                     plan.popular
                       ? 'border-2 border-luxury-gold bg-gradient-to-b from-luxury-gold/15 via-[#0c0e18] to-[#080910] shadow-[0_0_40px_rgba(212,175,55,0.18)]'
                       : 'border border-white/15 bg-[#0b0d16]/85 hover:border-luxury-gold/40'
