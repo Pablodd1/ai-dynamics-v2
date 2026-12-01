@@ -4,6 +4,9 @@
 // - Dispatches Instant Mobile Founder Alert Email with 1-tap tel: + Gmail-safe ?admin-sms= launcher
 // - Sends plain-spoken human confirmation email to leads who book a 15-Min Virtual Consultation
 
+import { detectBotSubmission } from './_botShield.js';
+import { sendTelegramFounderAlert } from './_telegramNotify.js';
+
 function normalizePhone(raw = '') {
   const digits = String(raw).replace(/\D/g, '');
   if (!digits) return { e164: '', display: '' };
@@ -84,6 +87,22 @@ export default async function handler(req, res) {
     }
     if (mode === 'virtual' && !cleanEmail) {
       return res.status(400).json({ error: 'Please enter your work email so we can send the invite.' });
+    }
+
+    const botReason = detectBotSubmission({
+      name: cleanName,
+      email: cleanEmail,
+      message: topic || '',
+      honeypot: req.body?.website_url || req.body?._hp || '',
+      submittedAtMs: req.body?._ts,
+    });
+    if (botReason) {
+      console.warn(`[Connect API] Blocked spam request (${botReason}) for ${cleanName}`);
+      return res.status(200).json({
+        success: true,
+        mode,
+        message: 'Request received.',
+      });
     }
 
     const rawBrevoKey = process.env.BREVO_API_KEY || process.env.BREVO_KEY || '';
@@ -326,6 +345,16 @@ export default async function handler(req, res) {
         }).catch((e) => console.warn('[Connect API] Lead confirm warning:', e.message));
       }
     }
+
+    await sendTelegramFounderAlert({
+      badge: `10-SEC CONNECT · ${mode.toUpperCase()}`,
+      headline: summaryDetail,
+      name: cleanName,
+      email: cleanEmail,
+      phone: displayPhone || e164Phone || '',
+      details: [segment || utmCampaign ? { label: 'Campaign', value: [segment, utmCampaign].filter(Boolean).join(' · ') } : null].filter(Boolean),
+      source: `direct_connect_${mode}`,
+    });
 
     return res.status(200).json({
       success: true,

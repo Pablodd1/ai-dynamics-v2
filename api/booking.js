@@ -6,6 +6,8 @@ import {
   buildFounderFastActionAlertHtml,
   resolveVerifiedBrevoSender,
 } from './_directConnectEmail.js'
+import { detectBotSubmission } from './_botShield.js'
+import { sendTelegramFounderAlert } from './_telegramNotify.js'
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -40,6 +42,21 @@ export default async function handler(req, res) {
 
   if (!name || !email) {
     return res.status(400).json({ error: 'Missing required fields: name and email are required.' })
+  }
+
+  const botReason = detectBotSubmission({
+    name,
+    email,
+    message,
+    honeypot: body.website_url || body._hp || '',
+    submittedAtMs: body._ts,
+  })
+  if (botReason) {
+    console.warn(`[Booking API] Blocked spam booking (${botReason}) for ${email}`)
+    return res.status(200).json({
+      success: true,
+      message: 'Booking request confirmed! We will follow up with full meeting details.',
+    })
   }
 
   const cleanEmail = String(email).trim().toLowerCase()
@@ -249,6 +266,21 @@ export default async function handler(req, res) {
       console.error('Email notification failed:', emailErr)
     }
   }
+
+  await sendTelegramFounderAlert({
+    badge: 'NEW BOOKING',
+    headline: `${service} — ${displayName}`,
+    name: displayName,
+    email: cleanEmail,
+    phone: phone || '',
+    company: company || '',
+    details: [
+      { label: 'Slot', value: `${date || 'Pending'} · ${time || 'Pending'} EST` },
+      ...(meetLink ? [{ label: 'Google Meet', value: meetLink }] : []),
+      ...(message ? [{ label: 'Notes', value: String(message).slice(0, 300) }] : []),
+    ],
+    source: 'website_booking_page',
+  })
 
   return res.status(200).json({
     success: true,

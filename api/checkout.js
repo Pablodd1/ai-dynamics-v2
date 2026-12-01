@@ -7,6 +7,8 @@ import {
   buildDirectConnectHubLetter,
   buildFounderFastActionAlertHtml,
 } from './_directConnectEmail.js'
+import { detectBotSubmission } from './_botShield.js'
+import { sendTelegramFounderAlert } from './_telegramNotify.js'
 
 const FOUNDER_EMAIL = process.env.FOUNDER_NOTIFICATION_EMAIL || 'jasmelacosta@gmail.com'
 const BREVO_LIST_ID = 36
@@ -464,6 +466,18 @@ export default async function handler(req, res) {
     const refCode = String(body.ref_code || '').trim()
     const isEs = body.lang === 'es' || offer.lang === 'es'
 
+    const botReason = detectBotSubmission({
+      name,
+      email,
+      message: company,
+      honeypot: body.website_url || body._hp || '',
+      submittedAtMs: body._ts,
+    })
+    if (botReason) {
+      console.warn(`[checkout] Blocked spam submission (${botReason}) for ${email}`)
+      return res.status(200).json({ success: true, mode: 'booking_fallback', fallback_url: `${origin}/booking` })
+    }
+
     if (action === 'abandon_step1') {
       if (!email) {
         return res.status(400).json({ success: false, error: 'Email is required for Step 1' })
@@ -543,7 +557,7 @@ export default async function handler(req, res) {
             'api-key': brevoKey,
           },
           body: JSON.stringify({
-            sender,
+            sender: { name: 'Jasmel Acosta — AI Dynamic Pro', email: sender },
             to: [{ email, name }],
             subject: isEs
               ? `${firstName}, tu enlace prioritario para ${offer.titleEs} sigue reservado`
@@ -556,6 +570,20 @@ export default async function handler(req, res) {
           console.error('[checkout] Brevo scheduled email error:', err?.message)
         })
       }
+
+      await sendTelegramFounderAlert({
+        badge: `OFFER STEP 1 · $${offer.priceUsd}`,
+        headline: `${name} started ${offer.title}`,
+        name,
+        email,
+        phone,
+        company,
+        details: [
+          { label: 'Tier', value: `${offer.title} ($${offer.priceUsd})` },
+          { label: 'Attribution', value: attributionSummary },
+        ],
+        source: 'offer_step1',
+      })
 
       return res.status(200).json({
         success: true,
@@ -602,7 +630,7 @@ export default async function handler(req, res) {
             'api-key': brevoKey,
           },
           body: JSON.stringify({
-            sender,
+            sender: { name: 'AI Dynamic Pro — Hot Checkout', email: sender },
             to: [{ email: FOUNDER_EMAIL, name: 'Jasmel Acosta' }],
             replyTo: { email, name },
             subject: `HOT CHECKOUT ($${offer.priceUsd}) — ${name} (${company || offer.segment})`,
@@ -616,14 +644,29 @@ export default async function handler(req, res) {
               mode: stripeKey ? 'Stripe Session Launched' : 'Priority Booking Fallback',
               topic: `${offer.id} · Attribution: ${attributionSummary}`,
               detailRows: [
-                ['Selected Tier', `${offer.title} ($${offer.priceUsd})`],
-                ['Attribution', attributionSummary],
-                ['Referral Code', refCode || 'None'],
+                { label: 'Selected Tier', value: `${offer.title} ($${offer.priceUsd})` },
+                { label: 'Attribution', value: attributionSummary },
+                { label: 'Referral Code', value: refCode || 'None' },
               ],
             }),
           }),
         }).catch(() => {})
       }
+
+      await sendTelegramFounderAlert({
+        badge: `HOT CHECKOUT · $${offer.priceUsd}`,
+        headline: `${name} requested ${offer.title}`,
+        name,
+        email,
+        phone,
+        company,
+        details: [
+          { label: 'Tier', value: `${offer.title} ($${offer.priceUsd})` },
+          { label: 'Mode', value: stripeKey ? 'Stripe Checkout' : 'Priority Concierge Booking' },
+          { label: 'Attribution', value: attributionSummary },
+        ],
+        source: 'offer_checkout',
+      })
 
       if (stripeKey) {
         const params = new URLSearchParams()

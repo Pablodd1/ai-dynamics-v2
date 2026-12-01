@@ -7,6 +7,7 @@ import {
   resolveVerifiedBrevoSender,
 } from './_directConnectEmail.js';
 import { detectBotSubmission } from './_botShield.js';
+import { sendTelegramFounderAlert } from './_telegramNotify.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -161,6 +162,17 @@ export default async function handler(req, res) {
         console.warn('[Contact API] Brevo email send warning:', emailErr.message);
       }
     }
+
+    await sendTelegramFounderAlert({
+      badge: 'CONTACT INQUIRY',
+      headline: `New Website Inquiry from ${displayName}`,
+      name: displayName,
+      email: cleanEmail,
+      phone: phone || '',
+      company: company || '',
+      details: message ? [{ label: 'Message', value: String(message).slice(0, 350) }] : [],
+      source: 'website_contact_api',
+    });
 
     return res.status(200).json({
       success: true,

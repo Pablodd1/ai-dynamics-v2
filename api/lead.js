@@ -7,6 +7,7 @@ import {
   resolveVerifiedBrevoSender,
 } from './_directConnectEmail.js';
 import { detectBotSubmission } from './_botShield.js';
+import { sendTelegramFounderAlert } from './_telegramNotify.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -164,6 +165,16 @@ export default async function handler(req, res) {
         console.warn('[Lead API] Brevo forward failed (non-critical):', brevoErr.message);
       }
     }
+
+    await sendTelegramFounderAlert({
+      badge: 'PLAYBOOK LEAD',
+      headline: `${displayName} downloaded the 2026 AI Playbook`,
+      name: displayName,
+      email: cleanEmail,
+      phone,
+      details: [{ label: 'Interest', value: interest }],
+      source,
+    });
 
     return res.status(200).json({
       success: true,
