@@ -191,6 +191,57 @@ export default async function handler(req, res) {
       )
       const allChannels = chRes?.data?.channels || []
 
+      if (action === 'sync_scheduled_guarantee_copy') {
+        const listRes = await bufferGraphQL(
+          `query ListScheduled($orgId: OrganizationId!) {
+            posts(input: { organizationId: $orgId, filter: { status: [scheduled] } }, first: 50) {
+              edges {
+                node { id status dueAt text channelId channelService }
+              }
+            }
+          }`,
+          { orgId: DEFAULT_ORG_ID },
+          token
+        )
+        const scheduledPosts = (listRes?.data?.posts?.edges || []).map((e) => e.node)
+        const targets = scheduledPosts.filter((p) => /\$2,500/i.test(p.text || ''))
+        const updates = []
+
+        for (const p of targets) {
+          const newText = p.text
+            .replace(/\$2,500\+\/MO/g, '$999+/MO')
+            .replace(/\$2,500\+\/mo/gi, '$999+/mo')
+            .replace(/\$2,500\/mo/gi, '$999/mo')
+            .replace(/\$2,500\+/g, '$999+')
+            .replace(/\$2,500 a month/gi, '$999 a month')
+            .replace(/\$30,000\/yr/gi, '$12,000/yr')
+
+          const upd = await bufferGraphQL(
+            `mutation UpdateScheduledPost($input: UpdatePostInput!) {
+              updatePost(input: $input) {
+                ... on PostActionSuccess { post { id status dueAt text } }
+                ... on MutationError { message }
+              }
+            }`,
+            { input: { id: p.id, text: newText } },
+            token
+          )
+          updates.push({
+            id: p.id,
+            service: p.channelService,
+            dueAt: p.dueAt,
+            result: upd?.data?.updatePost || upd?.errors || upd,
+          })
+        }
+
+        return res.status(200).json({
+          success: true,
+          totalScheduled: scheduledPosts.length,
+          matchedCount: targets.length,
+          updates,
+        })
+      }
+
       if (action === 'sync_omnichannel_campaign') {
         const gbpChannelId = '6af1e6aa62b70b94b0d12fb2'
         const linkedinChannelId = '6af1e68862b70b94b0d12e71'
