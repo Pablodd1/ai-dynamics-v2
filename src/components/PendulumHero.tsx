@@ -115,7 +115,22 @@ export function PendulumHero({
         <circle r="3.4" />
       </svg>
       <canvas className="pd-gl" aria-hidden="true" />
-      <span className="pd-grab" aria-hidden="true" />
+      <span
+        className="pd-grab"
+        role="slider"
+        aria-label="Drag pendulum left or right"
+        aria-valuetext="Interactive pendulum"
+        tabIndex={0}
+      >
+        <span className="pd-arrows" aria-hidden="true">
+          <svg className="pd-arrow pd-arrow-l" viewBox="0 0 24 24" fill="none">
+            <path d="M15 6L9 12L15 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <svg className="pd-arrow pd-arrow-r" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6L15 12L9 18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </span>
 
       {children ? <div className="pd-foot">{children}</div> : null}
     </section>

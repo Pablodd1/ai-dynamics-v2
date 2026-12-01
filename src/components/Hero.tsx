@@ -65,10 +65,10 @@ const LIVE_PROOF_LINKS = [
 
 const AI_DYNAMIC_QUESTIONS = [
   { text: 'Missing calls?', link: '/#call-simulator' },
-  { text: 'Drowning in admin?', link: '/offer?offer=audit_99' },
-  { text: 'Need a custom app?', link: '/offer?offer=turnkey_997' },
-  { text: 'Staff slow on AI?', link: '/offer?offer=training_497' },
-  { text: 'Slow claim billing?', link: '/projects' },
+  { text: 'Wasting payroll?', link: '/offer?offer=audit_99' },
+  { text: 'Need an app?', link: '/offer?offer=turnkey_997' },
+  { text: 'Staff behind?', link: '/offer?offer=training_497' },
+  { text: 'Slow quotes?', link: '/projects' },
   { text: 'Need Spanish AI?', link: '/latam' },
 ]
 
@@ -142,7 +142,7 @@ export default function Hero() {
         answer="We got you."
         answerLink="/offer?offer=audit_99"
         colors={AI_DYNAMIC_COLORS}
-        cordColor="#d4af37"
+        cordColor="#c9a96e"
         wipe={true}
         speed={1}
         tileScale={1.05}
@@ -152,8 +152,8 @@ export default function Hero() {
         font="'Archivo', 'Inter', system-ui, sans-serif"
         tracking="-0.035em"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#07070c]/90 border border-[#d4af37]/40 backdrop-blur-md shadow-lg">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#07070c]/90 border border-[#c9a96e]/50 backdrop-blur-md shadow-lg">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#c9a96e] animate-pulse" />
           <span className="text-[10px] sm:text-xs font-mono tracking-[0.16em] uppercase text-[#f7e7ce]">
             Embedded AI Developers · We Come To You · Trained Until Gold
           </span>
@@ -163,22 +163,22 @@ export default function Hero() {
           <Link
             to="/offer?offer=audit_99"
             onClick={() => AnalyticsEvents.clickBooking('Lock $99 Audit + 48h Prototype', 'hero_primary')}
-            className="px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-[#f7e7ce] via-[#d4af37] to-[#e6c675] text-[#050507] font-bold text-xs sm:text-sm tracking-wide inline-flex items-center gap-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] hover:brightness-110 transition-all whitespace-nowrap"
+            className="px-4 sm:px-5 py-2.5 rounded-full bg-[#c9a96e] text-[#050507] font-bold text-xs sm:text-sm tracking-wide inline-flex items-center gap-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] hover:bg-[#d8bc85] transition-all whitespace-nowrap"
           >
             <span>$99 Audit + 48h Prototype</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
 
-          <div className="inline-flex items-center rounded-full border border-[#d4af37]/35 bg-[#07070c]/90 backdrop-blur-xl p-1 shadow-lg">
+          <div className="inline-flex items-center rounded-full border border-[#c9a96e]/45 bg-[#07070c]/90 backdrop-blur-xl p-1 shadow-lg">
             <button
               type="button"
               onClick={toggleVoiceDemo}
               className="px-3 py-1.5 rounded-full hover:bg-white/[0.08] text-[#f7e7ce] text-xs font-medium inline-flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer"
             >
               {isPlayingAudio ? (
-                <Volume2 className="w-3.5 h-3.5 text-[#d4af37] animate-pulse" />
+                <Volume2 className="w-3.5 h-3.5 text-[#c9a96e] animate-pulse" />
               ) : (
-                <Play className="w-3.5 h-3.5 text-[#d4af37] fill-current" />
+                <Play className="w-3.5 h-3.5 text-[#c9a96e] fill-current" />
               )}
               <span>{isPlayingAudio ? 'Playing Sofía' : 'Hear Voice AI'}</span>
             </button>
@@ -190,7 +190,7 @@ export default function Hero() {
                   onClick={() => switchVoiceLang(lang)}
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase transition-all cursor-pointer ${
                     voiceLang === lang
-                      ? 'bg-[#d4af37] text-[#050507] font-bold'
+                      ? 'bg-[#c9a96e] text-[#050507] font-bold'
                       : 'text-white/65 hover:text-white'
                   }`}
                 >
@@ -202,25 +202,25 @@ export default function Hero() {
         </div>
       </PendulumHero>
 
-      {/* Transparent 4-Tier Service Selector & Live Proof Strip Directly Below the Pendulum Hero */}
+      {/* Transparent 4-Tier Service Selector & Live Proof Strip — Unified Pendulum Gold (#c9a96e) */}
       <div
         id="services"
-        className="relative z-10 border-y border-white/10 bg-gradient-to-b from-[#07070c] to-[#040407] py-8 sm:py-10 px-5 sm:px-8"
+        className="relative z-10 border-y border-[#07070c]/20 bg-[#c9a96e] text-[#07070c] py-8 sm:py-10 px-5 sm:px-8"
       >
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#d4af37] mb-1">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#07070c]/80 mb-1">
                 Service Options · We Come To You, Build Your App &amp; Train Staff Until Gold
               </div>
-              <h2 className="text-xl sm:text-2xl font-serif text-white">
-                Pick Your Entry Point — <span className="italic text-[#f7e7ce]">$2,500+/mo Documented Savings Guarantee or $0</span>
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#07070c]">
+                Pick Your Entry Point — <span className="italic underline decoration-[#07070c]/40 underline-offset-4">$2,500+/mo Documented Savings Guarantee or $0</span>
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/70">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#f7e7ce]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#07070c]/85">
+              <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[11px] text-[#07070c]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#07070c]" />
                 LIVE DEPLOYMENTS:
               </span>
               {LIVE_PROOF_LINKS.map((p) => (
@@ -229,10 +229,10 @@ export default function Hero() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-white/75 hover:text-[#d4af37] underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#07070c] hover:opacity-75 underline underline-offset-4 transition-opacity"
                 >
                   <span>{p.name}</span>
-                  <ExternalLink className="w-3 h-3 text-[#d4af37]" />
+                  <ExternalLink className="w-3 h-3 text-[#07070c]" />
                 </a>
               ))}
             </div>
@@ -248,19 +248,19 @@ export default function Hero() {
                   onClick={() => setSelectedOptionIdx(idx)}
                   className={`text-left px-3.5 py-3 rounded-xl border transition-all cursor-pointer ${
                     selected
-                      ? 'border-[#d4af37] bg-[#d4af37]/15 shadow-[0_0_24px_rgba(212,175,55,0.18)]'
-                      : 'border-white/15 bg-black/50 hover:border-[#d4af37]/45 hover:bg-black/75'
+                      ? 'border-[#07070c] bg-[#07070c] text-white shadow-[0_10px_28px_rgba(7,7,12,0.32)] ring-2 ring-[#07070c]/30'
+                      : 'border-[#07070c]/20 bg-[#07070c]/88 text-white hover:bg-[#07070c]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-mono font-bold text-[#d4af37]">
+                    <span className="text-[10px] font-mono font-bold text-[#c9a96e]">
                       OPTION {opt.num}
                     </span>
                     <span className="text-xs font-mono font-bold text-white tabular-nums">
                       {opt.price}
                     </span>
                   </div>
-                  <div className="text-xs font-semibold text-white leading-snug">
+                  <div className="text-xs font-semibold text-[#f7e7ce] leading-snug">
                     {opt.shortTitle}
                   </div>
                 </button>
@@ -268,14 +268,14 @@ export default function Hero() {
             })}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-black/60 border border-white/10 rounded-xl px-4 py-3">
-            <p className="text-xs sm:text-sm text-[#f7e7ce]/90 leading-relaxed">
-              <strong className="text-[#d4af37]">Option {activeOption.num}:</strong> {activeOption.detail}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#07070c] border border-[#07070c] rounded-xl px-4 py-3 shadow-lg">
+            <p className="text-xs sm:text-sm text-[#f7e7ce]/95 leading-relaxed">
+              <strong className="text-[#c9a96e]">Option {activeOption.num}:</strong> {activeOption.detail}
             </p>
             <Link
               to={activeOption.ctaHref}
               onClick={() => AnalyticsEvents.clickBooking(activeOption.ctaLabel, 'hero_option_strip')}
-              className="shrink-0 px-4 py-2 rounded-full bg-[#d4af37] text-[#050507] font-bold text-xs inline-flex items-center gap-1.5 hover:brightness-110 transition-all whitespace-nowrap"
+              className="shrink-0 px-4 py-2 rounded-full bg-[#c9a96e] text-[#050507] font-bold text-xs inline-flex items-center gap-1.5 hover:bg-[#d8bc85] transition-all whitespace-nowrap"
             >
               <span>{activeOption.ctaLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />

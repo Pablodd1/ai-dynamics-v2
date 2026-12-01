@@ -443,7 +443,7 @@ export function createPendulum(
   }
   document.fonts?.addEventListener?.('loadingdone', onFontsLoaded)
 
-  let phase = 0
+  let phase = 0.72
   let extraAngle = 0
   let extraVel = 0
   let theta = 0
@@ -482,6 +482,7 @@ export function createPendulum(
   const onPointerDown = (e: PointerEvent) => {
     drag = { theta }
     dragSamples = []
+    el.classList.add('pd-dragging')
     grabEl!.setPointerCapture(e.pointerId)
   }
 
@@ -503,6 +504,7 @@ export function createPendulum(
           Math.max(0.016, (dragSamples[dragSamples.length - 1].t - dragSamples[0].t) / 1000)
         : 0
     drag = null
+    el.classList.remove('pd-dragging')
     extraVel = Math.max(-6, Math.min(6, vel))
   }
 
@@ -535,7 +537,8 @@ export function createPendulum(
     solveLayout(false)
 
     phase += (Math.PI * 2 * dt) / (3.4 / opts.speed)
-    const baseAngle = reducedMotion ? 0 : maxAngle * Math.sin(phase)
+    const motionAmp = reducedMotion ? 0.55 : 1
+    const baseAngle = maxAngle * motionAmp * Math.sin(phase)
 
     if (drag) {
       extraAngle = drag.theta - baseAngle
