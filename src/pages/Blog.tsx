@@ -1,253 +1,196 @@
-import { useState, useEffect } from 'react'
-import { ArrowLeft, Bot, Search, BarChart3, FlaskConical, Microscope, PhoneCall, Stethoscope, Scale, ArrowRight, Sparkles } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import SEO from '../components/SEO'
+import Navigation from '../components/Navigation'
+import Footer from '../components/Footer'
+import { ARTICLE_META, TEST_SET_META } from '../data/humanInTheLoopContent'
 
-const blogPosts = [
+const EARLIER_GUIDES = [
   {
-    id: 'blog/ai-phone-receptionist-miami',
+    href: '/blog/ai-phone-receptionist-miami',
     title: 'Why Miami Businesses Are Switching to 24/7 Bilingual AI Phone Receptionists',
-    excerpt: 'Over 68% of South Florida callers speak Spanish or switch languages. Discover how voice AI answers on ring zero, schedules appointments, and eliminates $35k/year offshore call centers.',
-    icon: PhoneCall,
-    color: 'from-emerald-500/20 to-teal-600/30 text-emerald-400 border-emerald-500/40',
-    readTime: '8 min',
-    category: 'Voice & Receptionists',
-    featured: true,
-    tag: 'Miami & South Florida',
+    tag: 'Voice AI',
   },
   {
-    id: 'blog/medical-clinic-automation',
+    href: '/blog/medical-clinic-automation',
     title: 'HIPAA-Compliant AI Automation for South Florida Medical Clinics',
-    excerpt: 'How outpatient practices in Miami and Brickell reduce no-shows by 42%, automate insurance card OCR extraction, and eliminate prior authorization bottlenecks.',
-    icon: Stethoscope,
-    color: 'from-blue-500/20 to-indigo-600/30 text-blue-400 border-blue-500/40',
-    readTime: '7 min',
-    category: 'Healthcare & Legal',
-    featured: true,
-    tag: 'HIPAA & Healthcare',
+    tag: 'Healthcare',
   },
   {
-    id: 'blog/legal-intake-automation',
+    href: '/blog/legal-intake-automation',
     title: 'From Intake to Retainer: How South Florida Law Firms Close Clients Faster with AI',
-    excerpt: 'Reaching a legal lead in under 5 minutes increases signed retainers by 391%. How PI and immigration firms qualify leads and send retainers 24/7.',
-    icon: Scale,
-    color: 'from-amber-500/20 to-yellow-600/30 text-amber-400 border-amber-500/40',
-    readTime: '6 min',
-    category: 'Healthcare & Legal',
-    featured: false,
-    tag: 'Legal Tech',
-  },
-  {
-    id: 'agentic-website',
-    title: 'Agentic Websites: The Future of Self-Optimizing Web Presence',
-    excerpt: 'Websites that learn from visitors, auto-optimize content, and improve conversion rates dynamically without human intervention.',
-    icon: Bot,
-    color: 'from-purple-500/20 to-indigo-600/30 text-purple-400 border-purple-500/40',
-    readTime: '5 min',
-    category: 'AI SEO & Web',
-    featured: false,
-    tag: 'Web Tech',
-  },
-  {
-    id: 'ai-seo',
-    title: 'AI SEO: How Machine Learning Dominates Search Rankings in 2026',
-    excerpt: 'Search engines now use LLMs to rank content. Learn how to optimize for Answer Engine Optimization (AEO) and organic visibility.',
-    icon: Search,
-    color: 'from-cyan-500/20 to-blue-600/30 text-cyan-400 border-cyan-500/40',
-    readTime: '7 min',
-    category: 'AI SEO & Web',
-    featured: false,
-    tag: 'SEO & AEO',
-  },
-  {
-    id: 'zero-g',
-    title: 'Zero-G Platform: Simulating Business Growth in Zero Gravity',
-    excerpt: 'Our proprietary simulation engine models market dynamics, customer behavior, and competitive forces before you allocate capital.',
-    icon: FlaskConical,
-    color: 'from-orange-500/20 to-red-600/30 text-orange-400 border-orange-500/40',
-    readTime: '6 min',
-    category: 'Strategy & Labs',
-    featured: false,
-    tag: 'Proprietary Labs',
-  },
-  {
-    id: 'simulation',
-    title: 'Business Simulation: Test Strategies Before You Spend',
-    excerpt: 'Run 10,000 simulations of your business decisions before committing real human and financial resources.',
-    icon: BarChart3,
-    color: 'from-green-500/20 to-emerald-600/30 text-green-400 border-green-500/40',
-    readTime: '4 min',
-    category: 'Strategy & Labs',
-    featured: false,
-    tag: 'Strategy',
-  },
-  {
-    id: 'research',
-    title: 'AI-Powered Market Research: Deep Customer Intent Discovery',
-    excerpt: 'Deep learning models analyze local social sentiment, purchasing patterns, and emerging demographic shifts in Florida.',
-    icon: Microscope,
-    color: 'from-pink-500/20 to-rose-600/30 text-pink-400 border-pink-500/40',
-    readTime: '8 min',
-    category: 'Strategy & Labs',
-    featured: false,
-    tag: 'Analytics',
+    tag: 'Legal',
   },
 ]
 
-const categories = ['All', 'Voice & Receptionists', 'Healthcare & Legal', 'AI SEO & Web', 'Strategy & Labs']
-
 export default function Blog() {
-  const [selectedCategory, setSelectedCategory] = useState('All')
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const filteredPosts = selectedCategory === 'All'
-    ? blogPosts
-    : blogPosts.filter(p => p.category === selectedCategory)
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Blog | AI Dynamics',
+    description:
+      'Notes from the work: AI in clinics, billing, and small business, and the human who checks the machine.',
+    url: 'https://www.aidynamic.pro/blog',
+    publisher: {
+      '@type': 'Organization',
+      name: 'AI Dynamics',
+      url: 'https://www.aidynamic.pro',
+    },
+    blogPost: [
+      {
+        '@type': 'Article',
+        headline: ARTICLE_META.headline,
+        datePublished: ARTICLE_META.datePublished,
+        author: { '@type': 'Person', name: ARTICLE_META.authorName },
+        url: `https://www.aidynamic.pro${ARTICLE_META.slug}`,
+      },
+      {
+        '@type': 'Article',
+        headline: TEST_SET_META.headline,
+        datePublished: '2026-12-02',
+        author: { '@type': 'Person', name: ARTICLE_META.authorName },
+        url: `https://www.aidynamic.pro${TEST_SET_META.slug}`,
+      },
+    ],
+  }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
+    <div className="min-h-screen bg-[#0a0a0f] text-white flex flex-col">
       <SEO
-        title="Knowledge Hub & Articles | AI Dynamic Pro"
-        description="Actionable guides and strategies on 24/7 AI phone receptionists, medical billing automation, legal intake, and custom enterprise AI."
+        title="Blog | AI Dynamics"
+        description="Notes from the work: AI in clinics, billing, and small business, and the human who checks the machine."
         canonical="https://www.aidynamic.pro/blog"
+        schema={schema}
       />
 
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/80 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link to="/" className="flex items-center gap-2 text-white hover:text-luxury-gold transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-              <span className="font-semibold text-sm">Back to Home</span>
-            </Link>
-            <div className="flex items-center gap-4">
-              <a href="tel:+17866432099" className="hidden sm:inline text-xs text-luxury-silver hover:text-white">
-                Phone: +1 (786) 643-2099
-              </a>
-              <Link to="/booking" className="btn-primary py-2 px-4 text-xs font-semibold">
-                Book Consultation
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Navigation />
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-dark-50 via-dark to-dark border-b border-white/5">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-luxury-gold/10 border border-luxury-gold/30 text-luxury-gold text-xs uppercase tracking-widest font-semibold mb-6">
-            <Sparkles className="w-4 h-4" />
-            AI Dynamic Knowledge Hub
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-bold font-serif mb-6 leading-tight">
-            Playbooks From Embedded <span className="text-luxury-gold">AI Builders</span>
-          </h1>
-          <p className="text-lg sm:text-xl text-luxury-silver max-w-2xl mx-auto leading-relaxed">
-            How we embed inside clinics, law firms, and service businesses—building custom apps, serving target populations faster, cutting waste, and training staff until they are Gold.
-          </p>
+      <main className="flex-1 pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <header className="mb-12 pb-8 border-b border-white/10">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#863bff] mb-3">
+              AI Dynamics Blog
+            </p>
+            <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight mb-4">
+              The Human in the Loop
+            </h1>
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+              Notes from the work: AI in clinics, billing, and small business, and the human who checks the machine.
+            </p>
+          </header>
 
-          {/* Category Filter Pills */}
-          <div className="flex items-center justify-center gap-2 mt-10 flex-wrap">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-luxury-gold text-dark shadow-md'
-                    : 'bg-white/5 border border-white/10 text-luxury-silver hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Blog Grid */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/${post.id}`}
-                className={`group relative rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 ${
-                  post.featured
-                    ? 'bg-gradient-to-b from-white/[0.04] to-white/[0.01] border-2 border-luxury-gold/40 shadow-[0_0_30px_rgba(201,169,110,0.1)] hover:border-luxury-gold'
-                    : 'bg-white/[0.02] border border-white/10 hover:border-luxury-gold/30 hover:bg-white/[0.04]'
-                }`}
-              >
-                <div>
-                  {/* Card Header Banner */}
-                  <div className={`h-40 bg-gradient-to-br ${post.color} flex items-center justify-between px-6 border-b border-white/5`}>
-                    <div className="w-12 h-12 rounded-xl bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/10">
-                      <post.icon className="w-6 h-6" />
-                    </div>
-                    {post.tag && (
-                      <span className="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-white">
-                        {post.tag}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-luxury-gold/15 text-luxury-gold border border-luxury-gold/20">
-                        {post.category}
-                      </span>
-                      <span className="text-luxury-silver/60 text-xs">{post.readTime} read</span>
-                    </div>
-                    <h3 className="text-xl font-bold font-serif text-white mb-3 group-hover:text-luxury-champagne transition-colors leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="text-luxury-silver text-sm leading-relaxed mb-4">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 pt-0 flex items-center gap-2 text-xs font-bold text-luxury-gold group-hover:text-white transition-colors">
-                  <span>Read Full Article</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-dark-50/50">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <span className="text-xs uppercase font-bold tracking-widest text-luxury-gold">Custom Architecture</span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
-            Want us to build one of these systems for you?
-          </h2>
-          <p className="text-luxury-silver max-w-xl mx-auto text-sm sm:text-base">
-            Every engagement starts with a free 30-minute discovery call where we review your workflows and pinpoint the highest-ROI opportunity.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          {/* Primary Series Cards (1 column on mobile) */}
+          <section aria-label="Featured articles" className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
             <Link
-              to="/booking"
-              className="btn-primary inline-flex items-center gap-2"
+              to={ARTICLE_META.slug}
+              className="group rounded-2xl bg-white/[0.02] border border-[#863bff]/40 hover:border-[#863bff] p-6 sm:p-7 flex flex-col justify-between transition-colors"
             >
-              Book Free Discovery Call
-              <ArrowRight className="w-5 h-5" />
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="px-2.5 py-1 rounded text-[11px] font-mono uppercase tracking-wider bg-[#863bff]/15 text-[#b78bff] border border-[#863bff]/30">
+                    Article
+                  </span>
+                  <time dateTime={ARTICLE_META.datePublished} className="text-xs text-zinc-400">
+                    {ARTICLE_META.displayDate}
+                  </time>
+                </div>
+                <h2 className="text-2xl font-serif font-bold text-white group-hover:text-[#c7a6ff] transition-colors mb-3 leading-snug">
+                  {ARTICLE_META.headline}
+                </h2>
+                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-6">
+                  {ARTICLE_META.excerpt}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#b78bff] group-hover:text-white transition-colors">
+                Read the article
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
             </Link>
-            <a
-              href="tel:+17866432099"
-              className="px-6 py-4 rounded-xl border border-white/10 hover:border-luxury-gold/40 text-luxury-champagne text-sm font-semibold transition-all inline-flex items-center gap-2"
+
+            <Link
+              to={TEST_SET_META.slug}
+              className="group rounded-2xl bg-white/[0.02] border border-white/15 hover:border-[#863bff] p-6 sm:p-7 flex flex-col justify-between transition-colors"
             >
-              Call Miami Direct: (786) 643-2099
-            </a>
-          </div>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="px-2.5 py-1 rounded text-[11px] font-mono uppercase tracking-wider bg-[#863bff]/15 text-[#b78bff] border border-[#863bff]/30">
+                    Test Set
+                  </span>
+                  <time dateTime="2026-12-02" className="text-xs text-zinc-400">
+                    December 2, 2026
+                  </time>
+                </div>
+                <h2 className="text-2xl font-serif font-bold text-white group-hover:text-[#c7a6ff] transition-colors mb-3 leading-snug">
+                  {TEST_SET_META.headline}
+                </h2>
+                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-6">
+                  {TEST_SET_META.description}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#b78bff] group-hover:text-white transition-colors">
+                Open the 20 case test set
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          </section>
+
+          {/* Service & Resume Callout */}
+          <section className="rounded-2xl border border-[#863bff]/35 bg-[#863bff]/10 p-6 sm:p-8 mb-16">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <h2 className="text-lg sm:text-xl font-serif font-bold text-white mb-1">
+                  Want AI Dynamics to test your clinic's AI against these 20 cases?
+                </h2>
+                <p className="text-sm text-zinc-300">
+                  Free 15 minute call or 99 dollar audit. Phone: +1-786-643-2099.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Link
+                  to="/services/ai-audit"
+                  className="px-5 py-2.5 rounded-xl bg-[#863bff] hover:bg-[#7329eb] text-white text-sm font-semibold transition-colors"
+                >
+                  AI Audit Service
+                </Link>
+                <Link
+                  to="/resume"
+                  className="px-5 py-2.5 rounded-xl border border-white/20 hover:border-[#863bff] text-white text-sm font-semibold transition-colors"
+                >
+                  Founder Resume
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* Existing Published Guides */}
+          <section aria-label="Earlier guides" className="pt-8 border-t border-white/10">
+            <h2 className="text-sm font-mono uppercase tracking-wider text-zinc-400 mb-5">
+              More Guides
+            </h2>
+            <div className="divide-y divide-white/10 border border-white/10 rounded-xl bg-white/[0.01]">
+              {EARLIER_GUIDES.map((guide) => (
+                <Link
+                  key={guide.href}
+                  to={guide.href}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-4 hover:bg-white/[0.03] transition-colors group"
+                >
+                  <span className="text-sm sm:text-base font-medium text-zinc-200 group-hover:text-white transition-colors">
+                    {guide.title}
+                  </span>
+                  <span className="text-xs font-mono text-[#b78bff] shrink-0">{guide.tag}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      </main>
+
+      <Footer />
     </div>
   )
 }

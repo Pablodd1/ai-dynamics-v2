@@ -142,14 +142,66 @@ const ROUTES = [
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
   {
+    path: '/resume',
+    file: 'resume.html',
+    lang: 'en',
+    schemaType: 'Person',
+    title: 'Jasmel Acosta, Resume | AI Dynamics',
+    h1: 'Jasmel Acosta',
+    description:
+      'Founder and CEO of AI Dynamics. Healthcare AI implementation and human-in-the-loop quality, from a billing company owner and clinic owner in Miami.',
+    canonical: `${DOMAIN}/resume`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  },
+  {
+    path: '/services/ai-audit',
+    file: 'services--ai-audit.html',
+    lang: 'en',
+    schemaType: 'Service',
+    title: 'AI Audit Services for Clinics | AI Dynamics, Miami',
+    h1: 'AI Audits and Human-in-the-Loop Quality',
+    description:
+      "We test your clinic's AI against 20 real failure cases before it touches a claim. Find where it breaks, fix it, and train your staff. Free 15 minute call.",
+    canonical: `${DOMAIN}/services/ai-audit`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  },
+  {
     path: '/blog',
     file: 'blog.html',
     lang: 'en',
-    title: 'Knowledge Hub & Articles | AI Dynamic Pro',
-    h1: 'Playbooks From Embedded AI Builders',
+    title: 'Blog | AI Dynamics',
+    h1: 'The Human in the Loop',
     description:
-      'Field guides and ROI playbooks on 24/7 bilingual AI voice receptionists, HIPAA medical clinic automation, legal intake pipelines, and staff AI training.',
+      'Notes from the work: AI in clinics, billing, and small business, and the human who checks the machine.',
     canonical: `${DOMAIN}/blog`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  },
+  {
+    path: '/blog/the-jobs-ai-creates',
+    file: 'blog--the-jobs-ai-creates.html',
+    lang: 'en',
+    ogType: 'article',
+    schemaType: 'Article',
+    datePublished: '2026-12-02',
+    title: 'The Jobs AI Creates: Who Checks the Machine? | AI Dynamics',
+    h1: 'The Jobs AI Creates: Who Checks the Machine?',
+    description:
+      'AI does not remove the human from healthcare work. It moves the human to the check. Here is what that work looks like, what it pays, and how I am preparing for it.',
+    canonical: `${DOMAIN}/blog/the-jobs-ai-creates`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  },
+  {
+    path: '/blog/human-in-the-loop-test-set',
+    file: 'blog--human-in-the-loop-test-set.html',
+    lang: 'en',
+    ogType: 'article',
+    schemaType: 'Article',
+    datePublished: '2026-12-02',
+    title: 'The 20 Case Human-in-the-Loop Test Set | AI Dynamics',
+    h1: 'Human-in-the-Loop Test Set: 20 Cases',
+    description:
+      'Twenty fictional billing and front desk cases that show where clinic AI breaks. Run your tools against them before they touch a claim.',
+    canonical: `${DOMAIN}/blog/human-in-the-loop-test-set`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
   {
@@ -402,14 +454,36 @@ function buildRouteJsonLd(route) {
       url: route.canonical,
       provider: { '@id': `${DOMAIN}/#organization` },
     })
+  } else if (route.schemaType === 'Person') {
+    graph.push({
+      '@type': 'Person',
+      name: 'Jasmel Acosta',
+      jobTitle: 'Founder and CEO, AI Dynamics',
+      description: route.description,
+      url: route.canonical,
+      telephone: '+1-786-643-2099',
+      sameAs: ['https://www.linkedin.com/in/jasmel-acosta-a20595271'],
+      worksFor: { '@id': `${DOMAIN}/#organization` },
+    })
+  } else if (route.schemaType === 'Service') {
+    graph.push({
+      '@type': 'Service',
+      name: route.h1,
+      serviceType: 'Healthcare AI Audit and Human-in-the-Loop Quality',
+      description: route.description,
+      url: route.canonical,
+      provider: { '@id': `${DOMAIN}/#organization` },
+    })
   } else if (route.ogType === 'article') {
     graph.push({
-      '@type': 'BlogPosting',
+      '@type': route.schemaType || 'BlogPosting',
       headline: route.h1,
       description: route.description,
+      datePublished: route.datePublished || '2026-12-02',
+      dateModified: route.datePublished || '2026-12-02',
       mainEntityOfPage: route.canonical,
-      author: { '@type': 'Person', name: 'Jasmel Acosta' },
-      publisher: { '@id': `${DOMAIN}/#organization` },
+      author: { '@type': 'Person', name: 'Jasmel Acosta', url: `${DOMAIN}/resume` },
+      publisher: { '@type': 'Organization', name: 'AI Dynamics', url: DOMAIN },
     })
   } else {
     graph.push({
@@ -439,7 +513,9 @@ function buildFallbackBody(route) {
           <a href="${DOMAIN}/projects" style="color:#c9a96e;margin-right:16px;">${projects.length} Production AI Systems</a>
           <a href="${DOMAIN}/process" style="color:#c9a96e;margin-right:16px;">Our Embedded Process</a>
           <a href="${DOMAIN}/booking" style="color:#c9a96e;margin-right:16px;">Book Session</a>
-          <a href="${DOMAIN}/blog" style="color:#c9a96e;margin-right:16px;">Knowledge Hub</a>
+          <a href="${DOMAIN}/blog" style="color:#c9a96e;margin-right:16px;">Blog</a>
+          <a href="${DOMAIN}/services/ai-audit" style="color:#c9a96e;margin-right:16px;">AI Audit Service</a>
+          <a href="${DOMAIN}/resume" style="color:#c9a96e;margin-right:16px;">Resume</a>
           <a href="${DOMAIN}/privacy" style="color:#c9a96e;">Privacy Policy</a>
         </nav>
       </main>

@@ -82,6 +82,12 @@ const Navigation = () => {
       icon: Cpu,
     },
     {
+      title: 'AI Audit Services (20-Case Test)',
+      desc: 'We test your clinic AI against 20 failure cases before claims go out',
+      href: '/services/ai-audit',
+      icon: Shield,
+    },
+    {
       title: '21 Deployed AI Systems',
       desc: 'Computer vision, autonomous agents, IoT & enterprise apps',
       href: '/projects',
@@ -304,7 +310,7 @@ const Navigation = () => {
                 </AnimatePresence>
               </div>
 
-              {/* Direct Quick Link: Pricing */}
+              {/* Direct Quick Links: Pricing, Blog, Resume */}
               <a
                 href="/#pricing"
                 className="text-sm text-luxury-silver hover:text-luxury-champagne transition-colors relative group py-2"
@@ -312,6 +318,20 @@ const Navigation = () => {
                 Pricing
                 <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-luxury-gold group-hover:w-full transition-all duration-300" />
               </a>
+              <Link
+                to="/blog"
+                className="text-sm text-luxury-silver hover:text-luxury-champagne transition-colors relative group py-2"
+              >
+                Blog
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-luxury-gold group-hover:w-full transition-all duration-300" />
+              </Link>
+              <Link
+                to="/resume"
+                className="text-sm text-luxury-silver hover:text-luxury-champagne transition-colors relative group py-2"
+              >
+                Resume
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-luxury-gold group-hover:w-full transition-all duration-300" />
+              </Link>
             </nav>
 
             {/* Right Side (Language + Get Started CTA; "Log In" moved to bottom footer menu) */}
@@ -485,6 +505,13 @@ const Navigation = () => {
                       </a>
                     )
                   })}
+                  <Link
+                    to="/resume"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-base text-white hover:text-luxury-champagne transition-colors py-2 block font-medium"
+                  >
+                    Resume
+                  </Link>
                 </div>
               </div>
 

@@ -76,6 +76,10 @@ Full interactive architecture catalog: https://www.aidynamic.pro/projects
 - [Rapid Digital Launch & Urgent Web](https://www.aidynamic.pro/projects/rapid-digital-launch-urgent-web): 72-hour full-stack enterprise web and lead-gen deployment.
 
 ## High-Intent Guides & Articles
+- [The Jobs AI Creates: Who Checks the Machine?](https://www.aidynamic.pro/blog/the-jobs-ai-creates)
+- [Human-in-the-Loop Test Set: 20 Fictional Clinic Cases](https://www.aidynamic.pro/blog/human-in-the-loop-test-set)
+- [AI Audit Services for Clinics (Miami)](https://www.aidynamic.pro/services/ai-audit)
+- [Founder Resume & Proof History: Jasmel Acosta](https://www.aidynamic.pro/resume)
 - [24/7 Bilingual AI Phone Receptionist in Miami](https://www.aidynamic.pro/blog/ai-phone-receptionist-miami)
 - [Medical Clinic & Billing Workflow Automation](https://www.aidynamic.pro/blog/medical-clinic-automation)
 - [Legal Intake & Law Firm Automation](https://www.aidynamic.pro/blog/legal-intake-automation)

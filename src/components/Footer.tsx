@@ -8,6 +8,7 @@ const Footer = () => {
 
   const footerLinks = {
     services: [
+      { label: 'AI Audit Services', href: '/services/ai-audit' },
       { label: 'Projects & Systems', href: '/projects' },
       { label: 'AI Automation & Agents', href: '/projects?pillar=applied-ai' },
       { label: 'Computer Vision & Defect AI', href: '/projects?pillar=spatial-vision' },
@@ -18,6 +19,7 @@ const Footer = () => {
     company: [
       { label: 'Deployed Projects', href: '/projects' },
       { label: 'Founders', href: '/founders' },
+      { label: 'Resume (Jasmel Acosta)', href: '/resume' },
       { label: 'Blog & Intel', href: '/blog' },
       { label: 'Our Process', href: '/process' },
       { label: 'Contact', href: '/#contact' },

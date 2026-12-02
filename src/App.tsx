@@ -14,6 +14,10 @@ const OurProcess = lazy(() => import('./pages/OurProcess'))
 const Booking = lazy(() => import('./pages/Booking'))
 const Founders = lazy(() => import('./pages/Founders'))
 const Blog = lazy(() => import('./pages/Blog'))
+const TheJobsAICreates = lazy(() => import('./pages/blog/TheJobsAICreates'))
+const HumanInTheLoopTestSet = lazy(() => import('./pages/blog/HumanInTheLoopTestSet'))
+const AIAuditService = lazy(() => import('./pages/services/AIAuditService'))
+const Resume = lazy(() => import('./pages/Resume'))
 const AgenticWebsite = lazy(() => import('./pages/AgenticWebsite'))
 const AISeo = lazy(() => import('./pages/AISeo'))
 const ZeroG = lazy(() => import('./pages/ZeroG'))
@@ -72,7 +76,11 @@ function App() {
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/founders" element={<Founders />} />
+          <Route path="/resume" element={<Resume />} />
+          <Route path="/services/ai-audit" element={<AIAuditService />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/the-jobs-ai-creates" element={<TheJobsAICreates />} />
+          <Route path="/blog/human-in-the-loop-test-set" element={<HumanInTheLoopTestSet />} />
           <Route path="/blog/ai-phone-receptionist-miami" element={<AIPhoneReceptionistMiami />} />
           <Route path="/blog/medical-clinic-automation" element={<MedicalClinicAutomation />} />
           <Route path="/blog/legal-intake-automation" element={<LegalIntakeAutomation />} />

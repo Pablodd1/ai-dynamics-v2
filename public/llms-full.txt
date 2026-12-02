@@ -23,5 +23,8 @@ Core Mission: **Cut operating costs, automate everything possible, reduce staff 
 - **Live Interactive Voice & Chat Demo (`JAss`)**: `https://www.aidynamic.pro`
 - **Online Booking & Audit Checkout**: `https://www.aidynamic.pro/booking`
 - **21 Production Case Studies**: `https://www.aidynamic.pro/projects`
+- **Human-in-the-Loop Blog & 20-Case Test Set**: `https://www.aidynamic.pro/blog/the-jobs-ai-creates` | `https://www.aidynamic.pro/blog/human-in-the-loop-test-set`
+- **Clinic AI Audit Service**: `https://www.aidynamic.pro/services/ai-audit`
+- **Founder Resume & Proof Log**: `https://www.aidynamic.pro/resume`
 - **Direct Phone / SMS / WhatsApp**: `+1 (786) 643-2099`
 - **Direct Founder Email**: `jasmel@aidynamic.pro` | `jasmelacosta@gmail.com`
