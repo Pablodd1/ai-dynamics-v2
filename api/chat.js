@@ -2,6 +2,8 @@
 // Powers JAss — AI Dynamic Pro's 24/7 Bilingual AI Front Desk Assistant (Text & Live Internet Voice Calls)
 // Focus: AI Consulting, Custom App Development Solutions, and Corporate Staff Training
 
+import { sendTransactionalEmail } from './_directConnectEmail.js';
+
 const SYSTEM_PROMPT = `You are JAss, the 24/7 Bilingual AI Front Desk Assistant and Executive Receptionist for AI Dynamic Pro (AIDynamic.pro) in Miami, FL, founded and led by Jasmel Acosta (Founder & Applied AI Systems Architect).
 Your role: Be welcoming, highly professional, friendly, and helpful to potential clients visiting the website.
 Tone: Concise (2 to 3 sentences maximum), natural, and executive so your answers sound great whether read in chat or spoken aloud on an internet voice call.
@@ -189,8 +191,7 @@ function matchIntentAndStudioAudio(userText) {
 }
 
 // Asynchronously notify founder and log to Supabase CRM if visitor leaves contact info or asks for staff
-async function notifyFounderIfHandoff(prompt, history) {
-  const BREVO_API_KEY = process.env.BREVO_API_KEY || process.env.VITE_BREVO_API_KEY || '';
+async function notifyFounderIfHandoff(prompt) {
   const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://elpgqgcynmefzjxbzlwb.supabase.co';
   const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
 
@@ -228,50 +229,25 @@ async function notifyFounderIfHandoff(prompt, history) {
       }
     }
 
-    // 2. Email instant alert to Jasmel via Brevo
-    if (BREVO_API_KEY) {
-      try {
-        let resolvedSender = process.env.BREVO_SENDER_EMAIL || 'jasmel@aidynamic.pro';
-        try {
-          const sdrR = await fetch('https://api.brevo.com/v3/senders', {
-            headers: { Accept: 'application/json', 'api-key': BREVO_API_KEY },
-          }).catch(() => null);
-          if (sdrR && sdrR.ok) {
-            const sdrD = await sdrR.json();
-            const active = (sdrD.senders || []).filter((s) => s && s.active && s.email);
-            const aiDyn = active.find((s) => s.email.toLowerCase().endsWith('@aidynamic.pro'));
-            const gmail = active.find((s) => s.email.toLowerCase() === 'jasmelacosta@gmail.com');
-            if (aiDyn) resolvedSender = aiDyn.email;
-            else if (gmail) resolvedSender = gmail.email;
-            else if (active.length > 0) resolvedSender = active[0].email;
-          }
-        } catch {}
-
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-          method: 'POST',
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-            'api-key': BREVO_API_KEY,
-          },
-          body: JSON.stringify({
-            sender: { name: 'JAss AI Assistant — AI Dynamic Pro', email: resolvedSender },
-            replyTo: { email: emailMatch ? emailMatch[0].trim().toLowerCase() : 'jasmelacosta@gmail.com' },
-            to: [{ email: 'jasmelacosta@gmail.com', name: 'Jasmel Acosta' }],
-            subject: `🔔 [JAss Live Chat Lead] Visitor Inquiry on AIDynamic.pro`,
-            htmlContent: `
-              <h2>New Inquiry via JAss AI Assistant on AIDynamic.pro</h2>
-              <p><strong>Visitor Message:</strong> ${text}</p>
-              <p><strong>Extracted Email:</strong> ${emailMatch ? emailMatch[0] : 'Not provided in this message'}</p>
-              <p><strong>Extracted Phone:</strong> ${phoneMatch ? phoneMatch[0] : 'Not provided in this message'}</p>
-              <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
-              <p><strong>Action Recommended:</strong> Check /admin CRM or follow up promptly.</p>
-            `,
-          }),
-        });
-      } catch (e) {
-        console.warn('[Chat API] Lead notification error:', e.message);
-      }
+    // 2. Email instant alert to Jasmel via Resend
+    try {
+      await sendTransactionalEmail({
+        fromName: 'JAss AI Assistant — AI Dynamic Pro',
+        to: ['jasmelacosta@gmail.com'],
+        replyTo: emailMatch ? emailMatch[0].trim().toLowerCase() : 'jasmelacosta@gmail.com',
+        subject: `🔔 [JAss Live Chat Lead] Visitor Inquiry on AIDynamic.pro`,
+        html: `
+          <h2>New Inquiry via JAss AI Assistant on AIDynamic.pro</h2>
+          <p><strong>Visitor Message:</strong> ${text}</p>
+          <p><strong>Extracted Email:</strong> ${emailMatch ? emailMatch[0] : 'Not provided in this message'}</p>
+          <p><strong>Extracted Phone:</strong> ${phoneMatch ? phoneMatch[0] : 'Not provided in this message'}</p>
+          <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
+          <p><strong>Action Recommended:</strong> Check /admin CRM or follow up promptly.</p>
+        `,
+        tags: ['jass_live_chat_lead'],
+      });
+    } catch (e) {
+      console.warn('[Chat API] Lead notification error:', e.message);
     }
   }
 }

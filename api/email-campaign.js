@@ -5,7 +5,78 @@ import {
   buildYcPlainColdEmail,
   buildYcPlainTextEmail,
   PROJECT_DOMAIN,
+  sendTransactionalEmail,
 } from './_directConnectEmail.js';
+
+const INSTANTLY_API_BASE = 'https://api.instantly.ai/api/v2';
+
+const INSTANTLY_SEQUENCE_DEFS = [
+  {
+    key: 'seg1_miami_b2b',
+    campaignName: 'AI Dynamic Pro — Seg 1: Miami Business Owners & CEOs (5-Step YC Sequence)',
+    openerId: 'email_1_voice_jass',
+  },
+  {
+    key: 'seg2_medical_medspa',
+    campaignName: 'AI Dynamic Pro — Seg 2: Medical, Dental & MedSpas (5-Step YC Sequence)',
+    openerId: 'email_2_audit_99',
+  },
+  {
+    key: 'seg3_contractors_gc',
+    campaignName: 'AI Dynamic Pro — Seg 3: Contractors & Property Services (5-Step YC Sequence)',
+    openerId: 'email_3_staff_training',
+  },
+  {
+    key: 'seg4_legal_realestate',
+    campaignName: 'AI Dynamic Pro — Seg 4: Legal & Real Estate (5-Step YC Sequence)',
+    openerId: 'email_4_before_after',
+  },
+];
+
+function formatInstantlyTemplateVars(raw = '') {
+  return String(raw || '')
+    .replace(/\{\{company\}\}/g, '{{companyName}}')
+    .replace(/\{\{name\}\}/g, '{{firstName}}')
+    .replace(/utm_source=brevo/g, 'utm_source=instantly');
+}
+
+function buildInstantlyStepsForOpener(openerId) {
+  const stepSpecs = [
+    { id: openerId, delayDays: 0 },
+    { id: 'yc_followup_day4_bump1', delayDays: 3 },
+    { id: 'email_5_founder_checkin', delayDays: 4 },
+    { id: 'yc_followup_day9_proof2', delayDays: 3 },
+    { id: 'yc_followup_day16_breakup', delayDays: 5 },
+  ];
+
+  const steps = [];
+  for (const spec of stepSpecs) {
+    const camp = CAMPAIGNS[spec.id];
+    if (!camp) continue;
+    const rawHtml = camp.buildHtml({
+      name: '{{firstName}}',
+      company: '{{companyName}}',
+      isBrevoCampaignDraft: false,
+    });
+    const subject = formatInstantlyTemplateVars(camp.subject);
+    const body = formatInstantlyTemplateVars(rawHtml);
+    steps.push({
+      type: 'email',
+      delay: spec.delayDays,
+      delay_unit: 'days',
+      pre_delay: 0,
+      pre_delay_unit: 'days',
+      variants: [
+        {
+          subject,
+          body,
+          v_disabled: false,
+        },
+      ],
+    });
+  }
+  return steps;
+}
 
 function resolveYcRecipient({
   name = 'there',
@@ -403,9 +474,60 @@ export default async function handler(req, res) {
     process.env.GOOGLE_BUSINESS_URL ||
     'https://www.google.com/search?q=AI+Dynamic+Pro+Miami';
 
-  // GET: Return campaign metadata, GA4 config, Google Business Profile posts, or live Brevo Audit
+  // GET: Return campaign metadata, GA4 config, Google Business Profile posts, or live Instantly / Brevo Audit
   if (req.method === 'GET') {
     const queryAction = req.query?.action || '';
+    const instantlyKey = (process.env.INSTANTLY_API_KEY || '').trim();
+
+    if (queryAction === 'instantly_audit') {
+      if (!instantlyKey) {
+        return res.status(200).json({
+          success: false,
+          instantlyConfigured: false,
+          resendConfigured: Boolean((process.env.RESEND_API_KEY || '').trim()),
+          message: 'INSTANTLY_API_KEY is not configured in Vercel environment variables yet.',
+          plannedSequences: INSTANTLY_SEQUENCE_DEFS.map((d) => ({
+            key: d.key,
+            campaignName: d.campaignName,
+            steps: buildInstantlyStepsForOpener(d.openerId).length,
+          })),
+        });
+      }
+      try {
+        const iHeaders = {
+          Accept: 'application/json',
+          Authorization: `Bearer ${instantlyKey}`,
+        };
+        const [accRes, campRes] = await Promise.all([
+          fetch(`${INSTANTLY_API_BASE}/accounts?limit=100`, { headers: iHeaders }).catch(() => null),
+          fetch(`${INSTANTLY_API_BASE}/campaigns?limit=100`, { headers: iHeaders }).catch(() => null),
+        ]);
+        const accountsData = accRes && accRes.ok ? await accRes.json().catch(() => ({})) : { errorStatus: accRes?.status || null };
+        const campaignsData = campRes && campRes.ok ? await campRes.json().catch(() => ({})) : { errorStatus: campRes?.status || null };
+        const accountsList = Array.isArray(accountsData?.items) ? accountsData.items : Array.isArray(accountsData) ? accountsData : [];
+        const campaignsList = Array.isArray(campaignsData?.items) ? campaignsData.items : Array.isArray(campaignsData) ? campaignsData : [];
+        return res.status(200).json({
+          success: Boolean(accRes?.ok || campRes?.ok),
+          instantlyConfigured: true,
+          resendConfigured: Boolean((process.env.RESEND_API_KEY || '').trim()),
+          accountCount: accountsList.length,
+          accounts: accountsList.map((a) => ({
+            email: a.email,
+            status: a.status,
+            warmup_status: a.warmup_status,
+            daily_limit: a.daily_limit,
+          })),
+          campaignCount: campaignsList.length,
+          campaigns: campaignsList.map((c) => ({
+            id: c.id,
+            name: c.name,
+            status: c.status,
+          })),
+        });
+      } catch (err) {
+        return res.status(500).json({ error: err?.message || 'Instantly audit failed' });
+      }
+    }
 
     if (queryAction === 'audit' && BREVO_API_KEY) {
       try {
@@ -585,11 +707,143 @@ export default async function handler(req, res) {
       leadsToSave = [],
       batchOffset = 0,
       batchLimit = 0,
+      instantlyCampaignId = '',
+      forceCreate = false,
     } = req.body || {};
+
+    const INSTANTLY_API_KEY = (process.env.INSTANTLY_API_KEY || '').trim();
+
+    if (action === 'instantly_sync_campaigns') {
+      if (!INSTANTLY_API_KEY) {
+        return res.status(400).json({
+          error: 'INSTANTLY_API_KEY is not configured in Vercel environment variables.',
+        });
+      }
+      const iHeaders = {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${INSTANTLY_API_KEY}`,
+      };
+      const existingRes = await fetch(`${INSTANTLY_API_BASE}/campaigns?limit=100`, {
+        headers: { Accept: 'application/json', Authorization: `Bearer ${INSTANTLY_API_KEY}` },
+      }).catch(() => null);
+      const existingJson = existingRes && existingRes.ok ? await existingRes.json().catch(() => ({})) : {};
+      const existingItems = Array.isArray(existingJson?.items) ? existingJson.items : Array.isArray(existingJson) ? existingJson : [];
+
+      const results = [];
+      for (const def of INSTANTLY_SEQUENCE_DEFS) {
+        const match = existingItems.find((c) => c?.name === def.campaignName);
+        if (match && !forceCreate) {
+          results.push({ key: def.key, id: match.id, name: def.name || def.campaignName, action: 'exists' });
+          continue;
+        }
+        const steps = buildInstantlyStepsForOpener(def.openerId);
+        const createRes = await fetch(`${INSTANTLY_API_BASE}/campaigns`, {
+          method: 'POST',
+          headers: iHeaders,
+          body: JSON.stringify({
+            name: def.campaignName,
+            sequences: [{ steps }],
+          }),
+        }).catch(() => null);
+        const createData = createRes ? await createRes.json().catch(() => ({})) : {};
+        results.push({
+          key: def.key,
+          ok: Boolean(createRes?.ok),
+          status: createRes?.status || null,
+          id: createData?.id || null,
+          name: def.campaignName,
+          stepCount: steps.length,
+          error: createRes?.ok ? null : createData,
+        });
+      }
+      return res.status(200).json({ success: true, synced: results });
+    }
+
+    if (action === 'instantly_push_leads') {
+      if (!INSTANTLY_API_KEY) {
+        return res.status(400).json({
+          error: 'INSTANTLY_API_KEY is not configured in Vercel environment variables.',
+        });
+      }
+      const targetCampUuid = String(instantlyCampaignId || '').trim();
+      const rawLeads = Array.isArray(leadsToSave) ? leadsToSave : [];
+      if (!targetCampUuid || rawLeads.length === 0) {
+        return res.status(400).json({
+          error: 'instantlyCampaignId and non-empty leadsToSave array are required.',
+        });
+      }
+      const formattedLeads = rawLeads
+        .filter((l) => l && l.email && String(l.email).includes('@'))
+        .slice(0, 1000)
+        .map((l) => ({
+          email: String(l.email).trim().toLowerCase(),
+          first_name: String(l.firstName || l.first_name || l.name || '').trim().split(/\s+/)[0] || '',
+          last_name: String(l.lastName || l.last_name || '').trim(),
+          company_name: String(l.company || l.company_name || '').trim(),
+          ...(l.phone ? { phone: String(l.phone).trim() } : {}),
+        }));
+
+      const pushRes = await fetch(`${INSTANTLY_API_BASE}/leads/add`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${INSTANTLY_API_KEY}`,
+        },
+        body: JSON.stringify({
+          campaign_id: targetCampUuid,
+          leads: formattedLeads,
+          skip_if_in_workspace: true,
+        }),
+      });
+      const pushData = await pushRes.json().catch(() => ({}));
+      return res.status(pushRes.status).json({
+        success: pushRes.ok,
+        submittedCount: formattedLeads.length,
+        instantlyResponse: pushData,
+      });
+    }
+
+    // Resend test-send support for previewing any template even without Brevo
+    if (action === 'send' && mode === 'test' && (process.env.RESEND_API_KEY || '').trim()) {
+      const camp = CAMPAIGNS[campaignId] || CAMPAIGNS.email_1_voice_jass;
+      const recipient = Array.isArray(customRecipients) && customRecipients[0]
+        ? customRecipients[0]
+        : { email: 'jasmelacosta@gmail.com', name: 'Jasmel Acosta', company: 'AI Dynamic Pro' };
+      const subject = (customSubject || camp.subject)
+        .replace(/\{\{company\}\}/g, recipient.company || 'your business')
+        .replace(/\{\{name\}\}/g, recipient.name || 'there');
+      const html = camp.buildHtml({
+        name: recipient.name || 'Jasmel',
+        email: recipient.email,
+        company: recipient.company || 'AI Dynamic Pro',
+      });
+      const text = typeof camp.buildText === 'function'
+        ? camp.buildText({ name: recipient.name || 'Jasmel', company: recipient.company || 'AI Dynamic Pro' })
+        : '';
+      const sendRes = await sendTransactionalEmail({
+        fromName: senderName || 'Jasmel Acosta — AI Dynamic Pro',
+        to: [recipient.email],
+        replyTo: replyToEmail || 'jasmel@aidynamic.pro',
+        subject: `[TEST] ${subject}`,
+        html,
+        text,
+        tags: [camp.utmCampaign, 'template_test'],
+      });
+      return res.status(sendRes.ok ? 200 : 500).json({
+        success: sendRes.ok,
+        provider: 'resend',
+        campaignId: camp.id,
+        recipient: recipient.email,
+        resendId: sendRes.id || null,
+        error: sendRes.error || null,
+      });
+    }
 
     if (!BREVO_API_KEY) {
       return res.status(400).json({
-        error: 'BREVO_API_KEY / VITE_BREVO_API_KEY is not configured in environment variables.',
+        error: 'BREVO_API_KEY is not configured; use Resend (transactional) or Instantly actions.',
       });
     }
 

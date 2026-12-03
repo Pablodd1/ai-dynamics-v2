@@ -2,16 +2,15 @@ import { createClient } from '@supabase/supabase-js'
 import crypto from 'node:crypto'
 import {
   PROJECT_DOMAIN,
-  normalizePhoneE164,
-  resolveVerifiedBrevoSender,
   buildDirectConnectHubLetter,
   buildFounderFastActionAlertHtml,
+  sendTransactionalEmail,
+  cancelScheduledEmail,
 } from './_directConnectEmail.js'
 import { detectBotSubmission } from './_botShield.js'
 import { sendTelegramFounderAlert } from './_telegramNotify.js'
 
 const FOUNDER_EMAIL = process.env.FOUNDER_NOTIFICATION_EMAIL || 'jasmelacosta@gmail.com'
-const BREVO_LIST_ID = 36
 
 export const OFFER_CATALOG = {
   audit_99: {
@@ -181,54 +180,6 @@ async function saveLeadRecord({ name, email, phone, company, offerId, status, so
   }
 }
 
-async function upsertBrevoContact({ email, name, phone, company, offerId, segment }) {
-  const brevoKey = process.env.BREVO_API_KEY
-  if (!brevoKey || !email) return
-  try {
-    const parts = String(name || '').trim().split(/\s+/)
-    const firstName = parts[0] || ''
-    const lastName = parts.slice(1).join(' ')
-    const normalizedPhone = normalizePhoneE164(phone)
-
-    await fetch('https://api.brevo.com/v3/contacts', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'api-key': brevoKey,
-      },
-      body: JSON.stringify({
-        email: email.trim().toLowerCase(),
-        attributes: {
-          FIRSTNAME: firstName,
-          LASTNAME: lastName,
-          COMPANY: company || '',
-          ...(normalizedPhone ? { SMS: normalizedPhone } : {}),
-          SERVICE_INTEREST: offerId || 'audit_99',
-          SEGMENT: segment || 'paid_ads',
-        },
-        listIds: [BREVO_LIST_ID],
-        updateEnabled: true,
-      }),
-    })
-  } catch (err) {
-    console.error('[checkout] Brevo contact warning:', err?.message)
-  }
-}
-
-async function cancelBrevoBatch(batchId) {
-  const brevoKey = process.env.BREVO_API_KEY
-  if (!brevoKey || !batchId) return false
-  try {
-    const res = await fetch(`https://api.brevo.com/v3/smtp/email/${encodeURIComponent(batchId)}`, {
-      method: 'DELETE',
-      headers: { 'api-key': brevoKey },
-    })
-    return res.ok
-  } catch {
-    return false
-  }
-}
-
 async function sendMetaCapiEvent(req, payload) {
   const pixelId = process.env.META_PIXEL_ID || process.env.VITE_META_PIXEL_ID
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN
@@ -363,7 +314,7 @@ export default async function handler(req, res) {
 
         const batchToCancel = batchIdQuery || meta.abandon_batch_id
         if (paid && batchToCancel) {
-          await cancelBrevoBatch(batchToCancel)
+          await cancelScheduledEmail(batchToCancel)
         }
 
         const customerEmail =
@@ -384,38 +335,28 @@ export default async function handler(req, res) {
             notes: `Stripe Session ${sessionId} PAID ($${amountUsd} USD). Ref: ${meta.ref_code || 'none'}`,
           })
 
-          const brevoKey = process.env.BREVO_API_KEY
-          if (brevoKey) {
-            const sender = await resolveVerifiedBrevoSender(brevoKey)
-            await fetch('https://api.brevo.com/v3/smtp/email', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'api-key': brevoKey,
-              },
-              body: JSON.stringify({
-                sender,
-                to: [{ email: FOUNDER_EMAIL, name: 'Jasmel Acosta' }],
-                replyTo: { email: customerEmail, name: customerName },
-                subject: `STRIPE SALE VERIFIED ($${amountUsd}) — ${customerName} (${offer.title})`,
-                htmlContent: buildFounderFastActionAlertHtml({
-                  badge: `STRIPE PAYMENT VERIFIED · $${amountUsd} USD`,
-                  headline: offer.title,
-                  name: customerName,
-                  phone: customerPhone,
-                  email: customerEmail,
-                  company: meta.company || '',
-                  mode: 'Stripe Checkout Paid',
-                  topic: `${offer.id} · Attribution: ${meta.attribution || 'direct'}`,
-                  detailRows: [
-                    ['Amount Collected', `$${amountUsd} USD`],
-                    ['Stripe Session ID', sessionId],
-                    ['Referral Code', meta.ref_code || 'None'],
-                  ],
-                }),
-              }),
-            }).catch(() => {})
-          }
+          await sendTransactionalEmail({
+            fromName: 'AI Dynamic Pro — Stripe Alert',
+            to: [FOUNDER_EMAIL],
+            replyTo: customerEmail,
+            subject: `STRIPE SALE VERIFIED ($${amountUsd}) — ${customerName} (${offer.title})`,
+            html: buildFounderFastActionAlertHtml({
+              badge: `STRIPE PAYMENT VERIFIED · $${amountUsd} USD`,
+              headline: offer.title,
+              name: customerName,
+              phone: customerPhone,
+              email: customerEmail,
+              company: meta.company || '',
+              mode: 'Stripe Checkout Paid',
+              topic: `${offer.id} · Attribution: ${meta.attribution || 'direct'}`,
+              detailRows: [
+                { label: 'Amount Collected', value: `$${amountUsd} USD` },
+                { label: 'Stripe Session ID', value: sessionId },
+                { label: 'Referral Code', value: meta.ref_code || 'None' },
+              ],
+            }),
+            tags: ['stripe_sale_verified'],
+          }).catch(() => {})
         }
 
         return res.status(200).json({
@@ -452,7 +393,7 @@ export default async function handler(req, res) {
     }
 
     if (action === 'cancel_abandon') {
-      const cancelled = await cancelBrevoBatch(body.batch_id)
+      const cancelled = await cancelScheduledEmail(body.batch_id)
       return res.status(200).json({ success: true, cancelled })
     }
 
@@ -494,82 +435,59 @@ export default async function handler(req, res) {
         notes: `15-min abandoned checkout armed for ${offer.title} ($${offer.priceUsd}). Ref: ${refCode || 'none'}`,
       })
 
-      await upsertBrevoContact({
-        email,
-        name,
-        phone,
-        company,
-        offerId: offer.id,
+      const scheduledAt = new Date(Date.now() + 15 * 60 * 1000).toISOString()
+      const firstName = name.split(/\s+/)[0] || name
+      const resumeUrl = `${origin}/offer?offer=${encodeURIComponent(offer.id)}&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&lang=${isEs ? 'es' : 'en'}&utm_source=resend&utm_medium=abandon_recovery&utm_campaign=15min_step1_recovery`
+
+      const extraBoxHtml = `
+        <div style="margin:20px 0;padding:18px 20px;border:1px solid #d4af37;border-radius:12px;background:#111318;color:#f8fafc;">
+          <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#d4af37;font-weight:700;">
+            ${isEs ? 'TU RESERVA PRIORITARIA SIGUE ACTIVA' : 'YOUR PRIORITY SLOT IS STILL HELD'}
+          </p>
+          <p style="margin:0 0 10px;font-size:16px;font-weight:700;color:#ffffff;">
+            ${isEs ? offer.titleEs : offer.title} — $${offer.priceUsd} USD${offer.interval ? '/mo' : ''}
+          </p>
+          <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+            ${isEs ? offer.guaranteeEs : offer.guarantee}
+          </p>
+          <a href="${resumeUrl}" style="display:inline-block;padding:12px 22px;background:#d4af37;color:#0b0c10;font-weight:800;font-size:13px;border-radius:8px;text-decoration:none;">
+            ${isEs ? 'Completar Activación Ahora ->' : 'Complete Your Priority Checkout ->'}
+          </a>
+        </div>
+      `
+
+      const htmlContent = buildDirectConnectHubLetter({
+        firstName,
+        emailParam: email,
         segment: offer.segment,
+        utmCampaign: '15min_step1_recovery',
+        openingPara1: isEs
+          ? `Notamos que iniciaste el paso 1 para ${offer.titleEs} pero cerraste antes de confirmar tu espacio de ingeniería.`
+          : `We noticed you completed Step 1 for ${offer.title} but paused before locking in your engineering slot.`,
+        openingPara2: isEs
+          ? `Como ya ingresaste tus datos, dejamos tu enlace prioritario abierto junto con acceso directo con Jasmel Acosta en Miami por llamada, WhatsApp o videollamada sin costo adicional.`
+          : `Because you already started your request, we kept your priority checkout link open below along with direct access to Jasmel Acosta in Miami via phone, WhatsApp, or instant video call.`,
+        extraBoxHtml,
+        closingPara1: isEs
+          ? `Si prefieres revisar tu flujo actual antes de pagar, responde este correo o agenda tu sesión directa en 1 clic.`
+          : `Prefer to review your current workflow with our engineering lead before checking out? Reply to this email or launch our 1-click Direct Connect hub.`,
+        closingPara2: isEs
+          ? `Nos vemos del otro lado — AI Dynamic Pro (Miami ↔ LATAM).`
+          : `Talk soon — AI Dynamic Pro Engineering (Miami, FL).`,
       })
 
-      let batchId = null
-      let scheduledAt = null
-      const brevoKey = process.env.BREVO_API_KEY
-      if (brevoKey) {
-        batchId = crypto.randomUUID()
-        scheduledAt = new Date(Date.now() + 15 * 60 * 1000).toISOString()
-        const sender = await resolveVerifiedBrevoSender(brevoKey)
-        const firstName = name.split(/\s+/)[0] || name
-        const resumeUrl = `${origin}/offer?offer=${encodeURIComponent(offer.id)}&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&lang=${isEs ? 'es' : 'en'}&utm_source=brevo&utm_medium=abandon_recovery&utm_campaign=15min_step1_recovery`
-
-        const extraBoxHtml = `
-          <div style="margin:20px 0;padding:18px 20px;border:1px solid #d4af37;border-radius:12px;background:#111318;color:#f8fafc;">
-            <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#d4af37;font-weight:700;">
-              ${isEs ? 'TU RESERVA PRIORITARIA SIGUE ACTIVA' : 'YOUR PRIORITY SLOT IS STILL HELD'}
-            </p>
-            <p style="margin:0 0 10px;font-size:16px;font-weight:700;color:#ffffff;">
-              ${isEs ? offer.titleEs : offer.title} — $${offer.priceUsd} USD${offer.interval ? '/mo' : ''}
-            </p>
-            <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.5;">
-              ${isEs ? offer.guaranteeEs : offer.guarantee}
-            </p>
-            <a href="${resumeUrl}" style="display:inline-block;padding:12px 22px;background:#d4af37;color:#0b0c10;font-weight:800;font-size:13px;border-radius:8px;text-decoration:none;">
-              ${isEs ? 'Completar Activación Ahora ->' : 'Complete Your Priority Checkout ->'}
-            </a>
-          </div>
-        `
-
-        const htmlContent = buildDirectConnectHubLetter({
-          firstName,
-          emailParam: email,
-          segment: offer.segment,
-          utmCampaign: '15min_step1_recovery',
-          openingPara1: isEs
-            ? `Notamos que iniciaste el paso 1 para ${offer.titleEs} pero cerraste antes de confirmar tu espacio de ingeniería.`
-            : `We noticed you completed Step 1 for ${offer.title} but paused before locking in your engineering slot.`,
-          openingPara2: isEs
-            ? `Como ya ingresaste tus datos, dejamos tu enlace prioritario abierto junto con acceso directo con Jasmel Acosta en Miami por llamada, WhatsApp o videollamada sin costo adicional.`
-            : `Because you already started your request, we kept your priority checkout link open below along with direct access to Jasmel Acosta in Miami via phone, WhatsApp, or instant video call.`,
-          extraBoxHtml,
-          closingPara1: isEs
-            ? `Si prefieres revisar tu flujo actual antes de pagar, responde este correo o agenda tu sesión directa en 1 clic.`
-            : `Prefer to review your current workflow with our engineering lead before checking out? Reply to this email or launch our 1-click Direct Connect hub.`,
-          closingPara2: isEs
-            ? `Nos vemos del otro lado — AI Dynamic Pro (Miami ↔ LATAM).`
-            : `Talk soon — AI Dynamic Pro Engineering (Miami, FL).`,
-        })
-
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'api-key': brevoKey,
-          },
-          body: JSON.stringify({
-            sender: { name: 'Jasmel Acosta — AI Dynamic Pro', email: sender },
-            to: [{ email, name }],
-            subject: isEs
-              ? `${firstName}, tu enlace prioritario para ${offer.titleEs} sigue reservado`
-              : `${firstName}, your ${offer.title} slot is held (+ $0 guarantee)`,
-            htmlContent,
-            scheduledAt,
-            batchId,
-          }),
-        }).catch((err) => {
-          console.error('[checkout] Brevo scheduled email error:', err?.message)
-        })
-      }
+      const schedResult = await sendTransactionalEmail({
+        fromName: 'Jasmel Acosta — AI Dynamic Pro',
+        to: [email],
+        replyTo: 'jasmel@aidynamic.pro',
+        subject: isEs
+          ? `${firstName}, tu enlace prioritario para ${offer.titleEs} sigue reservado`
+          : `${firstName}, your ${offer.title} slot is held (+ $0 guarantee)`,
+        html: htmlContent,
+        scheduledAt,
+        tags: ['abandon_recovery_15min'],
+      })
+      const batchId = schedResult.id || null
 
       await sendTelegramFounderAlert({
         badge: `OFFER STEP 1 · $${offer.priceUsd}`,
@@ -611,47 +529,28 @@ export default async function handler(req, res) {
         notes: `Initiated $${offer.priceUsd} ${offer.id}. Ref: ${refCode || 'none'}. Batch: ${abandonBatchId || 'none'}`,
       })
 
-      await upsertBrevoContact({
-        email,
-        name,
-        phone,
-        company,
-        offerId: offer.id,
-        segment: offer.segment,
-      })
-
-      const brevoKey = process.env.BREVO_API_KEY
-      if (brevoKey) {
-        const sender = await resolveVerifiedBrevoSender(brevoKey)
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'api-key': brevoKey,
-          },
-          body: JSON.stringify({
-            sender: { name: 'AI Dynamic Pro — Hot Checkout', email: sender },
-            to: [{ email: FOUNDER_EMAIL, name: 'Jasmel Acosta' }],
-            replyTo: { email, name },
-            subject: `HOT CHECKOUT ($${offer.priceUsd}) — ${name} (${company || offer.segment})`,
-            htmlContent: buildFounderFastActionAlertHtml({
-              badge: `HOT CHECKOUT · $${offer.priceUsd} USD`,
-              headline: offer.title,
-              name,
-              phone,
-              email,
-              company,
-              mode: stripeKey ? 'Stripe Session Launched' : 'Priority Booking Fallback',
-              topic: `${offer.id} · Attribution: ${attributionSummary}`,
-              detailRows: [
-                { label: 'Selected Tier', value: `${offer.title} ($${offer.priceUsd})` },
-                { label: 'Attribution', value: attributionSummary },
-                { label: 'Referral Code', value: refCode || 'None' },
-              ],
-            }),
-          }),
-        }).catch(() => {})
-      }
+      await sendTransactionalEmail({
+        fromName: 'AI Dynamic Pro — Hot Checkout',
+        to: [FOUNDER_EMAIL],
+        replyTo: email,
+        subject: `HOT CHECKOUT ($${offer.priceUsd}) — ${name} (${company || offer.segment})`,
+        html: buildFounderFastActionAlertHtml({
+          badge: `HOT CHECKOUT · $${offer.priceUsd} USD`,
+          headline: offer.title,
+          name,
+          phone,
+          email,
+          company,
+          mode: stripeKey ? 'Stripe Session Launched' : 'Priority Booking Fallback',
+          topic: `${offer.id} · Attribution: ${attributionSummary}`,
+          detailRows: [
+            { label: 'Selected Tier', value: `${offer.title} ($${offer.priceUsd})` },
+            { label: 'Attribution', value: attributionSummary },
+            { label: 'Referral Code', value: refCode || 'None' },
+          ],
+        }),
+        tags: ['hot_checkout_alert'],
+      }).catch(() => {})
 
       await sendTelegramFounderAlert({
         badge: `HOT CHECKOUT · $${offer.priceUsd}`,

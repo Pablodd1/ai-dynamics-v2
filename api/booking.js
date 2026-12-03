@@ -1,10 +1,10 @@
 // Serverless API Endpoint: /api/booking
-// Records consultation bookings in Supabase + Google Calendar + Brevo List #36, sends Instant Founder Mobile Alert + Split-Letter Direct Connect Hub confirmation
+// Records consultation bookings in Supabase + Google Calendar, sends Instant Founder Mobile Alert + Split-Letter Direct Connect Hub confirmation via Resend
 
 import {
   buildDirectConnectHubLetter,
   buildFounderFastActionAlertHtml,
-  resolveVerifiedBrevoSender,
+  sendTransactionalEmail,
 } from './_directConnectEmail.js'
 import { detectBotSubmission } from './_botShield.js'
 import { sendTelegramFounderAlert } from './_telegramNotify.js'
@@ -63,7 +63,6 @@ export default async function handler(req, res) {
   const displayName = String(name).trim()
   const firstName = displayName.split(/\s+/)[0] || 'there'
 
-  const brevoApiKey = (process.env.BREVO_API_KEY || process.env.VITE_BREVO_API_KEY || '').trim()
   const googleClientId = process.env.GOOGLE_CLIENT_ID
   const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET
   const googleRefreshToken = process.env.GOOGLE_REFRESH_TOKEN
@@ -167,104 +166,66 @@ export default async function handler(req, res) {
     }
   }
 
-  // ─── BREVO EMAILS (Direct Connect Hub Standard) ───
-  if (brevoApiKey) {
-    try {
-      await fetch('https://api.brevo.com/v3/contacts', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'api-key': brevoApiKey,
-        },
-        body: JSON.stringify({
-          email: cleanEmail,
-          attributes: {
-            FIRSTNAME: displayName,
-            NAME: displayName,
-            ...(company ? { COMPANY: company } : {}),
-          },
-          listIds: [36],
-          updateEnabled: true,
-        }),
-      }).catch(() => null)
+  // ─── RESEND TRANSACTIONAL EMAILS (Direct Connect Hub Standard) ───
+  try {
+    // 1. Instant Founder Fast-Action Alert (1-tap tel: + Gmail-safe ?admin-sms=)
+    const alertHtml = buildFounderFastActionAlertHtml({
+      badge: 'NEW CONSULTATION BOOKING',
+      headline: `${displayName} booked ${service}`,
+      name: displayName,
+      phone,
+      email: cleanEmail,
+      company,
+      detailRows: [
+        { label: 'Service', value: service },
+        { label: 'Date / Time', value: `${date || 'Pending'} · ${time || 'Pending'} EST` },
+        ...(meetLink ? [{ label: 'Google Meet', value: `<a href="${meetLink}" style="color:#9a7b3e;">${meetLink}</a>` }] : []),
+        ...(message ? [{ label: 'Notes', value: message }] : []),
+      ],
+      mode: 'virtual',
+      topic: `${date || 'upcoming'} ${time || ''}`.trim(),
+    })
 
-      const resolvedSender = await resolveVerifiedBrevoSender(brevoApiKey)
+    await sendTransactionalEmail({
+      fromName: 'AI Dynamic Pro — Booking Alert',
+      to: ['jasmelacosta@gmail.com'],
+      replyTo: cleanEmail,
+      subject: `🗓️ New Booking: ${service} — ${displayName}`,
+      html: alertHtml,
+      tags: ['booking_founder_alert'],
+    })
 
-      // 1. Instant Founder Fast-Action Alert (1-tap tel: + Gmail-safe ?admin-sms=)
-      const alertHtml = buildFounderFastActionAlertHtml({
-        badge: 'NEW CONSULTATION BOOKING',
-        headline: `${displayName} booked ${service}`,
-        name: displayName,
-        phone,
-        email: cleanEmail,
-        company,
-        detailRows: [
-          { label: 'Service', value: service },
-          { label: 'Date / Time', value: `${date || 'Pending'} · ${time || 'Pending'} EST` },
-          ...(meetLink ? [{ label: 'Google Meet', value: `<a href="${meetLink}" style="color:#9a7b3e;">${meetLink}</a>` }] : []),
-          ...(message ? [{ label: 'Notes', value: message }] : []),
-        ],
-        mode: 'virtual',
-        topic: `${date || 'upcoming'} ${time || ''}`.trim(),
-      })
+    // 2. Plain-spoken Gmail Primary-safe confirmation with summary box + 5-Option Direct Connect Hub
+    const slotBoxHtml = `
+      <div style="background-color: #faf5eb; border: 1px solid #d4b87a; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px; font-size: 14px; color: #0f172a;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6b5327; margin-bottom: 6px;">Requested Session Summary</div>
+        <div><strong>Session:</strong> ${service}</div>
+        <div style="margin-top: 4px;"><strong>Date &amp; Time:</strong> ${date || 'Pending confirmation'} &middot; ${time || 'Pending confirmation'} (EST)</div>
+        ${meetLink ? `<div style="margin-top: 6px;"><strong>Video Link:</strong> <a href="${meetLink}" style="color: #9a7b3e; font-weight: 700;">Join Google Meet &rarr;</a></div>` : ''}
+      </div>
+    `
 
-      await fetch('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'api-key': brevoApiKey,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
-          sender: { name: 'AI Dynamic Pro — Booking Alert', email: resolvedSender },
-          replyTo: { email: cleanEmail, name: displayName },
-          to: [{ email: 'jasmelacosta@gmail.com', name: 'Jasmel Acosta' }],
-          subject: `🗓️ New Booking: ${service} — ${displayName}`,
-          htmlContent: alertHtml,
-        }),
-      })
+    const clientConfirmHtml = buildDirectConnectHubLetter({
+      firstName,
+      emailParam: encodeURIComponent(cleanEmail),
+      segment: 'booking_confirmation',
+      utmCampaign: 'booking_confirmation_hub',
+      openingPara1: `Got your booking request for <strong>${service}</strong>—I've penciled this onto my calendar and look forward to speaking with you.`,
+      openingPara2: '',
+      extraBoxHtml: slotBoxHtml,
+      closingPara1: `Need to adjust the time, share a quick note ahead of our call, or jump on the phone right away? Use any of the 5 quick options above or reply directly to this email.`,
+    })
 
-      // 2. Plain-spoken Gmail Primary-safe confirmation with summary box + 5-Option Direct Connect Hub
-      const slotBoxHtml = `
-        <div style="background-color: #faf5eb; border: 1px solid #d4b87a; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px; font-size: 14px; color: #0f172a;">
-          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6b5327; margin-bottom: 6px;">Requested Session Summary</div>
-          <div><strong>Session:</strong> ${service}</div>
-          <div style="margin-top: 4px;"><strong>Date &amp; Time:</strong> ${date || 'Pending confirmation'} &middot; ${time || 'Pending confirmation'} (EST)</div>
-          ${meetLink ? `<div style="margin-top: 6px;"><strong>Video Link:</strong> <a href="${meetLink}" style="color: #9a7b3e; font-weight: 700;">Join Google Meet &rarr;</a></div>` : ''}
-        </div>
-      `
-
-      const clientConfirmHtml = buildDirectConnectHubLetter({
-        firstName,
-        emailParam: encodeURIComponent(cleanEmail),
-        segment: 'booking_confirmation',
-        utmCampaign: 'booking_confirmation_hub',
-        openingPara1: `Got your booking request for <strong>${service}</strong>—I've penciled this onto my calendar and look forward to speaking with you.`,
-        openingPara2: '',
-        extraBoxHtml: slotBoxHtml,
-        closingPara1: `Need to adjust the time, share a quick note ahead of our call, or jump on the phone right away? Use any of the 5 quick options above or reply directly to this email.`,
-      })
-
-      await fetch('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'api-key': brevoApiKey,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
-          sender: { name: 'Jasmel Acosta — AI Dynamic Pro', email: resolvedSender },
-          replyTo: { email: 'jasmel@aidynamic.pro', name: 'Jasmel Acosta — AI Dynamic Pro' },
-          to: [{ email: cleanEmail, name: displayName }],
-          subject: `confirmed: ${service} (${date || 'upcoming'})`,
-          htmlContent: clientConfirmHtml,
-          tags: ['booking_confirmation_hub', 'direct_connect_hub'],
-        }),
-      })
-    } catch (emailErr) {
-      console.error('Email notification failed:', emailErr)
-    }
+    await sendTransactionalEmail({
+      fromName: 'Jasmel Acosta — AI Dynamic Pro',
+      to: [cleanEmail],
+      replyTo: 'jasmel@aidynamic.pro',
+      subject: `confirmed: ${service} (${date || 'upcoming'})`,
+      html: clientConfirmHtml,
+      tags: ['booking_confirmation_hub', 'direct_connect_hub'],
+    })
+  } catch (emailErr) {
+    console.error('Email notification failed:', emailErr)
   }
 
   await sendTelegramFounderAlert({

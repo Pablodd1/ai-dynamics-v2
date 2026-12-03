@@ -3,7 +3,7 @@
 
 import {
   buildFounderFastActionAlertHtml,
-  resolveVerifiedBrevoSender,
+  sendTransactionalEmail,
 } from './_directConnectEmail.js';
 
 export default async function handler(req, res) {
@@ -35,40 +35,29 @@ export default async function handler(req, res) {
       if (name === 'book_discovery_call' || name === 'schedule_appointment') {
         const { caller_name, caller_phone, preferred_date, preferred_time, notes } = parameters;
 
-        const BREVO_API_KEY = (process.env.BREVO_API_KEY || process.env.VITE_BREVO_API_KEY || '').trim();
-        if (BREVO_API_KEY) {
-          try {
-            const resolvedSender = await resolveVerifiedBrevoSender(BREVO_API_KEY);
-            const alertHtml = buildFounderFastActionAlertHtml({
-              badge: 'LIVE AI PHONE RECEPTIONIST LEAD',
-              headline: `${caller_name || 'Phone Caller'} scheduled via JAss Voice AI`,
-              name: caller_name || 'Caller',
-              phone: caller_phone || '',
-              detailRows: [
-                { label: 'Preferred Slot', value: `${preferred_date || 'ASAP'} ${preferred_time || ''}`.trim() },
-                { label: 'Call Notes', value: notes || 'Booked over live AI phone line' },
-              ],
-              mode: 'call',
-              topic: `${preferred_date || ''} ${preferred_time || ''}`.trim(),
-            });
+        try {
+          const alertHtml = buildFounderFastActionAlertHtml({
+            badge: 'LIVE AI PHONE RECEPTIONIST LEAD',
+            headline: `${caller_name || 'Phone Caller'} scheduled via JAss Voice AI`,
+            name: caller_name || 'Caller',
+            phone: caller_phone || '',
+            detailRows: [
+              { label: 'Preferred Slot', value: `${preferred_date || 'ASAP'} ${preferred_time || ''}`.trim() },
+              { label: 'Call Notes', value: notes || 'Booked over live AI phone line' },
+            ],
+            mode: 'call',
+            topic: `${preferred_date || ''} ${preferred_time || ''}`.trim(),
+          });
 
-            await fetch('https://api.brevo.com/v3/smtp/email', {
-              method: 'POST',
-              headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'api-key': BREVO_API_KEY,
-              },
-              body: JSON.stringify({
-                sender: { name: 'AI Dynamic Pro — JAss Voice Alert', email: resolvedSender },
-                to: [{ email: 'jasmelacosta@gmail.com', name: 'Jasmel Acosta' }],
-                subject: `📞 [Live Phone Lead] ${caller_name || 'Caller'} (${caller_phone || 'Phone'}) via JAss`,
-                htmlContent: alertHtml,
-              }),
-            });
-          } catch (e) {
-            console.warn('[Voice Webhook] Email notice failed:', e.message);
-          }
+          await sendTransactionalEmail({
+            fromName: 'AI Dynamic Pro — JAss Voice Alert',
+            to: ['jasmelacosta@gmail.com'],
+            subject: `📞 [Live Phone Lead] ${caller_name || 'Caller'} (${caller_phone || 'Phone'}) via JAss`,
+            html: alertHtml,
+            tags: ['voice_webhook_lead'],
+          });
+        } catch (e) {
+          console.warn('[Voice Webhook] Email notice failed:', e.message);
         }
 
         return res.status(200).json({

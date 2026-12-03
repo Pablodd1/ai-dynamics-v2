@@ -13,6 +13,101 @@ export function normalizePhoneE164(raw = '') {
   return `+${digits}`;
 }
 
+export async function sendTransactionalEmail({
+  fromName = 'Jasmel Acosta — AI Dynamic Pro',
+  fromEmail = process.env.RESEND_FROM_EMAIL || 'jasmel@aidynamic.pro',
+  to = [],
+  replyTo = '',
+  subject = '',
+  html = '',
+  text = '',
+  scheduledAt = '',
+  tags = [],
+} = {}) {
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!resendKey) {
+    return { ok: false, provider: 'none', skipped: true, error: 'RESEND_API_KEY not configured' };
+  }
+
+  const toList = (Array.isArray(to) ? to : [to])
+    .map((item) => (typeof item === 'string' ? item : item?.email || ''))
+    .map((e) => e.trim())
+    .filter(Boolean);
+
+  if (toList.length === 0) {
+    return { ok: false, provider: 'resend', error: 'No valid recipients' };
+  }
+
+  const cleanFromEmail = (process.env.RESEND_FROM_EMAIL || fromEmail || 'jasmel@aidynamic.pro').trim();
+  const fromHeader = fromName ? `${fromName} <${cleanFromEmail}>` : cleanFromEmail;
+  const replyToEmail =
+    typeof replyTo === 'string'
+      ? replyTo.trim()
+      : replyTo?.email
+        ? String(replyTo.email).trim()
+        : '';
+
+  const payload = {
+    from: fromHeader,
+    to: toList,
+    subject,
+    html,
+    ...(text ? { text } : {}),
+    ...(replyToEmail ? { reply_to: replyToEmail } : {}),
+    ...(scheduledAt ? { scheduled_at: scheduledAt } : {}),
+    ...(Array.isArray(tags) && tags.length > 0
+      ? {
+          tags: tags.slice(0, 5).map((t, idx) =>
+            typeof t === 'string'
+              ? {
+                  name: idx === 0 ? 'campaign' : `tag_${idx}`,
+                  value: t.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 256) || 'default',
+                }
+              : t
+          ),
+        }
+      : {}),
+  };
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${resendKey}`,
+      },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      console.warn('[Resend] send error:', res.status, data);
+      return { ok: false, provider: 'resend', status: res.status, error: data?.message || 'Resend send failed' };
+    }
+    return { ok: true, provider: 'resend', id: data.id || null };
+  } catch (err) {
+    console.warn('[Resend] network error:', err?.message);
+    return { ok: false, provider: 'resend', error: err?.message || 'Network error' };
+  }
+}
+
+export async function cancelScheduledEmail(emailId) {
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!resendKey || !emailId) return false;
+  try {
+    const res = await fetch(`https://api.resend.com/emails/${encodeURIComponent(emailId)}/cancel`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function resolveVerifiedBrevoSender(brevoApiKey, preferredEmail = 'jasmel@aidynamic.pro') {
   let resolved = (preferredEmail || 'jasmel@aidynamic.pro').trim().toLowerCase();
   if (!brevoApiKey) return resolved;

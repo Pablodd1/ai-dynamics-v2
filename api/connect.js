@@ -1,11 +1,12 @@
 // Serverless API Endpoint: /api/connect
 // Powers AI Dynamic Pro's Ultra-Minimalistic Direct Connect Hub (/connect & /call-me):
-// - Logs fast-action Call, Text, and 15-Min Virtual requests to Supabase CRM & Brevo
-// - Dispatches Instant Mobile Founder Alert Email with 1-tap tel: + Gmail-safe ?admin-sms= launcher
+// - Logs fast-action Call, Text, and 15-Min Virtual requests to Supabase CRM
+// - Dispatches Instant Mobile Founder Alert Email with 1-tap tel: + Gmail-safe ?admin-sms= launcher via Resend
 // - Sends plain-spoken human confirmation email to leads who book a 15-Min Virtual Consultation
 
 import { detectBotSubmission } from './_botShield.js';
 import { sendTelegramFounderAlert } from './_telegramNotify.js';
+import { sendTransactionalEmail } from './_directConnectEmail.js';
 
 function normalizePhone(raw = '') {
   const digits = String(raw).replace(/\D/g, '');
@@ -105,14 +106,6 @@ export default async function handler(req, res) {
       });
     }
 
-    const rawBrevoKey = process.env.BREVO_API_KEY || process.env.BREVO_KEY || '';
-    const rawViteBrevoKey = process.env.VITE_BREVO_API_KEY || '';
-    const BREVO_API_KEY = rawBrevoKey.startsWith('xkeysib-')
-      ? rawBrevoKey.trim()
-      : rawViteBrevoKey.startsWith('xkeysib-')
-      ? rawViteBrevoKey.trim()
-      : (rawBrevoKey || rawViteBrevoKey).trim();
-
     const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://elpgqgcynmefzjxbzlwb.supabase.co';
     const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
 
@@ -155,44 +148,8 @@ export default async function handler(req, res) {
       }
     }
 
-    // 2. Brevo CRM Upsert + Instant Mobile Founder Alert + Virtual Confirmation
-    if (BREVO_API_KEY) {
-      let resolvedSender = 'jasmel@aidynamic.pro';
-      try {
-        const sdrR = await fetch('https://api.brevo.com/v3/senders', {
-          headers: { Accept: 'application/json', 'api-key': BREVO_API_KEY },
-        }).catch(() => null);
-        if (sdrR && sdrR.ok) {
-          const sdrD = await sdrR.json();
-          const active = (sdrD.senders || []).filter((s) => s && s.active && s.email);
-          const aiDyn = active.find((s) => s.email.toLowerCase() === 'jasmel@aidynamic.pro') ||
-            active.find((s) => s.email.toLowerCase().endsWith('@aidynamic.pro'));
-          if (aiDyn) resolvedSender = aiDyn.email;
-          else if (active.length > 0) resolvedSender = active[0].email;
-        }
-      } catch {}
-
-      // Upsert into Brevo List #36 if real email provided
-      if (cleanEmail) {
-        await fetch('https://api.brevo.com/v3/contacts', {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            'api-key': BREVO_API_KEY,
-          },
-          body: JSON.stringify({
-            email: cleanEmail,
-            attributes: {
-              FIRSTNAME: firstName,
-              NAME: cleanName,
-            },
-            listIds: [36],
-            updateEnabled: true,
-          }),
-        }).catch(() => null);
-      }
-
+    // 2. Instant Mobile Founder Alert + Virtual Confirmation via Resend
+    {
       const modeBadge =
         mode === 'call'
           ? `📞 CALL ME (${timing.toUpperCase()})`
@@ -285,27 +242,14 @@ export default async function handler(req, res) {
         </div>
       `;
 
-      // Send Instant Founder Alert to admin inbox(es)
-      const adminRecipients = [{ email: 'jasmelacosta@gmail.com', name: 'Jasmel Acosta' }];
-      if (resolvedSender.toLowerCase() !== 'jasmelacosta@gmail.com') {
-        adminRecipients.push({ email: 'jasmel@aidynamic.pro', name: 'Jasmel Acosta' });
-      }
-
-      await fetch('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'api-key': BREVO_API_KEY,
-        },
-        body: JSON.stringify({
-          sender: { name: 'AI Dynamic Pro Direct Alert', email: resolvedSender },
-          to: adminRecipients,
-          ...(cleanEmail ? { replyTo: { email: cleanEmail, name: cleanName } } : {}),
-          subject: subjectLine,
-          htmlContent: adminHtml,
-          tags: ['direct_connect_alert', `connect_${mode}`],
-        }),
+      // Send Instant Founder Alert to admin inbox(es) via Resend
+      await sendTransactionalEmail({
+        fromName: 'AI Dynamic Pro Direct Alert',
+        to: ['jasmelacosta@gmail.com'],
+        ...(cleanEmail ? { replyTo: cleanEmail } : {}),
+        subject: subjectLine,
+        html: adminHtml,
+        tags: ['direct_connect_alert', `connect_${mode}`],
       }).catch((e) => console.warn('[Connect API] Admin alert warning:', e.message));
 
       // Send short, human confirmation email to the lead when they request a 15-Min Virtual Consultation
@@ -327,21 +271,13 @@ export default async function handler(req, res) {
           </div>
         `;
 
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            'api-key': BREVO_API_KEY,
-          },
-          body: JSON.stringify({
-            sender: { name: 'Jasmel Acosta', email: resolvedSender },
-            replyTo: { email: 'jasmel@aidynamic.pro', name: 'Jasmel Acosta' },
-            to: [{ email: cleanEmail, name: cleanName }],
-            subject: `Confirmed: 15-min chat on ${dayLabel || 'your calendar'} (${timeWindow})`,
-            htmlContent: leadConfirmHtml,
-            tags: ['direct_connect_virtual_confirm'],
-          }),
+        await sendTransactionalEmail({
+          fromName: 'Jasmel Acosta',
+          to: [cleanEmail],
+          replyTo: 'jasmel@aidynamic.pro',
+          subject: `Confirmed: 15-min chat on ${dayLabel || 'your calendar'} (${timeWindow})`,
+          html: leadConfirmHtml,
+          tags: ['direct_connect_virtual_confirm'],
         }).catch((e) => console.warn('[Connect API] Lead confirm warning:', e.message));
       }
     }
