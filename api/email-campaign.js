@@ -642,7 +642,6 @@ export default async function handler(req, res) {
             email: cleanEmail,
             attributes: {
               FIRSTNAME: item.name || item.business_name || cleanEmail.split('@')[0],
-              NAME: item.name || item.business_name || cleanEmail.split('@')[0],
               COMPANY: item.company || item.business_name || 'Miami Business',
             },
             listIds: [targetListId],
@@ -865,6 +864,13 @@ export default async function handler(req, res) {
         // Fallback to default verified sender email
       }
 
+      // Ensure COMPANY contact attribute exists in Brevo before syncing contact attributes
+      await fetch('https://api.brevo.com/v3/contacts/attributes/normal/COMPANY', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ type: 'text' }),
+      }).catch(() => null);
+
       // Ensure dedicated AI Dynamic Pro vertical Brevo lists exist & are populated cleanly (strictly separate from MBMB)
       const listByName = new Map();
       let defaultFolderId = 1;
@@ -907,7 +913,6 @@ export default async function handler(req, res) {
                 email: item.email.trim().toLowerCase(),
                 attributes: {
                   FIRSTNAME: item.name,
-                  NAME: item.name,
                   COMPANY: item.company,
                 },
                 listIds: [lid, 36],
