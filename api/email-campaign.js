@@ -1,7 +1,6 @@
 // Serverless API Endpoint: /api/email-campaign
 // Minimalistic 5-Option Mid-Email Direct Connect Hub Architecture (Brevo + GA4 UTM + /connect Fast-Action Card)
 
-import crypto from 'node:crypto';
 import {
   buildYcPlainColdEmail,
   buildYcPlainTextEmail,
@@ -591,87 +590,6 @@ export default async function handler(req, res) {
     if (!BREVO_API_KEY) {
       return res.status(400).json({
         error: 'BREVO_API_KEY / VITE_BREVO_API_KEY is not configured in environment variables.',
-      });
-    }
-
-    // ACTION: Secret-gated full read-only Brevo backup (lists, folders, contacts, campaigns, senders, blocked)
-    if (action === 'export_backup') {
-      const providedAuth = String(req.headers['x-brevo-auth'] || '');
-      const providedDigest = crypto.createHash('sha256').update(providedAuth).digest('hex');
-      const expectedDigest = '445f06817224a261b00a22ab78fe7872ad0050be8d2b0624f08e49bf8e14aa9e';
-      if (
-        !providedAuth ||
-        !crypto.timingSafeEqual(Buffer.from(providedDigest, 'utf8'), Buffer.from(expectedDigest, 'utf8'))
-      ) {
-        return res.status(401).json({ error: 'Unauthorized export token.' });
-      }
-
-      const headers = { Accept: 'application/json', 'api-key': BREVO_API_KEY };
-      const {
-        resource = 'summary',
-        offset = 0,
-        limit = 500,
-        campaignId: inspectCampaignId = null,
-      } = req.body || {};
-
-      if (resource === 'contacts') {
-        const safeLimit = Math.min(Math.max(Number(limit) || 500, 1), 1000);
-        const safeOffset = Math.max(Number(offset) || 0, 0);
-        const cRes = await fetch(
-          `https://api.brevo.com/v3/contacts?limit=${safeLimit}&offset=${safeOffset}`,
-          { headers }
-        );
-        const cData = await cRes.json().catch(() => ({}));
-        return res.status(cRes.status).json(cData);
-      }
-
-      if (resource === 'campaigns') {
-        if (inspectCampaignId) {
-          const singleRes = await fetch(
-            `https://api.brevo.com/v3/emailCampaigns/${Number(inspectCampaignId)}`,
-            { headers }
-          );
-          const singleData = await singleRes.json().catch(() => ({}));
-          return res.status(singleRes.status).json(singleData);
-        }
-        const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 100);
-        const safeOffset = Math.max(Number(offset) || 0, 0);
-        const campRes = await fetch(
-          `https://api.brevo.com/v3/emailCampaigns?limit=${safeLimit}&offset=${safeOffset}&statistics=globalStats`,
-          { headers }
-        );
-        const campData = await campRes.json().catch(() => ({}));
-        return res.status(campRes.status).json(campData);
-      }
-
-      if (resource === 'blocked') {
-        const safeLimit = Math.min(Math.max(Number(limit) || 500, 1), 500);
-        const safeOffset = Math.max(Number(offset) || 0, 0);
-        const bRes = await fetch(
-          `https://api.brevo.com/v3/smtp/blockedContacts?limit=${safeLimit}&offset=${safeOffset}`,
-          { headers }
-        );
-        const bData = await bRes.json().catch(() => ({}));
-        return res.status(bRes.status).json(bData);
-      }
-
-      const [accountRes, listsRes, foldersRes, sendersRes, domainsRes, attrsRes] = await Promise.all([
-        fetch('https://api.brevo.com/v3/account', { headers }).catch(() => null),
-        fetch('https://api.brevo.com/v3/contacts/lists?limit=50&offset=0', { headers }).catch(() => null),
-        fetch('https://api.brevo.com/v3/contacts/folders?limit=50&offset=0', { headers }).catch(() => null),
-        fetch('https://api.brevo.com/v3/senders', { headers }).catch(() => null),
-        fetch('https://api.brevo.com/v3/senders/domains', { headers }).catch(() => null),
-        fetch('https://api.brevo.com/v3/contacts/attributes', { headers }).catch(() => null),
-      ]);
-
-      return res.status(200).json({
-        exportedAt: new Date().toISOString(),
-        account: accountRes && accountRes.ok ? await accountRes.json().catch(() => null) : null,
-        lists: listsRes && listsRes.ok ? await listsRes.json().catch(() => null) : null,
-        folders: foldersRes && foldersRes.ok ? await foldersRes.json().catch(() => null) : null,
-        senders: sendersRes && sendersRes.ok ? await sendersRes.json().catch(() => null) : null,
-        domains: domainsRes && domainsRes.ok ? await domainsRes.json().catch(() => null) : null,
-        attributes: attrsRes && attrsRes.ok ? await attrsRes.json().catch(() => null) : null,
       });
     }
 
