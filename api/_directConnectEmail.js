@@ -197,7 +197,7 @@ export function buildYcPlainColdEmail({
       <span style="font-size: 13px; color: #6b7280;">Jasmel Acosta &middot; Founder &amp; AI Engineer, <a href="${trackedUrl}" style="color: #4b5563; text-decoration: underline;">AI Dynamic Pro</a> (Brickell, Miami) &middot; ${PROJECT_PHONE_DISPLAY}</span>
     </p>
     <p style="margin: 22px 0 0; font-size: 11px; color: #9ca3af; line-height: 1.45;">
-      AI Dynamic Pro &middot; Brickell, Miami, FL 33131 &middot; Reply &ldquo;stop&rdquo; or ${unsubLinkHtml} anytime.
+      AI Dynamic Pro &middot; 401 69th St, Miami Beach, FL 33141 &middot; Reply &ldquo;stop&rdquo; or ${unsubLinkHtml} anytime.
     </p>
   </div>
 </body>
@@ -242,7 +242,7 @@ export function buildYcPlainTextEmail({
     stripHtml(easyAsk),
     `Two easy ways to start:\n- Schedule a free 15-minute call: ${trackedFreeCallUrl}\n- Have us come to your headquarters for $99 (includes working 48h prototype, $0 if we don't prove $999+/mo saved): ${trackedHqVisitUrl}`,
     `- Jasmel\nJasmel Acosta · Founder & AI Engineer, AI Dynamic Pro (Brickell, Miami) · ${PROJECT_PHONE_DISPLAY}\n${trackedUrl}`,
-    `---\nAI Dynamic Pro · Brickell, Miami, FL 33131 · Reply "stop" anytime to opt out.`,
+    `---\nAI Dynamic Pro · 401 69th St, Miami Beach, FL 33141 · Reply "stop" anytime to opt out.`,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -397,7 +397,7 @@ export function buildDirectConnectHubLetter({
 
     <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0 12px;" />
     <p style="margin: 0; font-size: 11px; color: #94a3b8; line-height: 1.5;">
-      AI Dynamic Pro &middot; Brickell Financial District, Miami, FL 33131 &middot; Hablamos Espa&ntilde;ol.<br/>
+      AI Dynamic Pro &middot; 401 69th St, Miami Beach, FL 33141 &middot; Hablamos Espa&ntilde;ol.<br/>
       Don&rsquo;t want notes from me? Reply &ldquo;unsubscribe&rdquo; anytime or ${unsubLinkHtml}.
     </p>
 
