@@ -46,12 +46,19 @@ export function buildYcPlainColdEmail({
   valueLine = '',
   easyAsk = '',
   signatureUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
+  freeCallUrl = `${PROJECT_DOMAIN}/booking?service=free_ai_consultation&utm_source=brevo&utm_medium=cold_yc`,
+  hqVisitUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
   utmCampaign = 'yc_cold_outreach',
   isBrevoCampaignDraft = false,
 }) {
-  const trackedUrl = signatureUrl.includes('utm_campaign=')
-    ? signatureUrl
-    : `${signatureUrl}${signatureUrl.includes('?') ? '&' : '?'}utm_campaign=${encodeURIComponent(utmCampaign)}`;
+  const withUtm = (baseUrl) =>
+    baseUrl.includes('utm_campaign=')
+      ? baseUrl
+      : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}utm_campaign=${encodeURIComponent(utmCampaign)}`;
+
+  const trackedUrl = withUtm(signatureUrl);
+  const trackedFreeCallUrl = withUtm(freeCallUrl);
+  const trackedHqVisitUrl = withUtm(hqVisitUrl);
 
   const unsubLinkHtml = isBrevoCampaignDraft
     ? `<a href="{{ unsubscribe }}" style="color: #9ca3af; text-decoration: underline;">unsubscribe</a>`
@@ -70,10 +77,15 @@ export function buildYcPlainColdEmail({
     ${hookLine ? `<p style="margin: 0 0 14px;">${hookLine}</p>` : ''}
     ${plainPitchAndProof ? `<p style="margin: 0 0 14px;">${plainPitchAndProof}</p>` : ''}
     ${valueLine ? `<p style="margin: 0 0 14px;">${valueLine}</p>` : ''}
-    ${easyAsk ? `<p style="margin: 0 0 16px;">${easyAsk}</p>` : ''}
+    ${easyAsk ? `<p style="margin: 0 0 14px;">${easyAsk}</p>` : ''}
+    <p style="margin: 0 0 16px; color: #111827; font-size: 14px; line-height: 1.55;">
+      Two easy ways to start:<br/>
+      &bull; <a href="${trackedFreeCallUrl}" style="color: #111827; font-weight: 600; text-decoration: underline;">Schedule a free 15-minute call</a><br/>
+      &bull; <a href="${trackedHqVisitUrl}" style="color: #111827; font-weight: 600; text-decoration: underline;">Have us come to your headquarters for $99</a> (includes a working 48h prototype, $0 if we don&rsquo;t prove $999+/mo saved)
+    </p>
     <p style="margin: 0; color: #111827; line-height: 1.5;">
-      &mdash; Jasmel<br/>
-      <span style="font-size: 13px; color: #6b7280;">Jasmel Acosta &middot; AI Engineer, <a href="${trackedUrl}" style="color: #4b5563; text-decoration: underline;">AI Dynamic Pro</a> (Brickell) &middot; ${PROJECT_PHONE_DISPLAY}</span>
+      - Jasmel<br/>
+      <span style="font-size: 13px; color: #6b7280;">Jasmel Acosta &middot; Founder &amp; AI Engineer, <a href="${trackedUrl}" style="color: #4b5563; text-decoration: underline;">AI Dynamic Pro</a> (Brickell, Miami) &middot; ${PROJECT_PHONE_DISPLAY}</span>
     </p>
     <p style="margin: 22px 0 0; font-size: 11px; color: #9ca3af; line-height: 1.45;">
       AI Dynamic Pro &middot; Brickell, Miami, FL 33131 &middot; Reply &ldquo;stop&rdquo; or ${unsubLinkHtml} anytime.
@@ -90,21 +102,28 @@ export function buildYcPlainTextEmail({
   valueLine = '',
   easyAsk = '',
   signatureUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
+  freeCallUrl = `${PROJECT_DOMAIN}/booking?service=free_ai_consultation&utm_source=brevo&utm_medium=cold_yc`,
+  hqVisitUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
   utmCampaign = 'yc_cold_outreach',
 }) {
   const stripHtml = (s = '') =>
     String(s)
       .replace(/<[^>]+>/g, '')
-      .replace(/&mdash;/g, '—')
+      .replace(/&mdash;/g, '-')
       .replace(/&middot;/g, '·')
       .replace(/&amp;/g, '&')
       .replace(/&ldquo;|&rdquo;/g, '"')
       .replace(/&rsquo;/g, "'")
       .trim();
 
-  const trackedUrl = signatureUrl.includes('utm_campaign=')
-    ? signatureUrl
-    : `${signatureUrl}${signatureUrl.includes('?') ? '&' : '?'}utm_campaign=${encodeURIComponent(utmCampaign)}`;
+  const withUtm = (baseUrl) =>
+    baseUrl.includes('utm_campaign=')
+      ? baseUrl
+      : `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}utm_campaign=${encodeURIComponent(utmCampaign)}`;
+
+  const trackedUrl = withUtm(signatureUrl);
+  const trackedFreeCallUrl = withUtm(freeCallUrl);
+  const trackedHqVisitUrl = withUtm(hqVisitUrl);
 
   return [
     `Hi ${stripHtml(firstName)},`,
@@ -112,7 +131,8 @@ export function buildYcPlainTextEmail({
     stripHtml(plainPitchAndProof),
     stripHtml(valueLine),
     stripHtml(easyAsk),
-    `— Jasmel\nJasmel Acosta · AI Engineer, AI Dynamic Pro (Brickell) · ${PROJECT_PHONE_DISPLAY}\n${trackedUrl}`,
+    `Two easy ways to start:\n- Schedule a free 15-minute call: ${trackedFreeCallUrl}\n- Have us come to your headquarters for $99 (includes working 48h prototype, $0 if we don't prove $999+/mo saved): ${trackedHqVisitUrl}`,
+    `- Jasmel\nJasmel Acosta · Founder & AI Engineer, AI Dynamic Pro (Brickell, Miami) · ${PROJECT_PHONE_DISPLAY}\n${trackedUrl}`,
     `---\nAI Dynamic Pro · Brickell, Miami, FL 33131 · Reply "stop" anytime to opt out.`,
   ]
     .filter(Boolean)
