@@ -474,10 +474,36 @@ export default async function handler(req, res) {
     process.env.GOOGLE_BUSINESS_URL ||
     'https://www.google.com/search?q=AI+Dynamic+Pro+Miami';
 
-  // GET: Return campaign metadata, GA4 config, Google Business Profile posts, or live Instantly / Brevo Audit
+  // GET: Return campaign metadata, GA4 config, Google Business Profile posts, or live Instantly / Brevo Audit / RFC 8058 Unsubscribe
   if (req.method === 'GET') {
     const queryAction = req.query?.action || '';
     const instantlyKey = (process.env.INSTANTLY_API_KEY || '').trim();
+
+    if (queryAction === 'unsubscribe') {
+      const unsubEmail = String(req.query?.email || '').trim().toLowerCase();
+      if (unsubEmail && unsubEmail.includes('@') && SUPABASE_KEY) {
+        await fetch(
+          `${SUPABASE_URL}/rest/v1/aidynamic_leads?email=eq.${encodeURIComponent(unsubEmail)}`,
+          {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              Prefer: 'return=minimal',
+            },
+            body: JSON.stringify({
+              status: 'lost',
+              notes: `Unsubscribed via one-click link (${new Date().toISOString()})`,
+            }),
+          }
+        ).catch(() => null);
+      }
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.status(200).send(
+        '<!doctype html><html><body style="font-family:Arial,sans-serif;max-width:480px;margin:60px auto;text-align:center;color:#0f172a;"><h2>You are unsubscribed</h2><p>We removed your address from future AI Dynamic Pro email updates.</p></body></html>'
+      );
+    }
 
     if (queryAction === 'instantly_audit') {
       if (!instantlyKey) {

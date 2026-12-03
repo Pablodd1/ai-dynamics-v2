@@ -23,6 +23,8 @@ export async function sendTransactionalEmail({
   text = '',
   scheduledAt = '',
   tags = [],
+  headers = null,
+  unsubscribeEmail = '',
 } = {}) {
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
   if (!resendKey) {
@@ -47,6 +49,17 @@ export async function sendTransactionalEmail({
         ? String(replyTo.email).trim()
         : '';
 
+  const unsubTarget = (unsubscribeEmail || (toList.length === 1 && !toList[0].endsWith('@gmail.com') ? toList[0] : '')).trim();
+  const mergedHeaders = {
+    ...(unsubTarget
+      ? {
+          'List-Unsubscribe': `<mailto:jasmel@aidynamic.pro?subject=Unsubscribe>, <${PROJECT_DOMAIN}/api/email-campaign?action=unsubscribe&email=${encodeURIComponent(unsubTarget)}>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        }
+      : {}),
+    ...(headers && typeof headers === 'object' ? headers : {}),
+  };
+
   const payload = {
     from: fromHeader,
     to: toList,
@@ -55,6 +68,7 @@ export async function sendTransactionalEmail({
     ...(text ? { text } : {}),
     ...(replyToEmail ? { reply_to: replyToEmail } : {}),
     ...(scheduledAt ? { scheduled_at: scheduledAt } : {}),
+    ...(Object.keys(mergedHeaders).length > 0 ? { headers: mergedHeaders } : {}),
     ...(Array.isArray(tags) && tags.length > 0
       ? {
           tags: tags.slice(0, 5).map((t, idx) =>
@@ -140,9 +154,9 @@ export function buildYcPlainColdEmail({
   plainPitchAndProof = '',
   valueLine = '',
   easyAsk = '',
-  signatureUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
-  freeCallUrl = `${PROJECT_DOMAIN}/booking?service=free_ai_consultation&utm_source=brevo&utm_medium=cold_yc`,
-  hqVisitUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
+  signatureUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=email&utm_medium=cold_yc`,
+  freeCallUrl = `${PROJECT_DOMAIN}/booking?service=free_ai_consultation&utm_source=email&utm_medium=cold_yc`,
+  hqVisitUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=email&utm_medium=cold_yc`,
   utmCampaign = 'yc_cold_outreach',
   isBrevoCampaignDraft = false,
 }) {
@@ -196,9 +210,9 @@ export function buildYcPlainTextEmail({
   plainPitchAndProof = '',
   valueLine = '',
   easyAsk = '',
-  signatureUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
-  freeCallUrl = `${PROJECT_DOMAIN}/booking?service=free_ai_consultation&utm_source=brevo&utm_medium=cold_yc`,
-  hqVisitUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=brevo&utm_medium=cold_yc`,
+  signatureUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=email&utm_medium=cold_yc`,
+  freeCallUrl = `${PROJECT_DOMAIN}/booking?service=free_ai_consultation&utm_source=email&utm_medium=cold_yc`,
+  hqVisitUrl = `${PROJECT_DOMAIN}/offer?offer=audit_99&utm_source=email&utm_medium=cold_yc`,
   utmCampaign = 'yc_cold_outreach',
 }) {
   const stripHtml = (s = '') =>
@@ -252,11 +266,16 @@ export function buildDirectConnectHubLetter({
   // CRITICAL GMAIL FIX: Never put raw sms: inside HTML emails — route via /connect?mode=open-sms
   const openSmsUrl = `${PROJECT_DOMAIN}/connect?mode=open-sms&email=${emailParam}${qsTail}`;
   const virtualUrl = `${PROJECT_DOMAIN}/connect?mode=virtual&email=${emailParam}${qsTail}`;
-  const homeUrl = `${PROJECT_DOMAIN}/?utm_source=brevo&utm_medium=email&utm_campaign=${encodeURIComponent(utmCampaign)}`;
+  const homeUrl = `${PROJECT_DOMAIN}/?utm_source=resend&utm_medium=email&utm_campaign=${encodeURIComponent(utmCampaign)}`;
+  const rawEmail = decodeURIComponent(String(emailParam || '')).trim();
+  const safeUnsubHref =
+    rawEmail && rawEmail.includes('@') && !rawEmail.includes('{{')
+      ? `${PROJECT_DOMAIN}/api/email-campaign?action=unsubscribe&email=${encodeURIComponent(rawEmail)}`
+      : `mailto:jasmel@aidynamic.pro?subject=Unsubscribe`;
 
   const unsubLinkHtml = isBrevoCampaignDraft
     ? `<a href="{{ unsubscribe }}" style="color: #64748b; text-decoration: underline;">unsubscribe here</a>`
-    : `<a href="mailto:jasmel@aidynamic.pro?subject=Unsubscribe" style="color: #64748b; text-decoration: underline;">click here to opt out</a>`;
+    : `<a href="${safeUnsubHref}" style="color: #64748b; text-decoration: underline;">click here to opt out</a>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
