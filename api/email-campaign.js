@@ -414,7 +414,7 @@ export default async function handler(req, res) {
         const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes] = await Promise.all([
           fetch('https://api.brevo.com/v3/account', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/contacts/lists?limit=50', { headers }).catch(() => null),
-          fetch('https://api.brevo.com/v3/emailCampaigns?limit=25', { headers }).catch(() => null),
+          fetch('https://api.brevo.com/v3/emailCampaigns?limit=25&statistics=globalStats', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/senders', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/smtp/blockedContacts?limit=50', { headers }).catch(() => null),
         ]);
