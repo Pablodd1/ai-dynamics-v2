@@ -371,7 +371,6 @@ const MIAMI_GMAPS_LEADS = [
   { name: 'Aloe Medspa', email: 'aloemedspa@gmail.com', phone: '(305) 520-7649', company: 'Aloe Medspa (South Miami)', category: 'Medical Spa', offer: 'Tier 1 ($99 Audit + 48h Prototype) -> Tier 3 ($297/mo JAss)' },
   { name: 'Laserholic Medspa', email: 'laserholicmedspa@gmail.com', phone: '(786) 762-9103', company: 'Laserholic Medspa (Miami)', category: 'Medical Spa', offer: 'Tier 1 ($99 Audit + 48h Prototype) -> Tier 3 ($297/mo JAss)' },
   { name: 'Liscano Clinic / Premier MedSpa', email: 'mafamcacorp@gmail.com', phone: '(786) 348-3039', company: 'Liscano Clinic / Premier MedSpa (Miami Beach)', category: 'Medical Clinic & MedSpa', offer: 'Tier 1 ($99 Audit) -> Tier 3 ($997 Turnkey Voice & CRM)' },
-  { name: 'Ruases International Real Estate', email: 'info@ruases.com', phone: '(305) 590-5000', company: 'Ruases International Real Estate (Miami)', category: 'Real Estate & Investments', offer: 'Tier 1 ($99 Audit) -> Tier 3 ($997 EstateMatch + JAss)' },
   { name: 'Residence Realty Inc', email: 'resrealtymiami@gmail.com', phone: '(305) 778-2252', company: 'Residence Realty Inc (Miami)', category: 'Real Estate Brokerage', offer: 'Tier 2 ($497 Staff AI Bootcamp) -> Tier 3 ($297/mo JAss)' },
   { name: 'Casabella Miami Realty Inc', email: 'casabellamiamirealty@gmail.com', phone: '(786) 542-1655', company: 'Casabella Miami Realty Inc (Miami)', category: 'Real Estate Brokerage', offer: 'Tier 2 ($497 Staff AI Bootcamp) -> Tier 3 ($297/mo JAss)' },
   { name: 'Brokers International Realty', email: 'brokergeorgedaniel@gmail.com', phone: '(786) 972-4511', company: 'Brokers International Realty (Coral Way / Brickell)', category: 'Real Estate Brokerage', offer: 'Tier 1 ($99 Audit + 48h Prototype) -> Tier 3 ($997 Turnkey AI)' },
@@ -411,7 +410,8 @@ export default async function handler(req, res) {
     if (queryAction === 'audit' && BREVO_API_KEY) {
       try {
         const headers = { Accept: 'application/json', 'api-key': BREVO_API_KEY };
-        const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes, domainRes, mbmbDomRes, eventsRes] = await Promise.all([
+        const inspectId = req.query?.campaignId ? Number(req.query.campaignId) : null;
+        const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes, domainRes, mbmbDomRes, eventsRes, inspectRes, list38Res] = await Promise.all([
           fetch('https://api.brevo.com/v3/account', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/contacts/lists?limit=50', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/emailCampaigns?limit=25&statistics=globalStats', { headers }).catch(() => null),
@@ -420,6 +420,8 @@ export default async function handler(req, res) {
           fetch('https://api.brevo.com/v3/senders/domains/aidynamic.pro', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/senders/domains/medicalbillingmb.com', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/smtp/statistics/events?limit=15&event=softBounces', { headers }).catch(() => null),
+          inspectId ? fetch(`https://api.brevo.com/v3/emailCampaigns/${inspectId}`, { headers }).catch(() => null) : Promise.resolve(null),
+          fetch('https://api.brevo.com/v3/contacts/lists/38/contacts?limit=50', { headers }).catch(() => null),
         ]);
 
         let account = null;
@@ -438,6 +440,8 @@ export default async function handler(req, res) {
         const domainData = domainRes ? await domainRes.json().catch(() => null) : null;
         const mbmbDomData = mbmbDomRes ? await mbmbDomRes.json().catch(() => null) : null;
         const eventsData = eventsRes ? await eventsRes.json().catch(() => null) : null;
+        const inspectData = inspectRes ? await inspectRes.json().catch(() => null) : null;
+        const list38Data = list38Res ? await list38Res.json().catch(() => null) : null;
 
         const ipBlocked =
           (accountRes && accountRes.status === 401) ||
@@ -497,6 +501,22 @@ export default async function handler(req, res) {
           },
           softBounceEvents: (eventsData?.events || []).slice(0, 10),
           accountRelay: account?.relay || null,
+          inspectCampaign: inspectData
+            ? {
+                id: inspectData.id,
+                name: inspectData.name,
+                status: inspectData.status,
+                scheduledAt: inspectData.scheduledAt,
+                statistics: inspectData.statistics,
+                returnBounce: inspectData.returnBounce,
+              }
+            : null,
+          list38Contacts: (list38Data?.contacts || []).map((c) => ({
+            email: c.email,
+            blacklisted: c.emailBlacklisted,
+            company: c.attributes?.COMPANY || null,
+            firstName: c.attributes?.FIRSTNAME || null,
+          })),
         });
       } catch (auditErr) {
         return res.status(200).json({
@@ -1094,7 +1114,30 @@ export default async function handler(req, res) {
       );
     };
 
+    if (action === 'test_brevo_campaign') {
+      const targetId = Number(req.body?.externalCampaignId || 248);
+      const testEmail = String(req.body?.testEmail || 'jasmelacosta@gmail.com').trim();
+      const headers = {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'api-key': BREVO_API_KEY,
+      };
+      const testRes = await fetch(`https://api.brevo.com/v3/emailCampaigns/${targetId}/sendTest`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ emailTo: [testEmail] }),
+      }).catch(() => null);
+      const testBody = testRes ? await testRes.text().catch(() => '') : '';
+      return res.status(200).json({
+        success: Boolean(testRes && (testRes.ok || testRes.status === 204)),
+        status: testRes ? testRes.status : null,
+        body: testBody,
+      });
+    }
+
+    // ACTION: Purge hard-bounced / blocked contacts + dead-MX ruases.com
     if (action === 'purge_blocked_contacts') {
+      blockedSet.add('info@ruases.com');
       for (const offset of [0, 500, 1000, 1500]) {
         const allRes = await fetch(
           `https://api.brevo.com/v3/contacts?limit=500&offset=${offset}`,
