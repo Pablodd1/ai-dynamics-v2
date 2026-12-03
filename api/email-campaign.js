@@ -411,12 +411,15 @@ export default async function handler(req, res) {
     if (queryAction === 'audit' && BREVO_API_KEY) {
       try {
         const headers = { Accept: 'application/json', 'api-key': BREVO_API_KEY };
-        const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes] = await Promise.all([
+        const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes, domainRes, mbmbDomRes, eventsRes] = await Promise.all([
           fetch('https://api.brevo.com/v3/account', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/contacts/lists?limit=50', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/emailCampaigns?limit=25&statistics=globalStats', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/senders', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/smtp/blockedContacts?limit=50', { headers }).catch(() => null),
+          fetch('https://api.brevo.com/v3/senders/domains/aidynamic.pro', { headers }).catch(() => null),
+          fetch('https://api.brevo.com/v3/senders/domains/medicalbillingmb.com', { headers }).catch(() => null),
+          fetch('https://api.brevo.com/v3/smtp/statistics/events?limit=15&event=softBounces', { headers }).catch(() => null),
         ]);
 
         let account = null;
@@ -432,6 +435,9 @@ export default async function handler(req, res) {
         const campaignsData = campaignsRes && campaignsRes.ok ? await campaignsRes.json() : { campaigns: [] };
         const sendersData = sendersRes && sendersRes.ok ? await sendersRes.json() : { senders: [] };
         const blockedData = blockedRes && blockedRes.ok ? await blockedRes.json() : { contacts: [], count: 0 };
+        const domainData = domainRes ? await domainRes.json().catch(() => null) : null;
+        const mbmbDomData = mbmbDomRes ? await mbmbDomRes.json().catch(() => null) : null;
+        const eventsData = eventsRes ? await eventsRes.json().catch(() => null) : null;
 
         const ipBlocked =
           (accountRes && accountRes.status === 401) ||
@@ -484,6 +490,13 @@ export default async function handler(req, res) {
             active: s.active,
           })),
           blockedContactsCount: blockedData.count || (blockedData.contacts || []).length || 0,
+          blockedEmails: (blockedData.contacts || []).map((c) => ({ email: c.email, reason: c.reason })),
+          domainAuth: {
+            aidynamic: domainData,
+            mbmb: mbmbDomData,
+          },
+          softBounceEvents: (eventsData?.events || []).slice(0, 10),
+          accountRelay: account?.relay || null,
         });
       } catch (auditErr) {
         return res.status(200).json({
