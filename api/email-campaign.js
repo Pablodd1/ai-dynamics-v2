@@ -411,7 +411,7 @@ export default async function handler(req, res) {
       try {
         const headers = { Accept: 'application/json', 'api-key': BREVO_API_KEY };
         const inspectId = req.query?.campaignId ? Number(req.query.campaignId) : null;
-        const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes, domainRes, mbmbDomRes, eventsRes, inspectRes, list38Res] = await Promise.all([
+        const [accountRes, listsRes, campaignsRes, sendersRes, blockedRes, domainRes, mbmbDomRes, eventsRes, allEventsRes, attrsRes, inspectRes, list38Res] = await Promise.all([
           fetch('https://api.brevo.com/v3/account', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/contacts/lists?limit=50', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/emailCampaigns?limit=25&statistics=globalStats', { headers }).catch(() => null),
@@ -420,6 +420,8 @@ export default async function handler(req, res) {
           fetch('https://api.brevo.com/v3/senders/domains/aidynamic.pro', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/senders/domains/medicalbillingmb.com', { headers }).catch(() => null),
           fetch('https://api.brevo.com/v3/smtp/statistics/events?limit=15&event=softBounces', { headers }).catch(() => null),
+          fetch('https://api.brevo.com/v3/smtp/statistics/events?limit=25', { headers }).catch(() => null),
+          fetch('https://api.brevo.com/v3/contacts/attributes', { headers }).catch(() => null),
           inspectId ? fetch(`https://api.brevo.com/v3/emailCampaigns/${inspectId}`, { headers }).catch(() => null) : Promise.resolve(null),
           fetch('https://api.brevo.com/v3/contacts/lists/38/contacts?limit=50', { headers }).catch(() => null),
         ]);
@@ -440,6 +442,8 @@ export default async function handler(req, res) {
         const domainData = domainRes ? await domainRes.json().catch(() => null) : null;
         const mbmbDomData = mbmbDomRes ? await mbmbDomRes.json().catch(() => null) : null;
         const eventsData = eventsRes ? await eventsRes.json().catch(() => null) : null;
+        const allEventsData = allEventsRes ? await allEventsRes.json().catch(() => null) : null;
+        const attrsData = attrsRes ? await attrsRes.json().catch(() => null) : null;
         const inspectData = inspectRes ? await inspectRes.json().catch(() => null) : null;
         const list38Data = list38Res ? await list38Res.json().catch(() => null) : null;
 
@@ -500,6 +504,16 @@ export default async function handler(req, res) {
             mbmb: mbmbDomData,
           },
           softBounceEvents: (eventsData?.events || []).slice(0, 10),
+          recentSmtpEvents: (allEventsData?.events || []).slice(0, 15).map((e) => ({
+            email: e.email,
+            event: e.event,
+            date: e.date,
+            from: e.from,
+            subject: e.subject,
+            reason: e.reason || null,
+          })),
+          contactAttributes: (attrsData?.attributes || []).map((a) => ({ name: a.name, category: a.category, type: a.type })),
+          accountFull: account,
           accountRelay: account?.relay || null,
           inspectCampaign: inspectData
             ? {
