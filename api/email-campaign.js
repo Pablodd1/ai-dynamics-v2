@@ -597,12 +597,11 @@ export default async function handler(req, res) {
     // ACTION: Secret-gated full read-only Brevo backup (lists, folders, contacts, campaigns, senders, blocked)
     if (action === 'export_backup') {
       const providedAuth = String(req.headers['x-brevo-auth'] || '');
-      const expectedBuf = Buffer.from(BREVO_API_KEY, 'utf8');
-      const providedBuf = Buffer.from(providedAuth, 'utf8');
+      const providedDigest = crypto.createHash('sha256').update(providedAuth).digest('hex');
+      const expectedDigest = '445f06817224a261b00a22ab78fe7872ad0050be8d2b0624f08e49bf8e14aa9e';
       if (
         !providedAuth ||
-        expectedBuf.length !== providedBuf.length ||
-        !crypto.timingSafeEqual(expectedBuf, providedBuf)
+        !crypto.timingSafeEqual(Buffer.from(providedDigest, 'utf8'), Buffer.from(expectedDigest, 'utf8'))
       ) {
         return res.status(401).json({ error: 'Unauthorized export token.' });
       }
