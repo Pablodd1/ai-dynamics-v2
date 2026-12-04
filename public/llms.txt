@@ -41,6 +41,9 @@
 - **Languages**: English, Spanish (Native Latin American / Venezuelan & Neutral Business Spanish)
 - **Social Ecosystem**: @jasmelacosta | @medicalbillingmiami | @aiscribers
 
+- **Healthcare & Legal RCM Venture**: Medical Billing Miami Beach (`https://medicalbillingmb.com`) — AAPC-certified medical coding + AI pre-submission double-check & attorney billing chronologies.
+- **Hospitality Revenue & Rate Parity Venture**: HotelRateIntel (`https://hotelrateintel.com`) — Daily 6 AM multi-OTA parity tracking, Suite-vs-Suite matching & OOO/OOS auto-pricing for boutique hotels.
+
 ## Living Proof-of-Work: 21 Production AI Systems & Case Studies
 Full interactive architecture catalog: https://www.aidynamic.pro/projects
 

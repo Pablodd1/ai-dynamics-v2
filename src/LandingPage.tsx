@@ -4,6 +4,7 @@ import SEO from './components/SEO'
 import VisionGlassSystemsDeck from './components/VisionGlassSystemsDeck'
 import SystemArchitectureShowcase from './components/SystemArchitectureShowcase'
 import FeaturedProjects from './components/FeaturedProjects'
+import InstantJAssPreview from './components/InstantJAssPreview'
 import LiveCallSimulator from './components/LiveCallSimulator'
 import ROICalculator from './components/ROICalculator'
 import Pricing from './components/Pricing'
@@ -27,6 +28,7 @@ function LandingPage() {
         <VisionGlassSystemsDeck />
         <SystemArchitectureShowcase />
         <FeaturedProjects />
+        <InstantJAssPreview />
         <LiveCallSimulator />
         <ROICalculator />
         <Pricing />

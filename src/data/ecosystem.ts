@@ -83,5 +83,17 @@ export const ECOSYSTEM_MEMBERS: EcosystemMember[] = [
     description: "Comprehensive billing, claims submission, denial management, and patient payment automation for medical clinics.",
     color: "#06b6d4",
     featured: false
+  },
+  {
+    id: "hotel-rate-intel",
+    name: "HotelRateIntel",
+    url: "https://hotelrateintel.com/",
+    domains: ["hotelrateintel.com", "www.hotelrateintel.com"],
+    tagline: "Hospitality Rate Parity, Margin Recovery & Reservations Ops AI",
+    category: "Hospitality & RevOps",
+    badge: "Hospitality AI",
+    description: "Daily 6 AM multi-OTA parity tracking, Suite-vs-Suite equivalency matching, OOO/OOS auto-pricing, and 24/7 hospitality concierge for boutique hotels.",
+    color: "#2563eb",
+    featured: true
   }
 ]
