@@ -1,5 +1,3 @@
-import crypto from 'node:crypto'
-
 /**
  * AI Dynamic Pro — Direct Buffer GraphQL Publishing & Channel Sync Endpoint
  * Allows 1-click syncing, scheduling, and publishing of VisionOS Reels, 7-Slide Carousels,
@@ -195,36 +193,6 @@ export default async function handler(req, res) {
         token
       )
       const allChannels = chRes?.data?.channels || []
-
-      if (action === 'cleanup_scheduled_posts') {
-        const expectedHex = '71e00b418b42b4212cdd2008f579580091735bccd0a5f68f653e10acf7903e60'
-        const providedHex = crypto
-          .createHash('sha256')
-          .update(String(req.body.cleanupKey || ''))
-          .digest('hex')
-        const valid =
-          providedHex.length === expectedHex.length &&
-          crypto.timingSafeEqual(Buffer.from(providedHex, 'hex'), Buffer.from(expectedHex, 'hex'))
-        if (!valid) {
-          return res.status(403).json({ error: 'Forbidden' })
-        }
-
-        const deleteIds = Array.isArray(req.body.postIds) ? req.body.postIds : []
-        const deleteMutation = `
-          mutation DeletePost($input: DeletePostInput!) {
-            deletePost(input: $input) {
-              ... on DeletePostSuccess { id }
-              ... on MutationError { message }
-            }
-          }
-        `
-        const deleted = []
-        for (const pid of deleteIds) {
-          const r = await bufferGraphQL(deleteMutation, { input: { id: pid } }, token)
-          deleted.push({ id: pid, result: r?.data?.deletePost || r?.errors || r })
-        }
-        return res.status(200).json({ success: true, deleted })
-      }
 
       if (action === 'sync_scheduled_guarantee_copy') {
         const listRes = await bufferGraphQL(
