@@ -111,35 +111,44 @@ async function fetchNpiMiamiBusinesses() {
 }
 
 async function fetchOsmMiamiBusinesses() {
-  // South Florida bounding box (Miami-Dade + South Broward)
-  const overpassQuery = `
-[out:json][timeout:25];
-(
-  node["office"="lawyer"](25.68,-80.38,26.12,-80.11);
-  node["office"="estate_agent"](25.68,-80.38,26.12,-80.11);
-  node["amenity"="dentist"](25.68,-80.38,26.12,-80.11);
-  node["amenity"="clinic"](25.68,-80.38,26.12,-80.11);
-  node["tourism"="hotel"](25.68,-80.38,26.12,-80.11);
-);
-out 250;
-`
-  try {
-    const res = await fetch('https://overpass-api.de/api/interpreter', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-        Accept: 'application/json',
-        'User-Agent': 'AIDynamicPro-LeadHarvester/1.0 (https://www.aidynamic.pro)',
-      },
-      body: `data=${encodeURIComponent(overpassQuery)}`,
-      signal: AbortSignal.timeout(30000),
-    })
-    if (!res.ok) {
-      console.warn('Overpass HTTP', res.status)
-      return []
+  const endpoints = [
+    'https://overpass.kumi.systems/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+    'https://overpass-api.de/api/interpreter',
+  ]
+  const specs = [
+    { filter: '["office"="lawyer"]["website"]', category: 'Law Firm', offer: 'Tier 1 ($99 Audit) -> JAss Bilingual Legal Intake + MBMB Chronologies', signal: 'Law firm needing 24/7 bilingual Ring-1 intake & PI bill reconciliation' },
+    { filter: '["office"="estate_agent"]["website"]', category: 'Real Estate Brokerage', offer: 'Tier 1 ($99 Audit) -> $997 JAss Real Estate Lead Qualifier', signal: 'Real estate office needing sub-60s bilingual lead response' },
+    { filter: '["amenity"="dentist"]["website"]', category: 'Dental Practice', offer: 'Tier 1 ($99 Audit) -> $297/mo JAss Patient Coordinator', signal: 'Dental practice losing bookings to hold times & missed calls' },
+    { filter: '["amenity"~"clinic|doctors"]["website"]', category: 'Medical Clinic', offer: 'Tier 1 ($99 Audit) -> $297/mo JAss Patient Coordinator', signal: 'Clinic losing bookings to hold times & missed calls' },
+    { filter: '["tourism"="hotel"]["website"]', category: 'Boutique Hotel', offer: 'HotelRateIntel ($99/mo Parity) + JAss 24/7 Hospitality Concierge', signal: 'Miami hotel — direct-booking rate parity & 24/7 multilingual concierge fit' },
+  ]
+  const leads = []
+  for (const spec of specs) {
+    const overpassQuery = `[out:json][timeout:15];(node${spec.filter}(25.68,-80.38,26.15,-80.10);way${spec.filter}(25.68,-80.38,26.15,-80.10););out center 80;`
+    let data = null
+    for (const ep of endpoints) {
+      try {
+        const res = await fetch(ep, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            Accept: 'application/json',
+            'User-Agent': 'AIDynamicPro-LeadHarvester/1.0 (https://www.aidynamic.pro)',
+          },
+          body: `data=${encodeURIComponent(overpassQuery)}`,
+          signal: AbortSignal.timeout(15000),
+        })
+        if (res.ok) {
+          data = await res.json()
+          break
+        }
+        console.warn(`Overpass HTTP ${res.status} on ${new URL(ep).hostname} for ${spec.category}`)
+      } catch (err) {
+        console.warn(`Overpass error (${new URL(ep).hostname}, ${spec.category}):`, err.message)
+      }
     }
-    const data = await res.json()
-    const leads = []
+    if (!data) continue
     for (const el of data.elements || []) {
       const t = el.tags || {}
       const name = String(t.name || '').trim()
@@ -147,49 +156,27 @@ out 250;
       const phone = normalizePhone(t.phone || t['contact:phone'] || '')
       const email = String(t.email || t['contact:email'] || '').trim().toLowerCase()
       const website = String(t.website || t['contact:website'] || '').trim()
-      if (!phone && !email && !website) continue
+      if (!website && !email) continue
       const city = t['addr:city'] || 'Miami'
       const addr = [t['addr:housenumber'], t['addr:street'], city, t['addr:state'] || 'FL', t['addr:postcode']]
         .filter(Boolean)
         .join(' ')
-      let category = 'Miami Business'
-      let offer = 'Tier 1 ($99 Audit + Free 48h Prototype)'
-      let signal = 'Local South Florida business with public contact presence'
-      if (t.office === 'lawyer') {
-        category = 'Law Firm'
-        offer = 'Tier 1 ($99 Audit) -> JAss Bilingual Legal Intake + MBMB Chronologies'
-        signal = 'Law firm needing 24/7 bilingual Ring-1 intake & PI bill reconciliation'
-      } else if (t.office === 'estate_agent') {
-        category = 'Real Estate Brokerage'
-        offer = 'Tier 1 ($99 Audit) -> $997 JAss Real Estate Lead Qualifier'
-        signal = 'Real estate office needing sub-60s bilingual lead response'
-      } else if (t.amenity === 'dentist' || t.amenity === 'clinic') {
-        category = t.amenity === 'dentist' ? 'Dental Practice' : 'Medical Clinic'
-        offer = 'Tier 1 ($99 Audit) -> $297/mo JAss Patient Coordinator'
-        signal = 'Clinic/dental practice losing bookings to hold times & missed calls'
-      } else if (t.tourism === 'hotel') {
-        category = 'Boutique Hotel'
-        offer = 'HotelRateIntel ($99/mo Parity) + JAss 24/7 Hospitality Concierge'
-        signal = 'Miami hotel — direct-booking rate parity & 24/7 multilingual concierge fit'
-      }
       leads.push({
         business_name: name,
-        category,
+        category: spec.category,
         neighborhood: city,
         address: addr,
         phone,
         email,
         website,
         source: 'osm_overpass_miami',
-        recommended_offer: offer,
-        buying_signal: signal,
+        recommended_offer: spec.offer,
+        buying_signal: spec.signal,
       })
     }
-    return leads
-  } catch (err) {
-    console.warn('Overpass query warning:', err.message)
-    return []
+    await new Promise((r) => setTimeout(r, 1200))
   }
+  return leads
 }
 
 async function main() {

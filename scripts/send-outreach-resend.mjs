@@ -23,9 +23,30 @@ if (fs.existsSync(ENV_LOCAL)) {
 }
 
 const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim()
+const SUPABASE_URL = (process.env.VITE_SUPABASE_URL || '').trim()
+const SUPABASE_KEY = (process.env.VITE_SUPABASE_ANON_KEY || '').trim()
 const FROM_EMAIL = (process.env.RESEND_FROM_EMAIL || 'Jasmel Acosta <jasmel@aidynamic.pro>').trim()
 const SHOULD_SEND = process.argv.includes('--send')
+const INCLUDE_PREVIOUSLY_CONTACTED = process.argv.includes('--include-contacted')
+const SELF_TEST = process.argv.includes('--self-test')
 const LIMIT = Number(process.env.OUTREACH_LIMIT || 15)
+
+async function fetchContactedSupabaseEmails() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return new Set()
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/aidynamic_leads?select=email,status`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    })
+    const rows = await r.json()
+    return new Set(
+      (Array.isArray(rows) ? rows : [])
+        .filter((x) => x.email && x.status === 'contacted')
+        .map((x) => String(x.email).toLowerCase())
+    )
+  } catch {
+    return new Set()
+  }
+}
 
 async function getDomainStatus(domainName) {
   if (!RESEND_API_KEY) return 'no_api_key'
@@ -48,7 +69,32 @@ async function main() {
       : []
   )
 
-  const queue = batch.filter((item) => item.email && !alreadySent.has(item.email.toLowerCase())).slice(0, LIMIT)
+  if (SELF_TEST) {
+    if (!RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY for --self-test.')
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${RESEND_API_KEY}` },
+      body: JSON.stringify({
+        from: FROM_EMAIL,
+        to: ['jasmel@aidynamic.pro'],
+        subject: 'AI Dynamic Pro DNS + ImprovMX Forwarding Self-Test',
+        text: 'Resend verified send from jasmel@aidynamic.pro -> ImprovMX inbound forward check.',
+      }),
+    })
+    const data = await res.json().catch(() => ({}))
+    console.log(JSON.stringify({ mode: 'SELF_TEST', status: res.status, ok: res.ok, data }, null, 2))
+    return
+  }
+
+  const supabaseContacted = INCLUDE_PREVIOUSLY_CONTACTED ? new Set() : await fetchContactedSupabaseEmails()
+  const queue = batch
+    .filter(
+      (item) =>
+        item.email &&
+        !alreadySent.has(item.email.toLowerCase()) &&
+        !supabaseContacted.has(item.email.toLowerCase())
+    )
+    .slice(0, LIMIT)
   const senderDomain = (FROM_EMAIL.match(/@([^>\s]+)/) || [])[1] || 'aidynamic.pro'
   const domainStatus = await getDomainStatus(senderDomain)
 
@@ -62,8 +108,9 @@ async function main() {
           domain: senderDomain,
           domainStatus,
           resendKeyPresent: Boolean(RESEND_API_KEY),
+          skippedPreviouslyContacted: supabaseContacted.size,
           queuedCount: queue.length,
-          preview: queue.slice(0, 3).map((x) => ({ to: x.email, business: x.business_name, subject: x.subject })),
+          preview: queue.slice(0, 5).map((x) => ({ to: x.email, business: x.business_name, subject: x.subject })),
         },
         null,
         2
