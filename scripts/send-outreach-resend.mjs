@@ -31,6 +31,8 @@ const INCLUDE_PREVIOUSLY_CONTACTED = process.argv.includes('--include-contacted'
 const SELF_TEST = process.argv.includes('--self-test')
 const LIMIT = Number(process.env.OUTREACH_LIMIT || 15)
 
+const PLACEHOLDER_RE = /(example\.com|mysite\.com|johndoe@|janedoe@|sample@|demo@|filler@|test@|mychart@)/i
+
 async function fetchContactedSupabaseEmails() {
   if (!SUPABASE_URL || !SUPABASE_KEY) return new Set()
   try {
@@ -91,7 +93,7 @@ async function main() {
   const queue = batch
     .filter((item) => {
       const em = String(item.email || '').toLowerCase().trim()
-      if (!em || alreadySent.has(em) || supabaseContacted.has(em) || seenBatchEmails.has(em)) return false
+      if (!em || PLACEHOLDER_RE.test(em) || alreadySent.has(em) || supabaseContacted.has(em) || seenBatchEmails.has(em)) return false
       seenBatchEmails.add(em)
       return true
     })

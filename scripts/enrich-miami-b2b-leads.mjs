@@ -34,6 +34,7 @@ const BAD_EMAIL_PARTS = [
   'w3.org', 'wordpress.org', 'squarespace.com', 'weebly.com', 'godaddy.com', 'cloudflare',
   'noreply@', 'no-reply@', 'donotreply@', '.png', '.jpg', '.jpeg', '.webp', '.svg',
   '.gif', '.css', '.js', 'filler@', 'you@', 'name@', 'email@', 'test@',
+  'johndoe@', 'janedoe@', 'sample@', 'demo@', 'user@',
   'mychart@', 'checkin', 'medicalrecords', 'accessibility@', 'press@', 'media@',
   'web@', 'careers@', 'jobs@', 'privacy@', 'compliance@', 'security@',
   '@hilton.com', '@choicehotels.com', '@wyndham.com', '@mhs.net', '@pediatrix.com',
