@@ -31,6 +31,6 @@ All domains are managed in **Namecheap**. For any primary or secondary cold-send
 
 ## 4. Pending Inputs Needed From Founder
 1. Secondary Namecheap domain(s) + Resend DNS verification + `RESEND_API_KEY` / `INSTANTLY_API_KEY` / `BUFFER_API_TOKEN` in Vercel & `.env.local`.
-2. Google Business Profile review links for **AI Dynamic Pro** & **HotelRateIntel** (MBMB is `https://g.page/r/CZqLBwVDebFbEBM/review`).
+2. **Google Business Profile review links:** AI Dynamic Pro (`https://g.page/r/CfKIXrT-8wKyECE/review`), MBMB (`https://g.page/r/CZqLBwVDebFbEBM/review`). *(Pending: HotelRateIntel).*
 3. `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` and (when ready for live SMS/Voice) `TWILIO_*` / `VAPI_API_KEY`.
 4. Dedicated LinkedIn/Instagram pages for **HotelRateIntel** (or confirm Postiz/Buffer channel connection).

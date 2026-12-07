@@ -4,6 +4,7 @@
 export const PROJECT_DOMAIN = 'https://www.aidynamic.pro';
 export const PROJECT_PHONE_DISPLAY = '(786) 643-2099';
 export const PROJECT_PHONE_E164 = '+17866432099';
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CfKIXrT-8wKyECE/review';
 
 export function normalizePhoneE164(raw = '') {
   const digits = String(raw).replace(/\D/g, '');
@@ -392,7 +393,7 @@ export function buildDirectConnectHubLetter({
       Talk soon,<br/>
       <strong>Jasmel Acosta</strong><br/>
       <span style="font-size: 13px; color: #475569;">Founder &amp; AI Developer, AI Dynamic Pro</span><br/>
-      <span style="font-size: 13px; color: #64748b;">Brickell, Miami &middot; <a href="tel:${PROJECT_PHONE_E164}" style="color: #0f172a; text-decoration: none; font-weight: 600;">${PROJECT_PHONE_DISPLAY}</a> &middot; <a href="${homeUrl}" style="color: #9a7b3e; text-decoration: none; font-weight: 600;">aidynamic.pro</a></span>
+      <span style="font-size: 13px; color: #64748b;">Brickell, Miami &middot; <a href="tel:${PROJECT_PHONE_E164}" style="color: #0f172a; text-decoration: none; font-weight: 600;">${PROJECT_PHONE_DISPLAY}</a> &middot; <a href="${homeUrl}" style="color: #9a7b3e; text-decoration: none; font-weight: 600;">aidynamic.pro</a> &middot; <a href="${GOOGLE_REVIEW_URL}" style="color: #475569; text-decoration: underline;">Review us on Google</a></span>
     </p>
 
     <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 24px 0 12px;" />

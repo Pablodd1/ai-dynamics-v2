@@ -181,6 +181,14 @@ export default function CheckoutSuccess() {
               <Phone className="w-4 h-4" />
               <span>WhatsApp (786) 643-2099</span>
             </a>
+            <a
+              href="https://g.page/r/CfKIXrT-8wKyECE/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-luxury-gold/40 bg-luxury-gold/10 text-luxury-champagne font-bold text-sm inline-flex items-center justify-center gap-2 hover:bg-luxury-gold/20 transition-all"
+            >
+              <span>{isEs ? '★ Déjanos una Reseña en Google' : '★ Leave a Google Review'}</span>
+            </a>
           </div>
         </div>
 

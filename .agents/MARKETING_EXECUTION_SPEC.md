@@ -13,7 +13,7 @@
   * `api/email-campaign.js`: 4-segment YC cold email engine + **Instantly API v2** integration (`INSTANTLY_API_KEY`).
   * `api/social-publish.js`: Direct **Buffer GraphQL** integration for LinkedIn (`6af1e68862b70b94b0d12e71`) and Google Business Profile (`6af1e6aa62b70b94b0d12fb2`), Org `6af1e3f0aede2cd4287eac43`. *(Remember `.agent/rules/marketing-roles.md`: **Muse** handles `@aidynamicspro` Instagram posting.)*
 * **Vercel Production Env Vars Verified Present:** `RESEND_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `BUFFER_API_TOKEN`, `BREVO_API_KEY`, `XAI_API_KEY`, `OPENAI_API_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEEPSEEK_API_KEY`.
-* **Missing / Needed From User:** Local `.env.local` pull (`vercel env pull .env.local`) for local scripts, `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REFRESH_TOKEN` (for auto-creating Google Meet links in `/api/booking`), `INSTANTLY_API_KEY` (if using Instantly), secondary Namecheap outreach domain (e.g., `getaidynamic.pro`), and AI Dynamic Pro's verified **Google Review URL**.
+* **Missing / Needed From User:** `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REFRESH_TOKEN` (for auto-creating Google Meet links in `/api/booking`), `INSTANTLY_API_KEY` (optional paid scale). *(Resolved Dec 7: `.env.local` pulled, `aidynamic.pro` verified in Resend + ImprovMX DNS live, Google Review URL wired: `https://g.page/r/CfKIXrT-8wKyECE/review`.)*
 * **Free Lead Harvester (`$0`):** [scripts/harvest-miami-b2b-leads.mjs](file:///C:/Users/jasme/ai-dynamics-v2-gitrepo/scripts/harvest-miami-b2b-leads.mjs) already pulled **209 verified Miami-Dade/Broward B2B leads** (100% with phone numbers) into gitignored `data/leads/miami-b2b-leads-harvested.csv`.
 
 ---

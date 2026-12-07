@@ -106,6 +106,15 @@ const Footer = () => {
                 <MapPin className="w-4 h-4 text-luxury-gold/60" />
                 Brickell Financial District · Miami, FL 33131
               </div>
+              <a
+                href="https://g.page/r/CfKIXrT-8wKyECE/review"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-luxury-gold hover:text-luxury-champagne transition-colors text-xs font-semibold pt-1"
+              >
+                <span>★ Review AI Dynamics on Google</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
 
