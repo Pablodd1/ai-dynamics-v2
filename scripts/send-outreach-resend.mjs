@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/**
+ * Free ($0/mo) Option 1 Outreach Sender via Existing Resend Free Plan (aidynamic.pro)
+ * Reads data/leads/outreach-ready-batch.json, verifies Resend domain is verified before sending,
+ * attaches RFC 8058 List-Unsubscribe + CAN-SPAM headers, and defaults to --dry-run.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+
+const ROOT = path.resolve(import.meta.dirname, '..')
+const BATCH_JSON = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.json')
+const SENT_LOG = path.join(ROOT, 'data', 'leads', 'resend-sent-log.json')
+
+const ENV_LOCAL = path.join(ROOT, '.env.local')
+if (fs.existsSync(ENV_LOCAL)) {
+  for (const line of fs.readFileSync(ENV_LOCAL, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^([A-Z0-9_]+)=(.*)$/)
+    if (m && !process.env[m[1]]) {
+      const val = m[2].replace(/^["']|["']$/g, '').trim()
+      if (val && val !== '[SENSITIVE]') process.env[m[1]] = val
+    }
+  }
+}
+
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim()
+const FROM_EMAIL = (process.env.RESEND_FROM_EMAIL || 'Jasmel Acosta <jasmel@aidynamic.pro>').trim()
+const SHOULD_SEND = process.argv.includes('--send')
+const LIMIT = Number(process.env.OUTREACH_LIMIT || 15)
+
+async function getDomainStatus(domainName) {
+  if (!RESEND_API_KEY) return 'no_api_key'
+  const r = await fetch('https://api.resend.com/domains', {
+    headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+  })
+  const j = await r.json().catch(() => ({}))
+  const match = (j.data || []).find((d) => d.name === domainName)
+  return match ? match.status : 'not_registered'
+}
+
+async function main() {
+  if (!fs.existsSync(BATCH_JSON)) {
+    throw new Error(`Missing batch file: ${BATCH_JSON}. Run node scripts/personalize-aidp-outreach.mjs first.`)
+  }
+  const { batch = [] } = JSON.parse(fs.readFileSync(BATCH_JSON, 'utf8'))
+  const alreadySent = new Set(
+    fs.existsSync(SENT_LOG)
+      ? (JSON.parse(fs.readFileSync(SENT_LOG, 'utf8')).sent || []).map((x) => String(x.email || '').toLowerCase())
+      : []
+  )
+
+  const queue = batch.filter((item) => item.email && !alreadySent.has(item.email.toLowerCase())).slice(0, LIMIT)
+  const senderDomain = (FROM_EMAIL.match(/@([^>\s]+)/) || [])[1] || 'aidynamic.pro'
+  const domainStatus = await getDomainStatus(senderDomain)
+
+  if (!SHOULD_SEND) {
+    console.log(
+      JSON.stringify(
+        {
+          mode: 'DRY_RUN',
+          provider: 'resend',
+          sender: FROM_EMAIL,
+          domain: senderDomain,
+          domainStatus,
+          resendKeyPresent: Boolean(RESEND_API_KEY),
+          queuedCount: queue.length,
+          preview: queue.slice(0, 3).map((x) => ({ to: x.email, business: x.business_name, subject: x.subject })),
+        },
+        null,
+        2
+      )
+    )
+    return
+  }
+
+  if (!RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY in .env.local or environment.')
+  if (domainStatus !== 'verified') {
+    throw new Error(`Blocked: Resend domain "${senderDomain}" is currently "${domainStatus}" (must be "verified" first).`)
+  }
+
+  const results = []
+  for (const item of queue) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+      },
+      body: JSON.stringify({
+        from: FROM_EMAIL,
+        to: [item.email],
+        reply_to: 'jasmel@aidynamic.pro',
+        subject: item.subject,
+        text: item.text_body,
+        headers: {
+          'List-Unsubscribe': `<${item.unsubscribe_url}>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
+      }),
+    })
+    const data = await res.json().catch(() => ({}))
+    const ok = res.ok && Boolean(data?.id)
+    results.push({ email: item.email, ok, status: res.status, id: data?.id || null, error: data?.message || null })
+    if (ok) alreadySent.add(item.email.toLowerCase())
+    await new Promise((r) => setTimeout(r, 1200))
+  }
+
+  fs.writeFileSync(
+    SENT_LOG,
+    JSON.stringify({ updatedAt: new Date().toISOString(), sent: [...alreadySent].map((email) => ({ email })), lastRun: results }, null, 2),
+    'utf8'
+  )
+  console.log(JSON.stringify({ mode: 'LIVE_SEND', provider: 'resend', attempted: results.length, succeeded: results.filter((r) => r.ok).length, results }, null, 2))
+}
+
+main().catch((err) => {
+  console.error(err.message || err)
+  process.exitCode = 1
+})
