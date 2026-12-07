@@ -115,14 +115,13 @@ async function fetchOsmMiamiBusinesses() {
   const overpassQuery = `
 [out:json][timeout:25];
 (
-  node["office"="lawyer"](25.65,-80.42,26.15,-80.10);
-  way["office"="lawyer"](25.65,-80.42,26.15,-80.10);
-  node["office"="estate_agent"](25.65,-80.42,26.15,-80.10);
-  node["amenity"="dentist"](25.65,-80.42,26.15,-80.10);
-  node["amenity"="clinic"](25.65,-80.42,26.15,-80.10);
-  node["tourism"="hotel"](25.65,-80.42,26.15,-80.10);
+  node["office"="lawyer"](25.68,-80.38,26.12,-80.11);
+  node["office"="estate_agent"](25.68,-80.38,26.12,-80.11);
+  node["amenity"="dentist"](25.68,-80.38,26.12,-80.11);
+  node["amenity"="clinic"](25.68,-80.38,26.12,-80.11);
+  node["tourism"="hotel"](25.68,-80.38,26.12,-80.11);
 );
-out center 250;
+out 250;
 `
   try {
     const res = await fetch('https://overpass-api.de/api/interpreter', {

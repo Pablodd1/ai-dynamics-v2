@@ -300,12 +300,18 @@ export default function InstantJAssPreview() {
               </div>
             )}
 
-            <div className="pt-2 border-t border-white/10 text-center">
+            <div className="pt-2 border-t border-white/10 flex flex-col gap-2 text-center">
               <Link
-                to="/offer?offer=audit_99"
+                to={`/booking?intent=audit_99&company=${encodeURIComponent(company.trim())}&industry=${encodeURIComponent(template.label)}`}
                 className="text-xs font-semibold text-luxury-champagne hover:text-luxury-gold transition-colors"
               >
-                Or skip straight to the $99 60-Min Efficiency Audit ($999/mo Guarantee) →
+                Or book your $99 60-Min Audit ($999/mo Guarantee) for {displayCompany} →
+              </Link>
+              <Link
+                to={`/connect?mode=call&segment=${encodeURIComponent(industry)}&company=${encodeURIComponent(company.trim())}`}
+                className="text-[11px] font-mono text-emerald-300 hover:text-emerald-200 transition-colors"
+              >
+                Want JAss to call your phone now? Open 10-Sec Direct Connect →
               </Link>
             </div>
           </form>

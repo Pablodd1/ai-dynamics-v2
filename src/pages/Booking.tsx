@@ -66,7 +66,7 @@ const generateFallbackSlots = (): SlotsData => {
 
 function getInitialBookingPrefill() {
   if (typeof window === 'undefined') {
-    return { matchedServiceId: '', name: '', email: '', phone: '', company: '' }
+    return { matchedServiceId: '', name: '', email: '', phone: '', company: '', interest: '' }
   }
   try {
     const params = new URLSearchParams(window.location.search)
@@ -90,9 +90,10 @@ function getInitialBookingPrefill() {
       email: params.get('email') || saved.email || '',
       phone: params.get('phone') || saved.phone || '',
       company: params.get('company') || saved.company || '',
+      interest: params.get('industry') || params.get('interest') || '',
     }
   } catch {
-    return { matchedServiceId: '', name: '', email: '', phone: '', company: '' }
+    return { matchedServiceId: '', name: '', email: '', phone: '', company: '', interest: '' }
   }
 }
 
@@ -106,7 +107,7 @@ const Booking = () => {
     email: prefill.email,
     company: prefill.company,
     phone: prefill.phone,
-    interest: '',
+    interest: prefill.interest,
     budget: '',
     challenge: '',
     selected_slot: null as Slot | null
