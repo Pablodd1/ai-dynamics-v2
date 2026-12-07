@@ -14,3 +14,4 @@
    - **Local `$0` Stack (Antigravity + Local PC):** Use **Antigravity**, `node`, `ffmpeg 8.1.2`, **CMS NPI + OSM B2B Harvester** (`scripts/harvest-miami-b2b-leads.mjs` — `209` local leads harvested into gitignored `data/leads/`), and **Local Ollama** (`ollama pull qwen2.5:7b` or `qwen2.5:3b` on `localhost:11434`) for $0 unlimited personalization. *(Docker is not currently installed on this PC).*
    - **3-Way Cross-Ecosystem (Subtle Proof):** Connected in `src/data/ecosystem.ts`, `public/ecosystem.json`, `index.html`, and `public/llms.txt` with **Medical Billing Miami Beach** (`https://medicalbillingmb.com`) and **HotelRateIntel** (`https://hotelrateintel.com`).
    - **Full Free vs. Paid Stack & Links:** See `.agents/rules/MARKETING_STACK_AND_LINKS.md`.
+   - **Independent Execution Spec & Backlog:** See `.agents/MARKETING_EXECUTION_SPEC.md` (read this first in any standalone AI Dynamic Pro chat).
