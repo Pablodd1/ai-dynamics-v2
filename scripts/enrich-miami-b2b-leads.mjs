@@ -30,10 +30,14 @@ const AGGREGATOR_HOSTS = new Set([
 ])
 
 const BAD_EMAIL_PARTS = [
-  'example.com', 'domain.com', 'wixpress.com', 'sentry.io', 'sentry-next.', 'schema.org',
+  'example.com', 'mysite.com', 'domain.com', 'wixpress.com', 'sentry.io', 'sentry-next.', 'schema.org',
   'w3.org', 'wordpress.org', 'squarespace.com', 'weebly.com', 'godaddy.com', 'cloudflare',
   'noreply@', 'no-reply@', 'donotreply@', '.png', '.jpg', '.jpeg', '.webp', '.svg',
   '.gif', '.css', '.js', 'filler@', 'you@', 'name@', 'email@', 'test@',
+  'mychart@', 'checkin', 'medicalrecords', 'accessibility@', 'press@', 'media@',
+  'web@', 'careers@', 'jobs@', 'privacy@', 'compliance@', 'security@',
+  '@hilton.com', '@choicehotels.com', '@wyndham.com', '@mhs.net', '@pediatrix.com',
+  '@medriteuc.com', '@hosteeva.com', '@kasa.com', '@pixelspread.com', '@akam.com',
 ]
 
 const mxCache = new Map()

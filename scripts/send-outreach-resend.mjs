@@ -86,14 +86,15 @@ async function main() {
     return
   }
 
+  const seenBatchEmails = new Set()
   const supabaseContacted = INCLUDE_PREVIOUSLY_CONTACTED ? new Set() : await fetchContactedSupabaseEmails()
   const queue = batch
-    .filter(
-      (item) =>
-        item.email &&
-        !alreadySent.has(item.email.toLowerCase()) &&
-        !supabaseContacted.has(item.email.toLowerCase())
-    )
+    .filter((item) => {
+      const em = String(item.email || '').toLowerCase().trim()
+      if (!em || alreadySent.has(em) || supabaseContacted.has(em) || seenBatchEmails.has(em)) return false
+      seenBatchEmails.add(em)
+      return true
+    })
     .slice(0, LIMIT)
   const senderDomain = (FROM_EMAIL.match(/@([^>\s]+)/) || [])[1] || 'aidynamic.pro'
   const domainStatus = await getDomainStatus(senderDomain)
