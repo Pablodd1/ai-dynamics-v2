@@ -9,6 +9,8 @@ import {
 import { detectBotSubmission } from './_botShield.js'
 import { sendTelegramFounderAlert } from './_telegramNotify.js'
 
+import { getNewYorkOffset } from './_timezone.js'
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
@@ -127,7 +129,8 @@ export default async function handler(req, res) {
           dateClean = body.selected_slot.start.slice(0, 10)
         }
 
-        const startDate = new Date(`${dateClean}T${String(hour).padStart(2, '0')}:${minStr}:00-04:00`)
+        const nyOffset = getNewYorkOffset(dateClean)
+        const startDate = new Date(`${dateClean}T${String(hour).padStart(2, '0')}:${minStr}:00${nyOffset}`)
         const durationMinutes = service.includes('Audit') ? 30 : service.includes('Strategy') ? 45 : 30
         const endDate = new Date(startDate.getTime() + durationMinutes * 60000)
 

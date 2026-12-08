@@ -1,6 +1,8 @@
 // Vercel Serverless Function: GET /api/availability
 // Returns next 5 business days with available 30-minute consultation slots
 
+import { getNewYorkOffset } from './_timezone.js'
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300')
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -41,9 +43,10 @@ export default async function handler(req, res) {
         const monthName = months[targetDate.getMonth()]
         const dayDisplay = `${dayName.slice(0, 3)}, ${monthName} ${targetDate.getDate()}`
 
+        const nyOffset = getNewYorkOffset(dateKey)
         slots[dateKey] = timeOptions.map(t => ({
-          start: `${dateKey}T${t.start}:00-04:00`,
-          end: `${dateKey}T${t.end}:00-04:00`,
+          start: `${dateKey}T${t.start}:00${nyOffset}`,
+          end: `${dateKey}T${t.end}:00${nyOffset}`,
           display: t.display,
           day: dayDisplay,
           value: `${dateKey} ${t.display}`
