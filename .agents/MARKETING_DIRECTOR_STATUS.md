@@ -27,7 +27,7 @@
 | **DNS & Email Deliverability** | READY (100%) | `aidynamic.pro` verified via live DNS lookup: ImprovMX MX (`mx1/mx2.improvmx.com`), SPF, `_dmarc`, `send.aidynamic.pro` MX/SPF (`amazonses.com`), and `resend._domainkey` DKIM. |
 | **Social Automation (Buffer)** | LIVE & SCHEDULED | `https://www.aidynamic.pro/api/social-publish` returns `200 OK {"connected":true}` (`shadowjas@gmail.com`). Active channels: `AI Dynamics` Google Business Profile (posts scheduled Dec 8, 10, 15), `Jasmel Acosta` LinkedIn, and `@aidynamicspro` Instagram (**Muse owns Instagram posting**). |
 | **Ad Tracking & Conversion API** | PARTIAL | GA4 `G-M1RHKRVS9M` live; Meta Pixel + CAPI code built in `src/lib/analytics.ts` and `api/checkout.js`, awaiting `VITE_META_PIXEL_ID` and `META_CAPI_ACCESS_TOKEN` in Vercel. |
-| **Checkout & Booking Backend** | READY (FALLBACK ACTIVE) | `api/checkout.js` saves leads to Supabase, fires Telegram + Resend alerts, and falls back cleanly to `/booking`. Needs `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` for instant card collection, plus Google OAuth vars for Calendar sync. |
+| **Checkout & Booking Backend** | READY (CALENDAR LIVE) | `api/checkout.js` saves leads to Supabase, fires Telegram + Resend alerts, and falls back cleanly to `/booking`. **Google Calendar OAuth IS LIVE** (`/api/availability` returns `200 OK` with live slots). Needs `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` for instant card collection. |
 | **Outbound Lead Engine** | READY LOCALLY | **209+ Miami B2B leads** harvested; **Ollama `qwen2.5:3b`** ready locally on PC. Dedicated outreach domain `getaidynamic.pro` is **not yet registered** (empty DNS). |
 
 > **Copy Guardrail:** Never reference WatchFacts, Curated Luxury (CL), or Unitec USA in AI Dynamic Pro marketing copy.
@@ -41,7 +41,5 @@
    - https://vercel.com/pablos-projects-0f79dff2/ai-dynamics-v2/settings/environment-variables
 2. **Enable Meta Ads Pixel + Conversions API (CAPI)** — Create/select Pixel and CAPI token in Meta Events Manager, then set `VITE_META_PIXEL_ID` and `META_CAPI_ACCESS_TOKEN` in Vercel and redeploy:
    - https://business.facebook.com/events_manager2/
-3. **Optional Google Calendar Direct Slot Sync** — Add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN` in Vercel:
-   - https://console.cloud.google.com/apis/credentials
-4. **Optional Dedicated Cold-Outreach Domain** — Register `getaidynamic.pro` on Namecheap to protect primary `aidynamic.pro` sender reputation when scaling outbound volume:
+3. **Optional Dedicated Cold-Outreach Domain** — Register `getaidynamic.pro` on Namecheap to protect primary `aidynamic.pro` sender reputation when scaling outbound volume:
    - https://www.namecheap.com/domains/registration/results/?domain=getaidynamic.pro
