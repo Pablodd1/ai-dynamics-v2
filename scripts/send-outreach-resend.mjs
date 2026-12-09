@@ -10,6 +10,7 @@ import path from 'node:path'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const BATCH_JSON = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.json')
 const SENT_LOG = path.join(ROOT, 'data', 'leads', 'resend-sent-log.json')
+const SUPPRESS_JSON = path.join(ROOT, 'data', 'leads', 'bounced-suppressed.json')
 
 const ENV_LOCAL = path.join(ROOT, '.env.local')
 if (fs.existsSync(ENV_LOCAL)) {
@@ -31,7 +32,7 @@ const INCLUDE_PREVIOUSLY_CONTACTED = process.argv.includes('--include-contacted'
 const SELF_TEST = process.argv.includes('--self-test')
 const LIMIT = Number(process.env.OUTREACH_LIMIT || 15)
 
-const PLACEHOLDER_RE = /(example\.com|mysite\.com|johndoe@|janedoe@|sample@|demo@|filler@|test@|mychart@)/i
+const PLACEHOLDER_RE = /(example\.com|mysite\.com|johndoe@|janedoe@|sample@|demo@|filler@|test@|mychart@|impallari@|119@mbchc|allianzassistance|wixpress|sentry|noreply|no-reply|donotreply)/i
 
 async function fetchContactedSupabaseEmails() {
   if (!SUPABASE_URL || !SUPABASE_KEY) return new Set()
@@ -88,12 +89,17 @@ async function main() {
     return
   }
 
+  const suppressedEmails = new Set(
+    fs.existsSync(SUPPRESS_JSON)
+      ? (JSON.parse(fs.readFileSync(SUPPRESS_JSON, 'utf8')).emails || []).map((e) => String(e || '').toLowerCase().trim())
+      : []
+  )
   const seenBatchEmails = new Set()
   const supabaseContacted = INCLUDE_PREVIOUSLY_CONTACTED ? new Set() : await fetchContactedSupabaseEmails()
   const queue = batch
     .filter((item) => {
       const em = String(item.email || '').toLowerCase().trim()
-      if (!em || PLACEHOLDER_RE.test(em) || alreadySent.has(em) || supabaseContacted.has(em) || seenBatchEmails.has(em)) return false
+      if (!em || PLACEHOLDER_RE.test(em) || alreadySent.has(em) || suppressedEmails.has(em) || supabaseContacted.has(em) || seenBatchEmails.has(em)) return false
       seenBatchEmails.add(em)
       return true
     })
