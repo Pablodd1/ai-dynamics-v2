@@ -137,6 +137,45 @@ async function main() {
     throw new Error(`Blocked: Resend domain "${senderDomain}" is currently "${domainStatus}" (must be "verified" first).`)
   }
 
+  // Deliverability circuit breaker: sync live Resend bounces/complaints into suppression list and halt if >= 5%
+  const recentRes = await fetch('https://api.resend.com/emails?limit=100', {
+    headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+  })
+  if (recentRes.ok) {
+    const recentJson = await recentRes.json()
+    const rows = recentJson.data || []
+    let bounces = 0
+    let complaints = 0
+    let syncedNew = false
+    for (const r of rows) {
+      if (r.last_event === 'bounced' || r.last_event === 'complained') {
+        if (r.last_event === 'bounced') bounces += 1
+        if (r.last_event === 'complained') complaints += 1
+        for (const toAddr of r.to || []) {
+          const clean = String(toAddr || '').toLowerCase().trim()
+          if (clean && !suppressedEmails.has(clean)) {
+            suppressedEmails.add(clean)
+            syncedNew = true
+          }
+        }
+      }
+    }
+    if (syncedNew) {
+      fs.writeFileSync(
+        SUPPRESS_JSON,
+        JSON.stringify({ updated_at: new Date().toISOString(), emails: [...suppressedEmails] }, null, 2),
+        'utf8'
+      )
+    }
+    const bounceRate = rows.length ? (bounces / rows.length) * 100 : 0
+    if (complaints > 0 || bounceRate >= 5.0) {
+      throw new Error(
+        `CIRCUIT BREAKER TRIGGERED: Account-wide Resend bounce rate is ${bounceRate.toFixed(1)}% (complaints=${complaints}). ` +
+          `Cold --send is halted to protect aidynamic.pro / medicalbillingmb.com / cedexx.net from an account ban.`
+      )
+    }
+  }
+
   const results = []
   for (const item of queue) {
     const res = await fetch('https://api.resend.com/emails', {
