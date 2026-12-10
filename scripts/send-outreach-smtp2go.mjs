@@ -38,6 +38,17 @@ async function main() {
       ? (JSON.parse(fs.readFileSync(SENT_LOG, 'utf8')).sent || []).map((x) => String(x.email || '').toLowerCase())
       : []
   )
+  const mbmbSentPath = path.resolve(ROOT, '..', 'MBMB-website', 'MARKETING', 'leads', 'mbmb-resend-sent-log.json')
+  if (fs.existsSync(mbmbSentPath)) {
+    const mbmbMap = JSON.parse(fs.readFileSync(mbmbSentPath, 'utf8'))
+    for (const k of Object.keys(mbmbMap)) alreadySent.add(k.toLowerCase())
+  }
+  const suppressJson = path.join(ROOT, 'data', 'leads', 'bounced-suppressed.json')
+  if (fs.existsSync(suppressJson)) {
+    for (const em of JSON.parse(fs.readFileSync(suppressJson, 'utf8')).emails || []) {
+      if (em) alreadySent.add(String(em).toLowerCase().trim())
+    }
+  }
 
   const queue = batch.filter((item) => item.email && !alreadySent.has(item.email.toLowerCase())).slice(0, LIMIT)
   if (!SHOULD_SEND) {

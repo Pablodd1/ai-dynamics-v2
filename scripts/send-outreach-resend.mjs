@@ -75,6 +75,11 @@ async function main() {
       ? (JSON.parse(fs.readFileSync(SENT_LOG, 'utf8')).sent || []).map((x) => String(x.email || '').toLowerCase())
       : []
   )
+  const mbmbSentPath = path.resolve(ROOT, '..', 'MBMB-website', 'MARKETING', 'leads', 'mbmb-resend-sent-log.json')
+  if (fs.existsSync(mbmbSentPath)) {
+    const mbmbMap = JSON.parse(fs.readFileSync(mbmbSentPath, 'utf8'))
+    for (const k of Object.keys(mbmbMap)) alreadySent.add(k.toLowerCase())
+  }
 
   if (SELF_TEST) {
     if (!RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY for --self-test.')
