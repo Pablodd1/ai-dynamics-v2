@@ -16,6 +16,12 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const IN_JSON = path.join(ROOT, 'data', 'leads', 'miami-b2b-leads-harvested.json')
 const OUT_JSON = path.join(ROOT, 'data', 'leads', 'miami-b2b-leads-enriched.json')
 const OUT_CSV = path.join(ROOT, 'data', 'leads', 'miami-b2b-leads-enriched.csv')
+const SUPPRESS_JSON = path.join(ROOT, 'data', 'leads', 'bounced-suppressed.json')
+const SUPPRESSED_SET = new Set(
+  fs.existsSync(SUPPRESS_JSON)
+    ? (JSON.parse(fs.readFileSync(SUPPRESS_JSON, 'utf8')).emails || []).map((e) => String(e || '').toLowerCase().trim())
+    : []
+)
 
 const AGGREGATOR_HOSTS = new Set([
   'yelp.com', 'npidb.org', 'npiprofile.com', 'nppes.cms.hhs.gov', 'healthgrades.com',
@@ -34,7 +40,8 @@ const BAD_EMAIL_PARTS = [
   'w3.org', 'wordpress.org', 'squarespace.com', 'weebly.com', 'godaddy.com', 'cloudflare',
   'noreply@', 'no-reply@', 'donotreply@', '.png', '.jpg', '.jpeg', '.webp', '.svg',
   '.gif', '.css', '.js', 'filler@', 'you@', 'name@', 'email@', 'test@',
-  'johndoe@', 'janedoe@', 'sample@', 'demo@', 'user@',
+  'johndoe@', 'janedoe@', 'sample@', 'demo@', 'user@', 'impallari@', '119@mbchc', 'allianzassistance',
+  '1099@', 'epleadings', '@ndiscovered.com', '@rfuenzalida.com',
   'mychart@', 'checkin', 'medicalrecords', 'accessibility@', 'press@', 'media@',
   'web@', 'careers@', 'jobs@', 'privacy@', 'compliance@', 'security@',
   '@hilton.com', '@choicehotels.com', '@wyndham.com', '@mhs.net', '@pediatrix.com',
@@ -49,7 +56,10 @@ async function hasMxRecord(domainOrEmail) {
   if (!dom || !dom.includes('.')) return false
   if (mxCache.has(dom)) return mxCache.get(dom)
   try {
-    const recs = await dns.resolveMx(dom)
+    const recs = await Promise.race([
+      dns.resolveMx(dom),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('DNS_TIMEOUT')), 3500)),
+    ])
     const ok = Array.isArray(recs) && recs.length > 0
     mxCache.set(dom, ok)
     return ok
@@ -64,7 +74,7 @@ function csvEscape(v) {
   return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
-function cleanEmailsFromHtml(html) {
+function cleanEmailsFromHtml(html, expectedHost = '') {
   if (!html) return []
   const decoded = html
     .replace(/&#64;|\[at\]|\(at\)/gi, '@')
@@ -74,20 +84,24 @@ function cleanEmailsFromHtml(html) {
   for (const raw of matches) {
     const e = raw.toLowerCase().trim()
     if (e.length > 80 || e.length < 6) continue
+    if (SUPPRESSED_SET.has(e)) continue
     if (BAD_EMAIL_PARTS.some((bad) => e.includes(bad))) continue
     if (!valid.includes(e)) valid.push(e)
   }
-  // Prefer personal or clean business role emails first
+  const cleanHost = String(expectedHost || '').replace(/^www\./, '').toLowerCase()
   const priority = (em) => {
-    const local = em.split('@')[0]
-    if (/^(info|contact|office|admin|hello|appointments|intake|frontdesk|support)$/.test(local)) return 1
-    if (/privacy|abuse|legal|dmca|webmaster|hostmaster|postmaster/.test(local)) return 3
-    return 0
+    const [local, dom] = em.split('@')
+    const domPenalty = cleanHost && dom && dom !== cleanHost && !dom.endsWith('.' + cleanHost) ? 10 : 0
+    if (/^(privacy|abuse|legal|dmca|webmaster|hostmaster|postmaster|billing)$/.test(local)) return 4 + domPenalty
+    if (/^(info|contact|office|admin|hello|appointments|intake|frontdesk|support)$/.test(local)) return 1 + domPenalty
+    return 0 + domPenalty
   }
   return valid.sort((a, b) => priority(a) - priority(b))
 }
 
-async function fetchTextSafe(url, timeoutMs = 6000) {
+async function fetchTextSafe(url, timeoutMs = 5000) {
+  const ac = new AbortController()
+  const timer = setTimeout(() => ac.abort(), timeoutMs)
   try {
     const res = await fetch(url, {
       redirect: 'follow',
@@ -96,7 +110,7 @@ async function fetchTextSafe(url, timeoutMs = 6000) {
           'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
         Accept: 'text/html,application/xhtml+xml',
       },
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: ac.signal,
     })
     if (!res.ok) return ''
     const ct = res.headers.get('content-type') || ''
@@ -104,6 +118,8 @@ async function fetchTextSafe(url, timeoutMs = 6000) {
     return await res.text()
   } catch {
     return ''
+  } finally {
+    clearTimeout(timer)
   }
 }
 
@@ -161,14 +177,16 @@ async function enrichNpiDetails(lead) {
 
 async function scrapeWebsiteEmails(websiteUrl) {
   let base
+  let host = ''
   try {
     const u = new URL(websiteUrl.startsWith('http') ? websiteUrl : `https://${websiteUrl}`)
     base = u.origin
+    host = u.hostname
   } catch {
     return { emails: [], pageTitle: '' }
   }
 
-  const paths = ['', '/contact', '/contact-us', '/about']
+  const paths = ['', '/contact', '/contact-us', '/about', '/about-us', '/team']
   const found = []
   let pageTitle = ''
 
@@ -179,11 +197,11 @@ async function scrapeWebsiteEmails(websiteUrl) {
       const tm = html.match(/<title[^>]*>([^<]{3,120})<\/title>/i)
       if (tm) pageTitle = tm[1].replace(/\s+/g, ' ').trim()
     }
-    const emails = cleanEmailsFromHtml(html)
+    const emails = cleanEmailsFromHtml(html, host)
     for (const e of emails) {
       if (!found.includes(e)) found.push(e)
     }
-    if (found.length > 0) break
+    if (found.some((e) => host && e.endsWith('@' + host.replace(/^www\./, '')))) break
   }
   return { emails: found, pageTitle }
 }
@@ -200,48 +218,69 @@ async function runWithConcurrency(items, limit, fn) {
 }
 
 async function main() {
+  const existingMap = new Map()
+  if (fs.existsSync(OUT_JSON)) {
+    const prev = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')).leads || []
+    for (const p of prev) {
+      const em = String(p.email || '').toLowerCase().trim()
+      if (em && !SUPPRESSED_SET.has(em) && !BAD_EMAIL_PARTS.some((b) => em.includes(b))) {
+        existingMap.set(String(p.business_name || '').toLowerCase().replace(/[^a-z0-9]/g, ''), p)
+      }
+    }
+  }
+
   const raw = JSON.parse(fs.readFileSync(IN_JSON, 'utf8'))
-  const leads = (Array.isArray(raw) ? raw : raw.leads || []).map((x) => ({
-    ...x,
-    decision_maker: x.decision_maker || '',
-    decision_maker_title: x.decision_maker_title || '',
-    discovered_emails: [],
-    site_title: '',
-  }))
+  const leads = (Array.isArray(raw) ? raw : raw.leads || []).map((x) => {
+    const prev = existingMap.get(String(x.business_name || '').toLowerCase().replace(/[^a-z0-9]/g, ''))
+    const rawEmail = String(x.email || prev?.email || '').toLowerCase().trim()
+    const cleanEmail = rawEmail && !SUPPRESSED_SET.has(rawEmail) && !BAD_EMAIL_PARTS.some((b) => rawEmail.includes(b)) ? rawEmail : ''
+    return {
+      ...x,
+      email: cleanEmail,
+      website: x.website || prev?.website || '',
+      decision_maker: x.decision_maker || prev?.decision_maker || '',
+      decision_maker_title: x.decision_maker_title || prev?.decision_maker_title || '',
+      discovered_emails: prev?.discovered_emails || [],
+      site_title: prev?.site_title || '',
+    }
+  })
 
   console.log(`Loaded ${leads.length} leads. Running NPI official + website email enrichment...`)
 
   // Pass 1: Enrich decision-makers & endpoints from CMS NPI (capped concurrency)
-  const npiSubset = leads.filter((l) => l.source === 'cms_npi_v2_1').slice(0, 120)
-  await runWithConcurrency(npiSubset, 6, async (lead) => {
+  const npiSubset = leads.filter((l) => l.source === 'cms_npi_v2_1' && !l.decision_maker).slice(0, 80)
+  await runWithConcurrency(npiSubset, 8, async (lead) => {
     await enrichNpiDetails(lead)
   })
+  console.log(`Pass 1 (NPI) complete: ${leads.filter((l) => l.decision_maker).length} decision makers.`)
 
-  // Pass 2: Discover missing websites on DuckDuckGo HTML for top 75 leads without website (gentle concurrency)
-  const missingSite = leads.filter((l) => !l.website).slice(0, 75)
-  await runWithConcurrency(missingSite, 3, async (lead) => {
+  // Pass 2: Discover missing websites on DuckDuckGo HTML for top 25 leads without website/email
+  const missingSite = leads.filter((l) => !l.website && !l.email).slice(0, 25)
+  await runWithConcurrency(missingSite, 5, async (lead) => {
     const q = `"${lead.business_name}" ${lead.neighborhood || 'Miami'} FL`
-    const ddgHtml = await fetchTextSafe(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`, 7000)
+    const ddgHtml = await fetchTextSafe(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`, 4500)
     const cands = extractDuckDuckGoCandidateUrls(ddgHtml)
     if (cands[0]) {
       lead.website = cands[0]
       lead.website_discovered = true
     }
   })
+  console.log(`Pass 2 (DDG) complete: ${leads.filter((l) => l.website).length} websites.`)
 
-  // Pass 3: Scrape emails from all leads that now have a website
-  const withWeb = leads.filter((l) => l.website)
-  await runWithConcurrency(withWeb, 8, async (lead) => {
+  // Pass 3: Scrape emails from leads with websites that still need an email
+  const withWeb = leads.filter((l) => l.website && !l.email)
+  await runWithConcurrency(withWeb, 10, async (lead) => {
     const { emails, pageTitle } = await scrapeWebsiteEmails(lead.website)
     if (pageTitle) lead.site_title = pageTitle
     if (emails.length > 0) {
       lead.discovered_emails = emails
-      if (!lead.email) lead.email = emails[0]
+      lead.email = emails[0]
     }
   })
+  console.log(`Pass 3 (Scrape) complete: ${leads.filter((l) => l.email).length} emails.`)
 
-  // Pass 4: MX verification on every lead with an email or website
-  for (const l of leads) {
+  // Pass 4: MX verification concurrently on every lead with an email or website
+  await runWithConcurrency(leads, 15, async (l) => {
     if (l.email) {
       l.mx_verified = await hasMxRecord(l.email)
     } else if (l.website) {
@@ -254,7 +293,7 @@ async function main() {
     } else {
       l.mx_verified = false
     }
-  }
+  })
 
   const headers = [
     'business_name', 'category', 'neighborhood', 'address', 'phone', 'email',

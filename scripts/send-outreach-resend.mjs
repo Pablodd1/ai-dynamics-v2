@@ -32,7 +32,7 @@ const INCLUDE_PREVIOUSLY_CONTACTED = process.argv.includes('--include-contacted'
 const SELF_TEST = process.argv.includes('--self-test')
 const LIMIT = Number(process.env.OUTREACH_LIMIT || 15)
 
-const PLACEHOLDER_RE = /(example\.com|mysite\.com|johndoe@|janedoe@|sample@|demo@|filler@|test@|mychart@|impallari@|119@mbchc|allianzassistance|wixpress|sentry|noreply|no-reply|donotreply)/i
+const PLACEHOLDER_RE = /(example\.com|mysite\.com|johndoe@|janedoe@|sample@|demo@|filler@|test@|mychart@|impallari@|119@mbchc|allianzassistance|wixpress|sentry|noreply|no-reply|donotreply|^1099@|^epleadings)/i
 
 async function fetchContactedSupabaseEmails() {
   if (!SUPABASE_URL || !SUPABASE_KEY) return new Set()
@@ -43,7 +43,11 @@ async function fetchContactedSupabaseEmails() {
     const rows = await r.json()
     return new Set(
       (Array.isArray(rows) ? rows : [])
-        .filter((x) => x.email && x.status === 'contacted')
+        .filter((x) => {
+          const st = String(x.status || '').toLowerCase()
+          const notes = String(x.notes || '').toLowerCase()
+          return x.email && (['contacted', 'lost', 'booked', 'won', 'unsubscribed'].includes(st) || notes.includes('unsubscribed'))
+        })
         .map((x) => String(x.email).toLowerCase())
     )
   } catch {

@@ -14,6 +14,9 @@ const ENRICHED_JSON = path.join(ROOT, 'data', 'leads', 'miami-b2b-leads-enriched
 const HARVESTED_JSON = path.join(ROOT, 'data', 'leads', 'miami-b2b-leads-harvested.json')
 const OUT_JSON = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.json')
 const OUT_CSV = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.csv')
+const SUPPRESS_JSON = path.join(ROOT, 'data', 'leads', 'bounced-suppressed.json')
+const SENT_LOG = path.join(ROOT, 'data', 'leads', 'resend-sent-log.json')
+const BAD_FILTER_RE = /(example\.com|mysite\.com|johndoe@|janedoe@|sample@|demo@|filler@|test@|mychart@|impallari@|119@mbchc|allianzassistance|wixpress|sentry|noreply|no-reply|donotreply|^1099@|^epleadings)/i
 
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434/api/generate'
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:3b'
@@ -25,12 +28,13 @@ function csvEscape(v) {
 
 function segmentForLead(lead) {
   const cat = String(lead.category || '').toLowerCase()
-  if (/medical|dental|clinic|therapy|medspa/.test(cat)) return 'medical'
+  if (/medical|dental|clinic|therapy|medspa|chiro/.test(cat)) return 'medical'
   if (/law|legal|attorney/.test(cat)) return 'legal'
   if (/hotel|hospitality/.test(cat)) return 'hospitality'
   if (/real estate/.test(cat)) return 'realestate'
-  if (/contractor|construction/.test(cat)) return 'construction'
-  return 'general'
+  if (/contractor|construction|trade|hvac|plumb|roof|auto|repair/.test(cat)) return 'construction'
+  if (/account|cpa|tax/.test(cat)) return 'ceo_owners'
+  return 'ceo_owners'
 }
 
 function sisterProofForSegment(seg) {
@@ -53,6 +57,7 @@ Lead details:
 - Recipient Company: ${lead.business_name}
 - Industry: ${lead.category}
 - Neighborhood: ${lead.neighborhood || 'Miami'}
+- Focus: Cutting payroll/operating overhead ($999+/mo saved or $0), eliminating missed calls, and making staff 5x more efficient with zero bloat.
 - Known Bottleneck: ${lead.buying_signal}
 
 Strict rules:
@@ -60,8 +65,8 @@ Strict rules:
 - No urgency spam words ("urgent", "act fast", "limited time", emojis, exclamation marks).
 - Output strictly valid JSON with two string keys:
 {
-  "subject": "calm lowercase 3 to 6 word subject about ${lead.business_name} or their front desk",
-  "first_line": "one natural sentence (max 24 words) from Jasmel asking how ${lead.business_name} handles a specific ${lead.category} workflow bottleneck in ${lead.neighborhood || 'Miami'}"
+  "subject": "calm lowercase 3 to 6 word subject about lowering overhead or calls at ${lead.business_name}",
+  "first_line": "one natural sentence (max 24 words) from Jasmel asking how ${lead.business_name} handles a specific ${lead.category} cost or intake workflow bottleneck in ${lead.neighborhood || 'Miami'}"
 }`
 
   try {
@@ -99,16 +104,55 @@ Strict rules:
 }
 
 async function main() {
+  const suppressed = new Set(
+    fs.existsSync(SUPPRESS_JSON)
+      ? (JSON.parse(fs.readFileSync(SUPPRESS_JSON, 'utf8')).emails || []).map((e) => String(e || '').toLowerCase().trim())
+      : []
+  )
+  const sentEmails = new Set(
+    fs.existsSync(SENT_LOG)
+      ? (JSON.parse(fs.readFileSync(SENT_LOG, 'utf8')).sent || []).map((x) => String(x.email || '').toLowerCase().trim())
+      : []
+  )
+  const existingOutreach = fs.existsSync(OUT_JSON)
+    ? JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')).batch || []
+    : []
+
+  const existingByEmail = new Map(existingOutreach.map((x) => [String(x.email || '').toLowerCase().trim(), x]))
   const sourcePath = fs.existsSync(ENRICHED_JSON) ? ENRICHED_JSON : HARVESTED_JSON
   const raw = JSON.parse(fs.readFileSync(sourcePath, 'utf8'))
   const allLeads = Array.isArray(raw) ? raw : raw.leads || []
 
-  // Target all leads with MX-verified public emails
-  const emailLeads = allLeads.filter((l) => l.email && l.mx_verified)
-  console.log(`Source: ${path.basename(sourcePath)} | MX-verified email leads: ${emailLeads.length}`)
+  // Target local Miami SMBs (Medical/Dental, Legal, Contractors, Real Estate, CPA/Auto) — skip hotels & suppressed/bad emails
+  const seen = new Set()
+  const emailLeads = []
+  for (const l of allLeads) {
+    const em = String(l.email || '').toLowerCase().trim()
+    if (!em || !l.mx_verified) continue
+    if (suppressed.has(em) || BAD_FILTER_RE.test(em) || seen.has(em)) continue
+    if (segmentForLead(l) === 'hospitality' && !sentEmails.has(em)) continue
+    seen.add(em)
+    emailLeads.push(l)
+  }
+
+  // Keep any previously sent clean rows so follow-up telemetry always has lead metadata
+  for (const prev of existingOutreach) {
+    const em = String(prev.email || '').toLowerCase().trim()
+    if (!em || !sentEmails.has(em) || suppressed.has(em) || seen.has(em)) continue
+    seen.add(em)
+    emailLeads.unshift(prev)
+  }
+
+  console.log(`Source: ${path.basename(sourcePath)} | Clean local SMB MX-verified leads: ${emailLeads.length}`)
 
   const batch = []
   for (const lead of emailLeads) {
+    const em = String(lead.email || '').toLowerCase().trim()
+    const prior = existingByEmail.get(em)
+    if (prior && prior.text_body && sentEmails.has(em)) {
+      batch.push(prior)
+      continue
+    }
     const copy = await generateWithOllama(lead)
     const seg = segmentForLead(lead)
     const greeting = lead.decision_maker ? lead.decision_maker.split(' ')[0] : 'there'
@@ -119,12 +163,12 @@ async function main() {
       '',
       copy.first_line,
       '',
-      `I am Jasmel Acosta, founder of AI Dynamic Pro in Miami Beach (${sisterProofForSegment(seg)}). We build custom 24/7 bilingual (EN/ES) voice/WhatsApp receptionists and workflow automation around your exact operation in 48 hours.`,
+      `I am Jasmel Acosta, founder of AI Dynamic Pro in Miami Beach (${sisterProofForSegment(seg)}). We build custom workflows and JAss ($297/mo or $997 turnkey 24/7 EN/ES voice/WhatsApp receptionist) around your exact operation in 48 hours, plus our $497 Corporate AI Bootcamp (up to 15 staff) so 1 trained employee does the work of 5.`,
       '',
-      `If you want to see how it sounds live for ${lead.business_name}, I can build a working 48-hour prototype or run a $99 60-minute department audit—backed by our $999+/mo savings guarantee (or you pay $0).`,
+      `You can start with a free 15-minute call or our $99 60-minute efficiency audit + free 48-hour working prototype—backed by our $999+/mo ($12,000/yr) savings guarantee or you pay $0.`,
       '',
-      `Preview JAss on ${lead.business_name}: https://www.aidynamic.pro/#instant-jass-preview`,
-      `Book 15-min triage or $99 audit: https://www.aidynamic.pro/booking?industry=${seg}&company=${encodeURIComponent(lead.business_name)}`,
+      `Test our live line: (786) 643-2099 | Preview JAss: https://www.aidynamic.pro/#instant-jass-preview`,
+      `Book free 15-min call or $99 audit: https://www.aidynamic.pro/booking?industry=${seg}&company=${encodeURIComponent(lead.business_name)}`,
       '',
       'Jasmel Acosta',
       'AI Dynamic Pro · +1 (786) 643-2099',
