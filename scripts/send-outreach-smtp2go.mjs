@@ -24,7 +24,7 @@ if (fs.existsSync(ENV_LOCAL)) {
 }
 
 const SMTP2GO_API_KEY = (process.env.SMTP2GO_API_KEY || '').trim()
-const SENDER_EMAIL = (process.env.OUTREACH_FROM_EMAIL || 'Jasmel Acosta <jasmel@getaidynamic.pro>').trim()
+const SENDER_EMAIL = (process.env.OUTREACH_FROM_EMAIL || 'Jasmel Acosta <jasmel@aidynamic.pro>').trim()
 const SHOULD_SEND = process.argv.includes('--send')
 const LIMIT = Number(process.env.OUTREACH_LIMIT || 15)
 
