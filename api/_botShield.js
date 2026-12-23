@@ -25,18 +25,21 @@ export function detectBotSubmission({
   message = '',
   honeypot = '',
   submittedAtMs,
+  allowEmptyEmail = false,
 } = {}) {
   if (typeof honeypot === 'string' && honeypot.trim().length > 0) {
     return 'honeypot_filled'
   }
 
   const cleanEmail = String(email || '').trim().toLowerCase()
-  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+  if (!cleanEmail) {
+    if (!allowEmptyEmail) return 'invalid_email'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
     return 'invalid_email'
   }
 
   // Obfuscated dotted-gmail spammer addresses (e.g. k.a.x.o.doz.upa.fu3.1@gmail.com)
-  if (DOTTED_GMAIL_REGEX.test(cleanEmail)) {
+  if (cleanEmail && DOTTED_GMAIL_REGEX.test(cleanEmail)) {
     return 'dotted_gmail_spam'
   }
 

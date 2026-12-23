@@ -49,6 +49,7 @@ export default async function handler(req, res) {
   const botReason = detectBotSubmission({
     name,
     email,
+    phone,
     message,
     honeypot: body.website_url || body._hp || '',
     submittedAtMs: body._ts,

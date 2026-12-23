@@ -93,9 +93,11 @@ export default async function handler(req, res) {
     const botReason = detectBotSubmission({
       name: cleanName,
       email: cleanEmail,
+      phone: e164Phone || phone,
       message: topic || '',
       honeypot: req.body?.website_url || req.body?._hp || '',
       submittedAtMs: req.body?._ts,
+      allowEmptyEmail: mode !== 'virtual',
     });
     if (botReason) {
       console.warn(`[Connect API] Blocked spam request (${botReason}) for ${cleanName}`);
@@ -279,6 +281,31 @@ export default async function handler(req, res) {
           html: leadConfirmHtml,
           tags: ['direct_connect_virtual_confirm'],
         }).catch((e) => console.warn('[Connect API] Lead confirm warning:', e.message));
+      } else if (cleanEmail) {
+        const contactConfirmHtml = `
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #1e293b; font-size: 15px; line-height: 1.65; padding: 12px 4px;">
+            <div style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #9a7b3e; margin-bottom: 18px;">
+              AI DYNAMIC PRO · MIAMI
+            </div>
+            <p style="margin: 0 0 14px;">Hi ${escapeHtml(firstName)},</p>
+            <p style="margin: 0 0 14px;">Got your ${mode === 'text' ? 'text' : 'callback'} request (${escapeHtml(
+              mode === 'text' ? topic : timing
+            )}) and I have your number (${escapeHtml(displayPhone)}) on my phone now.</p>
+            <p style="margin: 0 0 18px;">Here is my direct contact info if you want to reach out sooner: call or text <strong><a href="tel:+17866432099" style="color: #0f172a; text-decoration: none;">(786) 643-2099</a></strong>, or reply directly to <a href="mailto:jasmel@aidynamic.pro" style="color: #0f172a;">jasmel@aidynamic.pro</a>.</p>
+            <p style="margin: 0;">Talk soon,<br/>
+            <strong>Jasmel Acosta</strong><br/>
+            <span style="color: #64748b; font-size: 13px;">Founder, AI Dynamic Pro · Brickell, Miami · https://www.aidynamic.pro</span></p>
+          </div>
+        `;
+
+        await sendTransactionalEmail({
+          fromName: 'Jasmel Acosta — AI Dynamic Pro',
+          to: [cleanEmail],
+          replyTo: 'jasmel@aidynamic.pro',
+          subject: 'Got your request — Jasmel Acosta @ AI Dynamic Pro ((786) 643-2099)',
+          html: contactConfirmHtml,
+          tags: ['direct_connect_contact_confirm'],
+        }).catch((e) => console.warn('[Connect API] Contact confirm warning:', e.message));
       }
     }
 
