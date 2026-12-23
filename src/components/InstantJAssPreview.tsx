@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, Globe, PhoneCall, Sparkles, Volume2 } from 'lucide-react'
 import { AnalyticsEvents } from '../lib/analytics'
@@ -81,8 +81,11 @@ export default function InstantJAssPreview() {
   const [lang, setLang] = useState<'en' | 'es'>('en')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  const [websiteUrl, setWebsiteUrl] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submittedMsg, setSubmittedMsg] = useState('')
+  const [formError, setFormError] = useState('')
+  const mountedAtRef = useRef(Date.now())
 
   const displayCompany = company.trim() || 'Your Miami Company'
   const template = INDUSTRY_TEMPLATES[industry]
@@ -103,6 +106,11 @@ export default function InstantJAssPreview() {
 
   const handleRequestPrototype = async (e: React.FormEvent) => {
     e.preventDefault()
+    setFormError('')
+    if (company.trim().length < 2) {
+      setFormError('Please enter your company name above so we can tailor your 48h prototype.')
+      return
+    }
     if (!email.trim() || !email.includes('@')) return
     setSubmitting(true)
     setSubmittedMsg('')
@@ -112,10 +120,12 @@ export default function InstantJAssPreview() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: email.trim(),
-          name: displayCompany,
+          name: company.trim(),
           phone: phone.trim(),
           source: 'instant_jass_preview_widget',
           interest: `48h Prototype (${template.label})`,
+          website_url: websiteUrl,
+          _ts: mountedAtRef.current,
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -269,6 +279,16 @@ export default function InstantJAssPreview() {
             </div>
 
             <input
+              type="text"
+              name="website_url"
+              value={websiteUrl}
+              onChange={(e) => setWebsiteUrl(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+            <input
               type="email"
               required
               value={email}
@@ -283,6 +303,7 @@ export default function InstantJAssPreview() {
               placeholder="Direct phone / WhatsApp (optional)"
               className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:border-luxury-gold outline-none"
             />
+            {formError && <p className="text-xs text-amber-300">{formError}</p>}
 
             <button
               type="submit"

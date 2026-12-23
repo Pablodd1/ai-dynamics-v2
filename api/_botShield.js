@@ -2,6 +2,18 @@
 
 const RANDOM_GIBBERISH_CASE_REGEX = /(?:[a-z][A-Z]){3,}|(?:[A-Z][a-z]){4,}/
 const DOTTED_GMAIL_REGEX = /^([^.@]+\.){4,}[^.@]+@gmail\.com$/i
+const INVALID_NANP_AREA_REGEX = /^(?:[01]\d\d|\d11|555|532|521|522|533|544|566|577|588)/
+
+function isSuspiciousPhone(phone = '') {
+  const digits = String(phone || '').replace(/\D/g, '')
+  if (!digits) return false
+  const nanp = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits
+  if (nanp.length === 10) {
+    if (/^(\d)\1{9}$/.test(nanp) || nanp === '1234567890' || nanp === '0123456789') return true
+    if (INVALID_NANP_AREA_REGEX.test(nanp)) return true
+  }
+  return false
+}
 
 /**
  * Returns a short reason string if the submission matches automated bot heuristics, or null if human.
@@ -9,6 +21,7 @@ const DOTTED_GMAIL_REGEX = /^([^.@]+\.){4,}[^.@]+@gmail\.com$/i
 export function detectBotSubmission({
   name = '',
   email = '',
+  phone = '',
   message = '',
   honeypot = '',
   submittedAtMs,
@@ -27,7 +40,14 @@ export function detectBotSubmission({
     return 'dotted_gmail_spam'
   }
 
+  if (isSuspiciousPhone(phone)) {
+    return 'invalid_phone'
+  }
+
   const trimmedName = String(name || '').trim()
+  if (/^your miami company$/i.test(trimmedName) && (/\.(edu|ac\.[a-z]{2})$/i.test(cleanEmail) || !phone)) {
+    return 'placeholder_company_bot'
+  }
   if (trimmedName) {
     const isSingleToken = !/\s/.test(trimmedName)
     const upperCount = (trimmedName.match(/[A-Z]/g) || []).length
