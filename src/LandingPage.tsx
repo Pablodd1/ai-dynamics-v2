@@ -2,6 +2,7 @@ import Navigation from './components/Navigation'
 import Hero from './components/Hero'
 import SEO from './components/SEO'
 import VisionGlassSystemsDeck from './components/VisionGlassSystemsDeck'
+import AIAssuranceCard from './components/AIAssuranceCard'
 import SystemArchitectureShowcase from './components/SystemArchitectureShowcase'
 import FeaturedProjects from './components/FeaturedProjects'
 import InstantJAssPreview from './components/InstantJAssPreview'
@@ -26,6 +27,7 @@ function LandingPage() {
       <main>
         <Hero />
         <VisionGlassSystemsDeck />
+        <AIAssuranceCard />
         <SystemArchitectureShowcase />
         <FeaturedProjects />
         <InstantJAssPreview />

@@ -181,8 +181,8 @@ const Booking = () => {
         interest: formData.interest,
         selected_slot: formData.selected_slot,
         budget: formData.budget,
-        message: formData.challenge,
-        challenge: formData.challenge,
+        message: formData.interest === 'ai-assurance' ? 'AI Risk, Security & Governance Assessment scoping request' : formData.challenge,
+        challenge: formData.interest === 'ai-assurance' ? '' : formData.challenge,
         source: getAttributionSource('AI Dynamics Pro Website')
       }
 
@@ -522,6 +522,7 @@ const Booking = () => {
                       <option value="predictive-analytics" className="bg-dark">Predictive Analytics</option>
                       <option value="workflow-integration" className="bg-dark">Workflow Integration</option>
                       <option value="viral-content" className="bg-dark">Viral Content Automation</option>
+                      <option value="ai-assurance" className="bg-dark">AI Risk, Security &amp; Governance Assessment</option>
                       <option value="not-sure" className="bg-dark">Not sure yet — let's discuss</option>
                     </select>
                   </div>
@@ -540,6 +541,9 @@ const Booking = () => {
                       <option value="not-sure" className="bg-dark">Not sure yet</option>
                     </select>
                   </div>
+                  {formData.interest === 'ai-assurance' ? (
+                    <p className="text-sm text-luxury-silver">We will discuss your workflow objectives during the scoping call. Please do not share patient information, credentials, secrets or confidential files.</p>
+                  ) : (
                   <div>
                     <label className="text-luxury-silver text-sm mb-2 block">Biggest workflow challenge?</label>
                     <textarea
@@ -550,6 +554,7 @@ const Booking = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-luxury-gold focus:outline-none resize-none"
                     />
                   </div>
+                  )}
 
                   {/* Legal Consent Checkbox (TCPA / FTSA / Terms & Privacy) */}
                   <label className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer hover:border-luxury-gold/30 transition-colors">

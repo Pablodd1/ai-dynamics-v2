@@ -9,6 +9,7 @@ const Footer = () => {
   const footerLinks = {
     services: [
       { label: 'AI Audit Services', href: '/services/ai-audit' },
+      { label: 'AI Risk, Security & Governance', href: '/services/ai-assurance' },
       { label: 'Projects & Systems', href: '/projects' },
       { label: 'AI Automation & Agents', href: '/projects?pillar=applied-ai' },
       { label: 'Computer Vision & Defect AI', href: '/projects?pillar=spatial-vision' },

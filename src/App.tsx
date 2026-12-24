@@ -17,6 +17,7 @@ const Blog = lazy(() => import('./pages/Blog'))
 const TheJobsAICreates = lazy(() => import('./pages/blog/TheJobsAICreates'))
 const HumanInTheLoopTestSet = lazy(() => import('./pages/blog/HumanInTheLoopTestSet'))
 const AIAuditService = lazy(() => import('./pages/services/AIAuditService'))
+const AIAssuranceService = lazy(() => import('./pages/services/AIAssuranceService'))
 const Resume = lazy(() => import('./pages/Resume'))
 const AgenticWebsite = lazy(() => import('./pages/AgenticWebsite'))
 const AISeo = lazy(() => import('./pages/AISeo'))
@@ -78,6 +79,7 @@ function App() {
           <Route path="/founders" element={<Founders />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/services/ai-audit" element={<AIAuditService />} />
+          <Route path="/services/ai-assurance" element={<AIAssuranceService />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/the-jobs-ai-creates" element={<TheJobsAICreates />} />
           <Route path="/blog/human-in-the-loop-test-set" element={<HumanInTheLoopTestSet />} />

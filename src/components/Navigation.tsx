@@ -88,6 +88,12 @@ const Navigation = () => {
       icon: Shield,
     },
     {
+      title: 'AI Risk, Security & Governance',
+      desc: 'Scoped AI readiness assessments and evidence-based findings',
+      href: '/services/ai-assurance',
+      icon: Shield,
+    },
+    {
       title: '21 Deployed AI Systems',
       desc: 'Computer vision, autonomous agents, IoT & enterprise apps',
       href: '/projects',
