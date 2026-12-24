@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
-import { initAttributionTracking } from './lib/analytics'
+import { initAttributionTracking, isAssuranceRoute } from './lib/analytics'
 import LandingPage from './LandingPage'
 import EcosystemWidget from './components/EcosystemWidget'
 
@@ -17,6 +17,7 @@ const Blog = lazy(() => import('./pages/Blog'))
 const TheJobsAICreates = lazy(() => import('./pages/blog/TheJobsAICreates'))
 const HumanInTheLoopTestSet = lazy(() => import('./pages/blog/HumanInTheLoopTestSet'))
 const AIAuditService = lazy(() => import('./pages/services/AIAuditService'))
+const AIAssuranceService = lazy(() => import('./pages/services/AIAssuranceService'))
 const Resume = lazy(() => import('./pages/Resume'))
 const AgenticWebsite = lazy(() => import('./pages/AgenticWebsite'))
 const AISeo = lazy(() => import('./pages/AISeo'))
@@ -51,14 +52,28 @@ function ConditionalEcosystemWidget() {
   return <EcosystemWidget currentSiteId="ai-dynamics" />
 }
 
+function PrivacyBoundary({ children }: { children: React.ReactNode }) {
+  const { pathname, search } = useLocation()
+  const reload = isAssuranceRoute(pathname, search) !== (window.__aidynamicPrivateDocument === true)
+  useEffect(() => { if (reload) window.location.reload() }, [reload])
+  return reload ? null : children
+}
+
 function App() {
   useEffect(() => {
     initAttributionTracking()
   }, [])
 
+  if (window.__aidynamicPrivateDocument === true) {
+    return <BrowserRouter><PrivacyBoundary><Suspense fallback={null}><Routes>
+      <Route path="/services/ai-assurance" element={<AIAssuranceService />} />
+      <Route path="/booking" element={<Booking privateAssurance />} />
+    </Routes></Suspense></PrivacyBoundary></BrowserRouter>
+  }
+
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter><PrivacyBoundary>
         <Suspense fallback={<div className="min-h-screen bg-[#0a0a0f]" aria-hidden="true" />}>
           <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -78,6 +93,7 @@ function App() {
           <Route path="/founders" element={<Founders />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/services/ai-audit" element={<AIAuditService />} />
+          <Route path="/services/ai-assurance" element={<AIAssuranceService />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/the-jobs-ai-creates" element={<TheJobsAICreates />} />
           <Route path="/blog/human-in-the-loop-test-set" element={<HumanInTheLoopTestSet />} />
@@ -100,7 +116,7 @@ function App() {
         </Routes>
         </Suspense>
         <ConditionalEcosystemWidget />
-      </BrowserRouter>
+      </PrivacyBoundary></BrowserRouter>
     </AuthProvider>
   )
 }

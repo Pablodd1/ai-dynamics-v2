@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../components/Navigation'
+import AIAssuranceCard from '../components/AIAssuranceCard'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { PendulumHero } from '../components/PendulumHero'
@@ -364,6 +365,7 @@ export default function LatamSaaS() {
         </section>
 
         {/* LATAM Pricing Cards ($29 - $69/mes + $199 Bootcamp) */}
+        <AIAssuranceCard spanish />
         <section id="planes" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
           <div id="planes-latam" className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-block px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-mono uppercase tracking-wider mb-3">

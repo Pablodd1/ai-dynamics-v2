@@ -53,12 +53,33 @@
     <link rel="alternate" hreflang="x-default" href="https://www.aidynamic.pro/" />
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1RHKRVS9M"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-M1RHKRVS9M');
+      (function () {
+        const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+        const query = new URLSearchParams(window.location.search);
+        const isPrivate = path === '/services/ai-assurance' || (path === '/booking' && [...query.getAll('interest'), ...query.getAll('industry')].some(v => v.toLowerCase() === 'ai-assurance'));
+        window.__aidynamicPrivateDocument = isPrivate;
+        if (isPrivate) {
+          // Keep the assurance document isolated from embedded ad tags and external fetches.
+          const policy = document.createElement('meta');
+          policy.httpEquiv = 'Content-Security-Policy';
+          policy.content = "default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'";
+          document.head.appendChild(policy);
+          const referrer = document.createElement('meta');
+          referrer.name = 'referrer';
+          referrer.content = 'no-referrer';
+          document.head.appendChild(referrer);
+          return;
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){window.dataLayer.push(arguments);};
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-M1RHKRVS9M');
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-M1RHKRVS9M';
+        document.head.appendChild(tag);
+      })();
     </script>
 
     <!-- Schema.org JSON-LD: Enterprise AI Consulting Agency, Offers & FAQ -->

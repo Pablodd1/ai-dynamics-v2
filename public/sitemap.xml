@@ -56,6 +56,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.aidynamic.pro/services/ai-assurance</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.aidynamic.pro/process</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>

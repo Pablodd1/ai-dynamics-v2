@@ -9,6 +9,7 @@ const Footer = () => {
   const footerLinks = {
     services: [
       { label: 'AI Audit Services', href: '/services/ai-audit' },
+      { label: 'AI Risk, Security & Governance', href: '/services/ai-assurance' },
       { label: 'Projects & Systems', href: '/projects' },
       { label: 'AI Automation & Agents', href: '/projects?pillar=applied-ai' },
       { label: 'Computer Vision & Defect AI', href: '/projects?pillar=spatial-vision' },
@@ -123,7 +124,7 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">{t('footer.services') as string}</h4>
             <ul className="space-y-3">
               {footerLinks.services.map((link) => {
-                const isInternal = link.href.startsWith('/') && !link.href.includes('#')
+                const isInternal = link.href.startsWith('/') && !link.href.includes('#') && link.href !== '/services/ai-assurance'
                 return (
                   <li key={link.label}>
                     {isInternal ? (
@@ -146,7 +147,7 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">{t('footer.company') as string}</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => {
-                const isInternal = link.href.startsWith('/') && !link.href.includes('#')
+                const isInternal = link.href.startsWith('/') && !link.href.includes('#') && link.href !== '/services/ai-assurance'
                 return (
                   <li key={link.label}>
                     {isInternal ? (

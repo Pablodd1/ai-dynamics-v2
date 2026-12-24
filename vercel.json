@@ -58,6 +58,7 @@
     { "source": "/founders", "destination": "/_seo/founders.html" },
     { "source": "/resume", "destination": "/_seo/resume.html" },
     { "source": "/services/ai-audit", "destination": "/_seo/services--ai-audit.html" },
+    { "source": "/services/ai-assurance", "destination": "/_seo/services--ai-assurance.html" },
     { "source": "/blog", "destination": "/_seo/blog.html" },
     { "source": "/blog/the-jobs-ai-creates", "destination": "/_seo/blog--the-jobs-ai-creates.html" },
     { "source": "/blog/human-in-the-loop-test-set", "destination": "/_seo/blog--human-in-the-loop-test-set.html" },

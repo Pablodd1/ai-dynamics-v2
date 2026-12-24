@@ -17,7 +17,7 @@ function escapeHtml(str) {
 }
 
 function parseProjects() {
-  const src = readFileSync(PROJECTS_TS, 'utf8')
+  const src = readFileSync(PROJECTS_TS, 'utf8').replace(/\r\n/g, '\n')
   const blocks = src.split(/\n  \{\n    id:\s*'/).slice(1)
   return blocks.map((block) => {
     const getField = (field) => {
@@ -163,6 +163,17 @@ const ROUTES = [
     description:
       "We test your clinic's AI against 20 real failure cases before it touches a claim. Find where it breaks, fix it, and train your staff. Free 15 minute call.",
     canonical: `${DOMAIN}/services/ai-audit`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  },
+  {
+    path: '/services/ai-assurance',
+    file: 'services--ai-assurance.html',
+    lang: 'en',
+    schemaType: 'Service',
+    title: 'AI Risk, Security & Governance Assessment | AI Dynamic Pro',
+    h1: 'AI Risk, Security & Governance Assessment',
+    description: 'Scoped AI readiness assessments for businesses: review security, privacy, human oversight, reliability and governance; receive evidence-based findings and remediation priorities.',
+    canonical: `${DOMAIN}/services/ai-assurance`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   },
   {

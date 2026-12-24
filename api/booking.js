@@ -25,12 +25,13 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {}
-  const service = body.service || body.meeting_type || 'Free AI Consultation'
+  const assurance = body.interest === 'ai-assurance' || body.service === 'AI Assurance Scoping Call'
+  const service = assurance ? 'AI Assurance Scoping Call' : body.service || body.meeting_type || 'Free AI Consultation'
   const name = body.name
   const email = body.email
   const company = body.company || ''
   const phone = body.phone || ''
-  const message = body.message || body.challenge || body.interest || ''
+  const message = assurance ? 'AI Risk, Security & Governance Assessment scoping request' : body.message || body.challenge || body.interest || ''
 
   let date = body.date
   let time = body.time
@@ -73,9 +74,10 @@ export default async function handler(req, res) {
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || ''
 
   // ─── SUPABASE: Record booking lead ───
+  let leadStored = false
   if (supabaseKey) {
     try {
-      await fetch(`${supabaseUrl}/rest/v1/aidynamic_leads`, {
+      const leadResponse = await fetch(`${supabaseUrl}/rest/v1/aidynamic_leads`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -94,6 +96,7 @@ export default async function handler(req, res) {
           notes: `Requested Slot: ${date || 'TBD'} ${time || ''} EST | Message: ${message || 'N/A'}`,
         }),
       })
+      leadStored = leadResponse.ok
     } catch (sbErr) {
       console.warn('[Booking API] Supabase insert non-critical warning:', sbErr.message)
     }
@@ -103,7 +106,7 @@ export default async function handler(req, res) {
   let calendarEventId = null
 
   // ─── GOOGLE CALENDAR: Create event + Meet link ───
-  if (googleClientId && googleClientSecret && googleRefreshToken && date && time) {
+  if (!assurance && googleClientId && googleClientSecret && googleRefreshToken && date && time) {
     try {
       const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
         method: 'POST',
@@ -171,6 +174,30 @@ export default async function handler(req, res) {
   }
 
   // ─── RESEND TRANSACTIONAL EMAILS (Direct Connect Hub Standard) ───
+  if (assurance) {
+    // Transactional response only: no campaign links, tracking tags, referral codes or Telegram contact forwarding.
+    const founderNotice = await sendTransactionalEmail({
+      fromName: 'AI Dynamic Pro - Booking Alert',
+      to: ['jasmelacosta@gmail.com'],
+      replyTo: cleanEmail,
+      subject: 'New AI assurance scoping request',
+      text: 'Name: ' + displayName + '\nEmail: ' + cleanEmail + '\nCompany: ' + company + '\nPhone: ' + phone + '\nRequested slot: ' + (date || 'Pending') + ' ' + (time || ''),
+      transactionalOnly: true,
+    })
+    if (!leadStored && !calendarEventId && !founderNotice.ok) {
+      return res.status(503).json({ success: false, error: 'Unable to record the request. Please call +1 (786) 643-2099.' })
+    }
+    await sendTransactionalEmail({
+      fromName: 'AI Dynamic Pro',
+      to: [cleanEmail],
+      replyTo: 'jasmel@aidynamic.pro',
+      subject: 'AI assurance scoping request received',
+      text: 'Thank you. Your requested scoping call is ' + (date || 'pending') + ' ' + (time || '') + '. We will confirm the details separately. Please do not send patient records, credentials or confidential documents.',
+      transactionalOnly: true,
+    })
+    return res.status(200).json({ success: true, message: 'Scoping request received; details will be confirmed separately.', meet_link: meetLink, calendarEventId })
+  }
+
   try {
     // 1. Instant Founder Fast-Action Alert (1-tap tel: + Gmail-safe ?admin-sms=)
     const alertHtml = buildFounderFastActionAlertHtml({

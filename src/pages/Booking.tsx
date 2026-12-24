@@ -97,8 +97,8 @@ function getInitialBookingPrefill() {
   }
 }
 
-const Booking = () => {
-  const [prefill] = useState(getInitialBookingPrefill)
+const Booking = ({ privateAssurance = false }: { privateAssurance?: boolean }) => {
+  const [prefill] = useState(() => privateAssurance ? { matchedServiceId: 'free_ai_consultation', name: '', email: '', phone: '', company: '', interest: 'ai-assurance' } : getInitialBookingPrefill())
   const [step, setStep] = useState(prefill.matchedServiceId ? 2 : 1)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [formData, setFormData] = useState({
@@ -124,7 +124,7 @@ const Booking = () => {
     let active = true
     const loadAvailability = async () => {
       try {
-        const res = await fetch(`${API_BASE}/api/availability`).catch(() => null)
+        const res = await fetch(`${privateAssurance ? '' : API_BASE}/api/availability`).catch(() => null)
         if (!active) return
         if (res && res.ok) {
           const data = await res.json()
@@ -136,14 +136,14 @@ const Booking = () => {
             return
           }
         }
-        const fallback = generateFallbackSlots()
+        const fallback = privateAssurance ? {} : generateFallbackSlots()
         setSlots(fallback)
         const first = Object.keys(fallback)[0]
         if (first) setSelectedDay(first)
       } catch (err) {
         console.error('Failed to load slots:', err)
         if (!active) return
-        const fallback = generateFallbackSlots()
+        const fallback = privateAssurance ? {} : generateFallbackSlots()
         setSlots(fallback)
         const first = Object.keys(fallback)[0]
         if (first) setSelectedDay(first)
@@ -155,7 +155,7 @@ const Booking = () => {
     return () => {
       active = false
     }
-  }, [])
+  }, [privateAssurance])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -174,19 +174,19 @@ const Booking = () => {
         email: formData.email,
         company: formData.company,
         phone: formData.phone,
-        service: formData.service,
-        meeting_type: formData.service,
+        service: privateAssurance ? 'AI Assurance Scoping Call' : formData.service,
+        meeting_type: privateAssurance ? 'AI Assurance Scoping Call' : formData.service,
         date: formData.selected_slot?.day,
         time: formData.selected_slot?.display,
         interest: formData.interest,
         selected_slot: formData.selected_slot,
         budget: formData.budget,
-        message: formData.challenge,
-        challenge: formData.challenge,
-        source: getAttributionSource('AI Dynamics Pro Website')
+        message: formData.interest === 'ai-assurance' ? 'AI Risk, Security & Governance Assessment scoping request' : formData.challenge,
+        challenge: formData.interest === 'ai-assurance' ? '' : formData.challenge,
+        source: privateAssurance ? 'AI Assurance website scoping request' : getAttributionSource('AI Dynamics Pro Website')
       }
 
-      const res = await fetch(`${API_BASE}/api/booking`, {
+      const res = await fetch(`${privateAssurance ? '' : API_BASE}/api/booking`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -202,6 +202,7 @@ const Booking = () => {
         setMeetLink(data.meet_link)
       }
 
+      if (!privateAssurance && formData.interest !== 'ai-assurance') {
       const params = new URLSearchParams(window.location.search)
       const batchId = params.get('batch_id') || sessionStorage.getItem('aidynamic_abandon_batch_id') || ''
       if (batchId) {
@@ -222,6 +223,7 @@ const Booking = () => {
         firstName: nameParts[0],
         lastName: nameParts.slice(1).join(' '),
       })
+      }
 
       setSubmitted(true)
     } catch (err: unknown) {
@@ -243,9 +245,9 @@ const Booking = () => {
           <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <Check className="w-10 h-10 text-green-400" />
           </div>
-          <h1 className="text-3xl font-bold text-white mb-4 font-serif">Booking Confirmed</h1>
+          <h1 className="text-3xl font-bold text-white mb-4 font-serif">{privateAssurance ? 'Scoping request received' : 'Booking Confirmed'}</h1>
           <p className="text-luxury-silver mb-6">
-            Thanks, {formData.name}! Your <strong className="text-luxury-gold">{formData.service}</strong> is scheduled.
+            Thanks, {formData.name}! {privateAssurance ? 'Your AI assurance scoping request has been received.' : <>Your <strong className="text-luxury-gold">{formData.service}</strong> is scheduled.</>}
           </p>
           {meetLink && (
             <div className="mb-6 p-4 bg-white/5 rounded-xl border border-luxury-gold/30">
@@ -253,15 +255,15 @@ const Booking = () => {
               <a href={meetLink} target="_blank" rel="noopener noreferrer" className="text-white underline break-all hover:text-luxury-gold transition-colors">
                 {meetLink}
               </a>
-              <p className="text-luxury-silver/60 text-xs mt-2">Also sent to {formData.email}</p>
+              {!privateAssurance && <p className="text-luxury-silver/60 text-xs mt-2">Also sent to {formData.email}</p>}
             </div>
           )}
           <p className="text-luxury-silver/60 text-sm mb-8">
-            A calendar invite has been sent to your email. If you need to reschedule, reply to the confirmation email or call +1 (786) 643-2099.
+            {privateAssurance ? 'We will confirm details separately. For assistance, call +1 (786) 643-2099.' : 'A calendar invite has been sent to your email. If you need to reschedule, reply to the confirmation email or call +1 (786) 643-2099.'}
           </p>
-          <div className="mb-8">
+          {!privateAssurance && <div className="mb-8">
             <ViralReferralBox referrerName={formData.name} referrerEmail={formData.email} />
-          </div>
+          </div>}
           <Link to="/" className="btn-primary inline-flex items-center gap-2">
             <ArrowLeft className="w-5 h-5" />
             Back to Home
@@ -277,6 +279,7 @@ const Booking = () => {
         title="Book an AI Discovery & Architecture Session | AI Dynamic Pro"
         description="Schedule a 30-minute technical discovery session with AI Dynamic Pro to map out your custom AI voice receptionists, computer vision, and workflow automation."
         canonical="https://www.aidynamic.pro/booking"
+        noindex={privateAssurance}
       />
       {/* Header */}
       <header className="border-b border-white/10">
@@ -294,7 +297,7 @@ const Booking = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-4xl font-bold text-white mb-2 font-serif text-center">Book Your Embedded AI Session</h1>
+          <h1 className="text-4xl font-bold text-white mb-2 font-serif text-center">{privateAssurance ? 'Request an AI Assurance Scoping Call' : 'Book Your Embedded AI Session'}</h1>
           <p className="text-luxury-silver text-center mb-6">
             Available Monday–Friday, 10:00 AM – 5:00 PM EST · We Come To You, Build Custom Apps &amp; Train Your Staff Until Gold
           </p>
@@ -312,14 +315,14 @@ const Booking = () => {
               >
                 📞 Call (786) 643-2099
               </a>
-              <a
+              {!privateAssurance && <a
                 href="https://wa.me/17866432099?text=Hello%20Jasmel!%20I%20would%20like%20to%20book%20an%20AI%20Workflow%20Audit."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-2 rounded-lg bg-emerald-500 text-dark font-bold text-xs hover:brightness-110 transition-all shadow-md"
               >
                 💬 WhatsApp
-              </a>
+              </a>}
             </div>
           </div>
 
@@ -379,7 +382,7 @@ const Booking = () => {
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
                 <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                   <Calendar className="w-5 h-5 text-luxury-gold" />
-                  Pick a Time Slot
+                  {privateAssurance ? 'Choose a preferred time (subject to confirmation)' : 'Pick a Time Slot'}
                 </h2>
 
                 {slotsLoading ? (
@@ -440,7 +443,7 @@ const Booking = () => {
                 <div className="flex gap-3">
                   <button
                     type="button"
-                    onClick={() => setStep(1)}
+                    onClick={() => privateAssurance ? window.location.assign('/services/ai-assurance') : setStep(1)}
                     className="px-6 py-3 rounded-xl border border-white/10 text-white hover:bg-white/5 transition-all"
                   >
                     Back
@@ -512,6 +515,7 @@ const Booking = () => {
                     <label className="text-luxury-silver text-sm mb-2 block">What AI solution interests you?</label>
                     <select
                       value={formData.interest}
+                      disabled={privateAssurance}
                       onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-luxury-gold focus:outline-none"
                     >
@@ -522,6 +526,7 @@ const Booking = () => {
                       <option value="predictive-analytics" className="bg-dark">Predictive Analytics</option>
                       <option value="workflow-integration" className="bg-dark">Workflow Integration</option>
                       <option value="viral-content" className="bg-dark">Viral Content Automation</option>
+                      {privateAssurance && <option value="ai-assurance" className="bg-dark">AI Risk, Security &amp; Governance Assessment</option>}
                       <option value="not-sure" className="bg-dark">Not sure yet — let's discuss</option>
                     </select>
                   </div>
@@ -540,6 +545,9 @@ const Booking = () => {
                       <option value="not-sure" className="bg-dark">Not sure yet</option>
                     </select>
                   </div>
+                  {formData.interest === 'ai-assurance' ? (
+                    <p className="text-sm text-luxury-silver">We will discuss your workflow objectives during the scoping call. Please do not share patient information, credentials, secrets or confidential files.</p>
+                  ) : (
                   <div>
                     <label className="text-luxury-silver text-sm mb-2 block">Biggest workflow challenge?</label>
                     <textarea
@@ -550,6 +558,7 @@ const Booking = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-luxury-gold focus:outline-none resize-none"
                     />
                   </div>
+                  )}
 
                   {/* Legal Consent Checkbox (TCPA / FTSA / Terms & Privacy) */}
                   <label className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer hover:border-luxury-gold/30 transition-colors">
@@ -569,7 +578,7 @@ const Booking = () => {
                       <Link to="/privacy" target="_blank" className="text-luxury-gold hover:underline font-medium">
                         Privacy Policy
                       </Link>
-                      , and provide express written consent to receive appointment confirmations and follow-up communications via email, phone call, or SMS/text (including automated or AI-assisted voice/messages) from AI Dynamic Pro. Reply STOP to opt out anytime. *
+                      {privateAssurance ? ', and consent to use of my business contact details to respond to and coordinate this scoping request. Please do not provide patient records, credentials or confidential data. *' : ', and provide express written consent to receive appointment confirmations and follow-up communications via email, phone call, or SMS/text (including automated or AI-assisted voice/messages) from AI Dynamic Pro. Reply STOP to opt out anytime. *'}
                     </span>
                   </label>
                 </div>
@@ -595,7 +604,7 @@ const Booking = () => {
                     ) : (
                       <>
                         <Calendar className="w-5 h-5" />
-                        Confirm Booking
+                        {privateAssurance ? 'Submit scoping request' : 'Confirm Booking'}
                       </>
                     )}
                   </button>
@@ -612,7 +621,7 @@ const Booking = () => {
           {/* Summary */}
           {formData.service && (
             <div className="mt-8 p-4 bg-white/5 rounded-xl border border-white/10">
-              <p className="text-luxury-silver text-sm">Booking Summary</p>
+              <p className="text-luxury-silver text-sm">{privateAssurance ? 'Scoping request summary' : 'Booking Summary'}</p>
               <p className="text-white font-semibold">{services.find(s => s.id === formData.service)?.name}</p>
               {formData.selected_slot && (
                 <p className="text-luxury-gold text-sm">{formData.selected_slot.day} at {formData.selected_slot.display}</p>

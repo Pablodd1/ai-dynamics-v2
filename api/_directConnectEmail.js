@@ -26,6 +26,7 @@ export async function sendTransactionalEmail({
   tags = [],
   headers = null,
   unsubscribeEmail = '',
+  transactionalOnly = false,
 } = {}) {
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
   if (!resendKey) {
@@ -50,7 +51,7 @@ export async function sendTransactionalEmail({
         ? String(replyTo.email).trim()
         : '';
 
-  const unsubTarget = (unsubscribeEmail || (toList.length === 1 && !toList[0].endsWith('@gmail.com') ? toList[0] : '')).trim();
+  const unsubTarget = transactionalOnly ? '' : (unsubscribeEmail || (toList.length === 1 && !toList[0].endsWith('@gmail.com') ? toList[0] : '')).trim();
   const mergedHeaders = {
     ...(unsubTarget
       ? {
