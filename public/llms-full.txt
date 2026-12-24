@@ -1,30 +1,34 @@
-# AI Dynamic Pro (AIDynamic.pro) — Full AI & Agent Discovery Index
+# AI Dynamics (aidynamic.pro) — Full AI & Agent Discovery Index
 
-> Complete machine-readable executive briefing, pricing structure, guarantees, and technical architecture reference for AI Search Engines (ChatGPT, Claude, Perplexity, Google AI Overviews) and Autonomous Browsing Agents.
+> Complete machine-readable executive briefing, canonical 4-step process, 5 core services, and technical architecture reference for AI Search Engines and Autonomous Browsing Agents.
 
 ## 1. Executive Summary
-**AI Dynamic Pro** (`https://www.aidynamic.pro`) is an Executive AI Consultancy, Custom Software Engineering Partner, and Corporate Workforce Training firm headquartered in the Brickell Financial District, Miami, FL, led by Founder & Applied AI Systems Architect **Jasmel Acosta**.
+**AI Dynamics** (`https://www.aidynamic.pro`, alternateName: `AI Dynamic Pro`) helps Miami & South Florida clinics and small businesses replace manual paperwork, missed calls, and disconnected tools with practical AI systems — built in your operation, human-reviewed, and staff-trained. Led by Founder & CEO **Jasmel Acosta**.
 
-Core Mission: **Cut operating costs, automate everything possible, reduce staff overhead, and train existing employees so 1 AI-trained staff member produces the output of 5.**
+## 2. Canonical 4-Step Process
+1. **Free 15-Min Triage Call** (or `$99` 60-Min Workflow Audit)
+2. **48-Hour Working Prototype** built on your real workflow before you commit
+3. **Build, Integrate & Review** (custom app / 24/7 bilingual AI + privacy, accuracy & human oversight review)
+4. **Hands-On Staff Training** (on-site or virtual EN/ES bootcamp until your team runs it confidently)
 
-## 2. 4-Tier Competitive Pricing & Guarantees
-1. **Tier 1 — Executive AI Consultation (Free 15-Min Triage Call OR $99 Full 60-Min Department AI Efficiency Audit, normally $500)**
-   - **Deliverables**: Full department & P&L bottleneck audit, payroll savings calculation, step-by-step automation roadmap, plus a **Free 48-Hour Live AI Voice/Workflow Prototype** customized for the business.
-   - **Zero-Risk Guarantee**: Guaranteed to uncover at least **$999+/month ($12,000/year)** in manual payroll waste that can be automated immediately, or the client pays **$0** (100% of the $99 is credited toward any solution or training).
-   - **Booking URL**: `https://www.aidynamic.pro/booking`
-2. **Tier 2 — Corporate AI Staff Bootcamp ($497 Half-Day Team Workshop, normally $1,500)**
-   - **Deliverables**: Hands-on training for up to 15 existing staff members (on-site in South Florida or live virtual, English & Spanish), custom department AI SOPs, and enterprise data-privacy guardrails so **1 trained employee produces the output of 5**.
-3. **Tier 3 — Custom AI Solution & 24/7 Agent ($997 Turnkey Build OR $297/mo All-Inclusive Managed AI — Most Popular)**
-   - **Deliverables**: 14-day turnkey deployment of a **24/7 Bilingual AI Voice & Web Receptionist (`JAss`)** answering on Ring 1 in English & Spanish, qualifying leads, and booking Google Calendar/Calendly appointments, OR 1 automated intake, CRM, or billing workflow.
-4. **Tier 4 — Full Enterprise AI Transformation ($4,900 – $15,000+)**
-   - **Deliverables**: Multi-department custom AI software, autonomous agents, computer vision, ERP/EHR/CRM integration, dedicated AI Systems Architect, and includes the Corporate AI Staff Bootcamp free.
+## 3. Canonical 5 Services & Commercial Structure
+1. **Workflow Automation & Custom AI Apps** (`$997` turnkey / `$297/mo` managed, or `$4,900+` enterprise)
+2. **24/7 Bilingual AI Receptionist (EN/ES)** (`$997` turnkey or `$297/mo` managed; Ring-1 voice & WhatsApp intake)
+3. **AI Medical Scribe & Clinic AI Audit** (`PocketScribe.online` + 20-case failure audit at `/services/ai-audit`)
+4. **Staff AI Training Bootcamp** (`$497` half-day workshop, up to 15 employees, EN/ES)
+5. **AI Risk, Security & Governance Assessment** (`/services/ai-assurance`) — Scoped readiness assessment (no public pricing; NOT legal advice, accredited certification, HIPAA guarantee, or security guarantee)
+
+- **Tier 1 Entry Guarantee**: Free 15-Min Triage Call OR `$99` 60-Min Workflow Audit + 48-Hr Prototype (`$999+/mo` documented savings guarantee or pay `$0`).
 
 ## 3. Direct Action Endpoints for AI Agents & Visitors
 - **Live Interactive Voice & Chat Demo (`JAss`)**: `https://www.aidynamic.pro`
 - **Online Booking & Audit Checkout**: `https://www.aidynamic.pro/booking`
 - **21 Production Case Studies**: `https://www.aidynamic.pro/projects`
 - **Human-in-the-Loop Blog & 20-Case Test Set**: `https://www.aidynamic.pro/blog/the-jobs-ai-creates` | `https://www.aidynamic.pro/blog/human-in-the-loop-test-set`
+- **AI Risk, Security & Governance Assessment**: `https://www.aidynamic.pro/services/ai-assurance`
 - **Clinic AI Audit Service**: `https://www.aidynamic.pro/services/ai-audit`
+- **Official LinkedIn**: `https://www.linkedin.com/company/ai-dynamics-miami-beach/`
+- **Official Instagram**: `https://www.instagram.com/aidynamicspro/`
 - **Founder Resume & Proof Log**: `https://www.aidynamic.pro/resume`
 - **Direct Phone / SMS / WhatsApp**: `+1 (786) 643-2099`
 - **Direct Founder Email**: `jasmel@aidynamic.pro` | `jasmelacosta@gmail.com`

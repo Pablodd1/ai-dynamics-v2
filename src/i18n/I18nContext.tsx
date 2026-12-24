@@ -157,9 +157,9 @@ const translations: Record<Language, Translations> = {
     // Contact Section
     contact: {
       badge: 'Get In Touch',
-      title1: 'We Come To You.',
-      title2: 'Until You Are Gold.',
-      subtitle: "We analyze your operation, understand your target population, build custom apps, cut payroll waste, and train your staff—and we don't leave until you and your team run it cold.",
+      title1: 'We Build the AI.',
+      title2: 'Your Staff Learns to Run It.',
+      subtitle: "Free 15-min triage or $99 workflow audit → 48-hour working prototype → custom build & human-reviewed controls → hands-on bilingual staff training.",
       infoTitle: 'Direct Executive Line',
       email: 'Email',
       phone: 'Phone',
@@ -184,7 +184,7 @@ const translations: Record<Language, Translations> = {
     },
     // Footer
     footer: {
-      description: 'Aggressive embedded AI developers & consultants in Miami. We come to you, analyze your workflows, build custom apps, cut waste, and train your staff—never leaving until your team masters it and you are Gold.',
+      description: 'Miami AI for clinics and small businesses: workflow automation, 24/7 bilingual AI receptionist, medical scribe, staff training, and AI risk & governance — built in your operation, human-reviewed.',
       services: 'Services',
       company: 'Company',
       resources: 'Resources',
@@ -374,7 +374,7 @@ const translations: Record<Language, Translations> = {
     },
     // Footer
     footer: {
-      description: 'Desarrolladores y consultores de IA en terreno: vamos a tu empresa, creamos tus apps a medida, ahorramos costos y entrenamos a tu personal hasta que todo tu equipo lo domine.',
+      description: 'IA en Miami para clínicas y pequeñas empresas: automatización, recepcionista IA bilingüe 24/7, escriba médico, capacitación de personal y gobernanza de IA — construida en tu operación y revisada por humanos.',
       services: 'Servicios',
       company: 'Empresa',
       resources: 'Recursos',

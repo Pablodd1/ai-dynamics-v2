@@ -12,7 +12,7 @@ interface SEOProps {
   schema?: object
 }
 
-const defaultDescription = "Miami-based AI Consulting, $99 Workflow Audits, Custom Automation & Corporate Staff Training across Healthcare, Legal, Real Estate, Construction & Logistics. Backed by 21 production AI platforms."
+const defaultDescription = "AI Dynamics builds and trains practical AI for Miami clinics and small businesses: workflow automation, 24/7 bilingual AI receptionist, medical scribe, staff bootcamp, and AI risk & governance assessments."
 
 const defaultOgImage = "https://www.aidynamic.pro/og-image.jpg"
 
@@ -31,7 +31,7 @@ const HREFLANG_ALTERNATES: { hreflang: string; href: string }[] = [
 ]
 
 export function SEO({
-  title = "Embedded AI Developers & Consultants · Built & Staff-Trained Until Gold | AI Dynamic Pro",
+  title = "AI Consulting & Automation in Miami for Clinics & Small Businesses | AI Dynamics",
   description = defaultDescription,
   ogImage = defaultOgImage,
   ogType = "website",
@@ -50,7 +50,7 @@ export function SEO({
     const metaTags: Record<string, string> = {
       'description': description,
       'keywords': 'AI consulting Miami, business workflow audit, enterprise staff AI training, AI automation, small business automation, workflow automation, business process automation, AI for healthcare, AI for legal, AI for real estate, AI for construction, 24/7 bilingual AI receptionist, AI Dynamic Pro, Jasmel Acosta',
-      'author': 'AI Dynamic Pro',
+      'author': 'AI Dynamics',
       'robots': noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
       'googlebot': noindex ? 'noindex, nofollow' : 'index, follow',
       'bingbot': noindex ? 'noindex, nofollow' : 'index, follow',
@@ -166,7 +166,7 @@ export const organizationSchema = {
   "@type": "Organization",
   "@id": "https://www.aidynamic.pro/#organization",
   "name": "AI Dynamics",
-  "alternateName": "AI Dynamics.PRO",
+  "alternateName": ["AI Dynamic Pro", "AIDynamic.pro"],
   "url": "https://www.aidynamic.pro",
   "logo": {
     "@type": "ImageObject",
@@ -191,10 +191,10 @@ export const organizationSchema = {
     "availableLanguage": ["English", "Spanish"]
   },
   "sameAs": [
-    "https://github.com/Pablodd1",
-    "https://www.linkedin.com/in/ai-dynamic-75983a407/",
+    "https://www.linkedin.com/company/ai-dynamics-miami-beach/",
     "https://www.instagram.com/aidynamicspro/",
-    "https://t.me/aidynamicpro"
+    "https://t.me/aidynamicpro",
+    "https://github.com/Pablodd1"
   ],
   "areaServed": {
     "@type": "City",
@@ -206,30 +206,46 @@ export const organizationSchema = {
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "AI Services",
+    "name": "AI Dynamics Services",
     "itemListElement": [
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Custom AI Agents",
-          "description": "Intelligent agents tailored to your business operations"
+          "name": "Workflow Automation & Custom AI Apps",
+          "description": "Custom web/mobile apps, workflow automation, and CRM/EHR integrations for Miami clinics and small businesses."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Workflow Automation",
-          "description": "End-to-end process automation and optimization"
+          "name": "24/7 Bilingual AI Receptionist (EN/ES)",
+          "description": "Phone and WhatsApp intake answering, lead qualification, and calendar booking in English and Spanish."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "AI Integration",
-          "description": "Seamless integration of AI into existing systems"
+          "name": "AI Medical Scribe & Clinic AI Audit",
+          "description": "Ambient clinical documentation and 20-case failure audit for medical practices."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Staff AI Training Bootcamp",
+          "description": "Hands-on half-day bilingual workshop for up to 15 employees with role-specific AI SOPs."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI Risk, Security & Governance Assessment",
+          "description": "Scoped readiness assessment covering privacy, security, accuracy, human oversight, and governance with a dated findings report. Not legal advice, accredited certification, or a HIPAA/security guarantee."
         }
       }
     ]
@@ -250,7 +266,7 @@ export const localBusinessSchema = {
     "@type": "PostalAddress",
     "addressLocality": "Miami",
     "addressRegion": "FL",
-    "postalCode": "33101",
+    "postalCode": "33131",
     "addressCountry": "US"
   },
   "geo": {
@@ -285,7 +301,7 @@ export const websiteSchema = {
   "@id": "https://www.aidynamic.pro/#website",
   "url": "https://www.aidynamic.pro",
   "name": "AI Dynamics",
-  "alternateName": "AI Dynamics.PRO",
+  "alternateName": ["AI Dynamic Pro", "AIDynamic.pro"],
   "publisher": {
     "@id": "https://www.aidynamic.pro/#organization"
   },

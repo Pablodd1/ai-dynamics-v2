@@ -9,7 +9,7 @@ const founders = [
     role: 'Founder & Applied AI Systems Architect',
     bio: '15+ years building mission-critical healthcare and business software. Founded AI Dynamic Pro around one relentless standard: we come directly to your company, analyze your real workflows & target population, build custom apps that cut waste, and stay training your staff until everyone runs it cold and you are Gold.',
     image: '/founder-3d.jpg',
-    linkedin: 'https://www.linkedin.com/in/ai-dynamic-75983a407/',
+    linkedin: 'https://www.linkedin.com/company/ai-dynamics-miami-beach/',
     email: 'jasmel@aidynamic.pro',
     specialties: ['Embedded AI Apps', 'Healthcare & Voice AI', 'On-Site Staff Mastery'],
     stats: { projects: '50+', experience: '15+ yrs', revenue: '$2M+' }
@@ -19,7 +19,7 @@ const founders = [
     role: 'Co-Founder & Chief Technology Officer',
     bio: 'Systems architect and full-stack AI lead with deep expertise across construction, logistics, computer vision, and enterprise operations. Co-founder of Building Innovation—architects custom production apps and trains client teams side-by-side until 100% operational adoption.',
     image: '/juan-diaz.jpg',
-    linkedin: 'https://www.linkedin.com/in/ai-dynamic-75983a407/',
+    linkedin: 'https://www.linkedin.com/company/ai-dynamics-miami-beach/',
     email: 'jasmel@aidynamic.pro',
     specialties: ['Custom App Engineering', 'Computer Vision & RAG', 'Workflow Architecture'],
     stats: { projects: '50+', experience: '10+ yrs', companies: '2' }
@@ -28,8 +28,8 @@ const founders = [
 
 const companies = [
   {
-    name: 'AI Dynamic Pro',
-    description: 'Embedded AI developers & consultants—we come to you, build custom apps, cut waste, and train your staff until you are Gold.',
+    name: 'AI Dynamics',
+    description: 'Miami AI implementation for clinics and small businesses: workflow automation, bilingual AI receptionist, medical scribe, staff training, and AI risk & governance.',
     icon: Globe,
     color: 'from-cyan-500 to-blue-600',
     url: 'https://www.aidynamic.pro',

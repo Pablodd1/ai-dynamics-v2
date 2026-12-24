@@ -76,12 +76,12 @@ const AILogo = ({ className = "w-10 h-10", showText = false, showTagline = false
       {showText && (
         <div className="flex flex-col">
           <span className="text-xl font-bold font-serif leading-tight">
-            <span className="text-white">AI Dynamics</span>
-            <span className="text-luxury-gold">.PRO</span>
+            <span className="text-white">AI </span>
+            <span className="text-luxury-gold">Dynamics</span>
           </span>
           {showTagline && (
             <span className="text-[10px] text-luxury-silver tracking-wider uppercase">
-              AI Automation Specialists
+              Miami AI · Built &amp; Staff-Trained
             </span>
           )}
         </div>

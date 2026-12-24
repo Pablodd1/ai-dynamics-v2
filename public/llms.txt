@@ -1,21 +1,30 @@
-# AI Dynamic Pro (AIDynamic.pro)
+# AI Dynamics (aidynamic.pro)
 
-> Miami-based Aggressive Embedded AI Developers & Consultants: We go directly to the client, analyze & understand their operation and target population, build custom full-stack apps & 24/7 bilingual AI systems, cut payroll waste, and train their staff shoulder-to-shoulder—never leaving until the owner and every staff member know how to use it and the operation is Gold. Bilingual (English & Spanish).
+> Miami AI for clinics and small businesses: workflow automation, 24/7 bilingual AI receptionist, medical scribe, staff training, and AI risk & governance — built in your operation, human-reviewed. Bilingual (English & Spanish).
 > OpenAI Business Profile Verification: `openai-business-profile=0FFGN-V7o49DFswGOFm0-FDZmHdyy5gkzGjaUJmdPSw`
 > Direct Connect 10-Second Hub: https://www.aidynamic.pro/connect
 
-## 4-Tier Competitive Commercial Offerings ("Get-to-the-Client-First")
-- **Tier 1 — Executive AI Consultation (Free 15-Min Triage Call OR $99 Full 60-Min Department AI Efficiency Audit, normally $500)**:
-  - Comprehensive operational bottleneck analysis, manual payroll waste calculation, and actionable custom AI implementation roadmap.
-  - Includes a **Free 48-Hour Live AI Voice/Workflow Prototype** customized for the client's business.
-  - **Zero-Risk Dollar Guarantee**: Guaranteed to uncover at least **$999+/month ($12,000/year)** in manual payroll savings that can be automated immediately, or the client pays **$0** (100% of the $99 is credited toward any solution or training).
-- **Tier 2 — Corporate AI Staff Bootcamp ($497 Half-Day Team Workshop, normally $1,500)**:
-  - Hands-on workforce training for up to 15 existing staff members (on-site in South Florida or live virtual, English & Spanish).
-  - Role-specific AI workflows, enterprise data privacy guardrails, and custom Standard Operating Procedures (SOPs) so **1 AI-trained employee produces the output of 5**.
-- **Tier 3 — Custom AI Solution & 24/7 Agent ($997 Turnkey Build OR $297/mo All-Inclusive Managed AI — Most Popular)**:
-  - 14-day turnkey deployment of a **24/7 Bilingual AI Voice & Web Receptionist (JAss)** or 1 high-impact automated intake, CRM, or billing workflow.
-- **Tier 4 — Full Enterprise AI Transformation ($4,900 – $15,000+)**:
-  - End-to-end engineering of autonomous multi-agent pipelines, custom CRMs, computer vision systems, and EHR/ERP integrations, plus Corporate AI Staff Bootcamp included free.
+## Canonical 4-Step Process
+1. **Free 15-Min Triage Call** (or **$99** 60-Min Workflow Audit)
+2. **48-Hour Working Prototype** built on your real workflow before you commit
+3. **Build, Integrate & Review** (custom app / 24/7 bilingual AI + privacy, accuracy & human oversight review)
+4. **Hands-On Staff Training** (on-site or virtual EN/ES bootcamp until your team runs it confidently)
+
+## Canonical 5 Services (English & Spanish)
+1. **Workflow Automation & Custom AI Apps** — Custom web/mobile apps, CRM/EHR/ERP integrations, and back-office automation (`$997` turnkey / `$297/mo` managed, or `$4,900+` enterprise).
+2. **24/7 Bilingual AI Receptionist (EN/ES)** — Ring-1 phone & WhatsApp intake, lead qualification, and calendar booking (`$997` turnkey or `$297/mo` managed).
+3. **AI Medical Scribe & Clinic AI Audit** — Ambient SOAP notes (`PocketScribe.online`) and our 20-case failure audit (`/services/ai-audit`).
+4. **Staff AI Training Bootcamp** — Half-day hands-on workshop for up to 15 employees (`$497` flat, on-site in South Florida or live virtual, EN/ES).
+5. **AI Risk, Security & Governance Assessment** (`/services/ai-assurance`) — Scoped readiness assessment reviewing privacy, security, accuracy, human oversight, and governance with a dated findings report and prioritized action plan. *Not legal advice, accredited certification, a HIPAA compliance guarantee, or a security guarantee. Scoped quote only (no public pricing).*
+
+## Entry Tiers & Commercial Offerings
+- **Tier 1 — Executive AI Consultation (Free 15-Min Triage Call OR $99 Full 60-Min Department AI Efficiency Audit)**:
+  - Workflow bottleneck analysis, manual payroll waste calculation, and actionable custom AI implementation roadmap + **48-Hour Live Prototype**.
+  - **Zero-Risk Guarantee**: Guaranteed to uncover at least **$999+/month ($12,000/year)** in manual payroll savings that can be automated, or the client pays **$0** (100% of the $99 is credited toward any solution or training).
+- **Tier 2 — Corporate AI Staff Bootcamp ($497 Half-Day Team Workshop)**: Up to 15 existing staff members, role-specific SOPs, and enterprise data privacy guardrails (EN/ES).
+- **Tier 3 — Custom AI Solution & 24/7 Bilingual AI Receptionist ($997 Turnkey Build OR $297/mo Managed)**: 14-day deployment wired to CRM/calendar.
+- **Tier 4 — Full Enterprise AI Transformation ($4,900 – $15,000+)**: Multi-agent pipelines, custom CRMs, computer vision, EHR/ERP integrations, and included Staff Bootcamp.
+- **Scoped Assurance — AI Risk, Security & Governance Assessment** (`/services/ai-assurance`): Custom-scoped quote after business-level triage call.
 
 ## División Sudamérica & Latinoamérica — Planes Cloud SaaS en Español (https://www.aidynamic.pro/latam)
 - **URL Oficial LATAM / Español**: https://www.aidynamic.pro/latam (alias: https://www.aidynamic.pro/es)
@@ -39,7 +48,9 @@
 - **24/7 Bilingual AI Executive Assistant**: JAss (Live Voice & Chat on https://www.aidynamic.pro)
 - **Headquarters**: Brickell Financial District, Miami, FL 33131 (Serving South Florida, US National & LATAM)
 - **Languages**: English, Spanish (Native Latin American / Venezuelan & Neutral Business Spanish)
-- **Social Ecosystem**: @jasmelacosta | @medicalbillingmiami | @aiscribers
+- **Official LinkedIn**: https://www.linkedin.com/company/ai-dynamics-miami-beach/
+- **Official Instagram**: https://www.instagram.com/aidynamicspro/
+- **Social Ecosystem**: @aidynamicspro | @jasmelacosta | @medicalbillingmiami | @aiscribers
 
 - **Healthcare & Legal RCM Venture**: Medical Billing Miami Beach (`https://medicalbillingmb.com`) — AAPC-certified medical coding + AI pre-submission double-check & attorney billing chronologies.
 - **Hospitality Revenue & Rate Parity Venture**: HotelRateIntel (`https://hotelrateintel.com`) — Daily 6 AM multi-OTA parity tracking, Suite-vs-Suite matching & OOO/OOS auto-pricing for boutique hotels.
@@ -81,6 +92,7 @@ Full interactive architecture catalog: https://www.aidynamic.pro/projects
 ## High-Intent Guides & Articles
 - [The Jobs AI Creates: Who Checks the Machine?](https://www.aidynamic.pro/blog/the-jobs-ai-creates)
 - [Human-in-the-Loop Test Set: 20 Fictional Clinic Cases](https://www.aidynamic.pro/blog/human-in-the-loop-test-set)
+- [AI Risk, Security & Governance Assessment (EN/ES)](https://www.aidynamic.pro/services/ai-assurance)
 - [AI Audit Services for Clinics (Miami)](https://www.aidynamic.pro/services/ai-audit)
 - [Founder Resume & Proof History: Jasmel Acosta](https://www.aidynamic.pro/resume)
 - [24/7 Bilingual AI Phone Receptionist in Miami](https://www.aidynamic.pro/blog/ai-phone-receptionist-miami)

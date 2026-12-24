@@ -19,8 +19,8 @@ function LandingPage() {
   return (
     <div className="min-h-screen bg-[#040407] text-white overflow-x-clip">
       <SEO
-        title="AI Consulting & Automation in Miami for Clinics & Small Businesses | AI Dynamic Pro"
-        description="AI Dynamic Pro (AI Dynamics) builds and trains practical AI for Miami clinics and small businesses: workflow automation, 24/7 bilingual AI receptionist, medical scribe, staff bootcamp, and AI risk & governance assessments."
+        title="AI Consulting & Automation in Miami for Clinics & Small Businesses | AI Dynamics"
+        description="AI Dynamics builds and trains practical AI for Miami clinics and small businesses: workflow automation, 24/7 bilingual AI receptionist, medical scribe, staff bootcamp, and AI risk & governance assessments."
         canonical="https://www.aidynamic.pro/"
       />
       <Navigation />

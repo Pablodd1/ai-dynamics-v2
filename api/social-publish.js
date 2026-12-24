@@ -700,11 +700,11 @@ Click Learn More to test our Direct Connect Hub live.`,
             img: 'https://www.aidynamic.pro/social/gbp-logos/gbp_official_logo_square.png?v=bright3',
             btn: 'book',
             link: 'https://www.aidynamic.pro/booking?utm_source=google_business&utm_medium=gbp_official_logo',
-            txt: `AI DYNAMIC PRO — MIAMI & SOUTH FLORIDA OFFICIAL AI DEVELOPERS, CUSTOM APP CREATORS & CORPORATE STAFF TRAINERS (EN / ES).
+            txt: `AI DYNAMICS — MIAMI & SOUTH FLORIDA OFFICIAL AI IMPLEMENTATION, CUSTOM APPS, STAFF TRAINING & AI GOVERNANCE (EN / ES).
 
 We come directly into your business, audit your workflows ($99 60-Min Audit), build a working custom AI prototype in 48 hours, and stay with your staff to train them until 1 employee produces the output of 5.
 
-01. 22+ Proven Systems for Medical & Dental Clinics, Law Firms, Real Estate Brokers, Contractors, and Retail.
+01. 21 Production AI Systems for Medical & Dental Clinics, Law Firms, Real Estate Brokers, Contractors, and Retail.
 02. JAss 24/7 Bilingual (English/Spanish) AI Phone & WhatsApp Receptionist ($997 turnkey).
 03. On-Site Corporate Staff AI Bootcamp ($497 flat for up to 15 staff members).
 04. $999+/Month ($12,000/yr) Savings Guarantee — or you pay $0.
@@ -719,7 +719,7 @@ Hablamos Español: Automatización con IA, aplicaciones a medida y capacitación
             link: 'https://www.aidynamic.pro/booking?utm_source=google_business&utm_medium=gbp_official_cover',
             txt: `WE COME INTO YOUR BUSINESS, BUILD CUSTOM AI IN 48 HOURS & TRAIN YOUR STAFF — Save $999+/Mo in Payroll & Time or You Pay $0.
 
-Why South Florida CEOs, Clinic Owners, Attorneys, Real Estate Brokers, and Contractors choose AI Dynamic Pro:
+Why South Florida CEOs, Clinic Owners, Attorneys, Real Estate Brokers, and Contractors choose AI Dynamics:
 
 01. $99 60-Min Executive Audit + Free 48-Hour Live Custom AI Prototype built around your exact operations.
 02. $497 On-Site Corporate AI Staff Bootcamp — we stay with your team and train them step-by-step so 1 employee performs like 5.
