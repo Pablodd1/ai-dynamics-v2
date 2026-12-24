@@ -220,13 +220,13 @@ export default function Hero() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
             <div className="max-w-3xl">
               <div className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#07070c]/75 mb-1.5">
-                Free Phone Consultation · Or $99 On-Site Office / HQ Visit
+                Miami &amp; South Florida · Bilingual EN/ES · Human-Reviewed AI
               </div>
               <h2 className="text-2xl sm:text-3xl font-sans font-extrabold tracking-tight text-[#07070c] leading-tight">
-                Start Free by Phone — or Bring Us to Your Office for $99
+                Stop Losing Hours to Paperwork and Missed Calls — We Build the AI. Your Staff Learns to Run It.
               </h2>
               <p className="text-sm text-[#07070c]/85 mt-1.5 leading-relaxed">
-                Every $99 on-site office / HQ visit includes a 48-hour working prototype, backed by our{' '}
+                Start with a free 15-minute phone triage or a $99 on-site office / HQ visit with a 48-hour working prototype, backed by our{' '}
                 <strong className="font-bold text-[#07070c]">$999+/mo documented savings guarantee</strong> — or you pay $0.
               </p>
             </div>

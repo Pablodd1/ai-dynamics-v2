@@ -19,8 +19,8 @@ function LandingPage() {
   return (
     <div className="min-h-screen bg-[#040407] text-white overflow-x-clip">
       <SEO
-        title="Embedded AI Developers & Consultants · Built & Staff-Trained Until Gold | AI Dynamic Pro"
-        description="Aggressive hands-on AI developers and consultants in Miami. We go to you, analyze your workflows, serve your target population better, build custom apps, cut waste, and train your staff until everyone masters it and you are Gold."
+        title="AI Consulting & Automation in Miami for Clinics & Small Businesses | AI Dynamic Pro"
+        description="AI Dynamic Pro (AI Dynamics) builds and trains practical AI for Miami clinics and small businesses: workflow automation, 24/7 bilingual AI receptionist, medical scribe, staff bootcamp, and AI risk & governance assessments."
         canonical="https://www.aidynamic.pro/"
       />
       <Navigation />
