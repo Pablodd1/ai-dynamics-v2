@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
-import { initAttributionTracking } from './lib/analytics'
+import { initAttributionTracking, isAssuranceRoute } from './lib/analytics'
 import LandingPage from './LandingPage'
 import EcosystemWidget from './components/EcosystemWidget'
 
@@ -52,14 +52,28 @@ function ConditionalEcosystemWidget() {
   return <EcosystemWidget currentSiteId="ai-dynamics" />
 }
 
+function PrivacyBoundary({ children }: { children: React.ReactNode }) {
+  const { pathname, search } = useLocation()
+  const reload = isAssuranceRoute(pathname, search) !== (window.__aidynamicPrivateDocument === true)
+  useEffect(() => { if (reload) window.location.reload() }, [reload])
+  return reload ? null : children
+}
+
 function App() {
   useEffect(() => {
     initAttributionTracking()
   }, [])
 
+  if (window.__aidynamicPrivateDocument === true) {
+    return <BrowserRouter><PrivacyBoundary><Suspense fallback={null}><Routes>
+      <Route path="/services/ai-assurance" element={<AIAssuranceService />} />
+      <Route path="/booking" element={<Booking privateAssurance />} />
+    </Routes></Suspense></PrivacyBoundary></BrowserRouter>
+  }
+
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter><PrivacyBoundary>
         <Suspense fallback={<div className="min-h-screen bg-[#0a0a0f]" aria-hidden="true" />}>
           <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -102,7 +116,7 @@ function App() {
         </Routes>
         </Suspense>
         <ConditionalEcosystemWidget />
-      </BrowserRouter>
+      </PrivacyBoundary></BrowserRouter>
     </AuthProvider>
   )
 }

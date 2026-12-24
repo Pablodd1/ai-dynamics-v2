@@ -199,7 +199,7 @@ const Navigation = () => {
                           <span className="text-[10px] text-luxury-silver/60">Live Production</span>
                         </div>
                         {solutionsGroup.map((item) => {
-                          const isInternal = item.href.startsWith('/') && !item.href.includes('#')
+                          const isInternal = item.href.startsWith('/') && !item.href.includes('#') && item.href !== '/services/ai-assurance'
                           const ItemIcon = item.icon
                           const content = (
                             <div className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-all group">
@@ -275,7 +275,7 @@ const Navigation = () => {
                           <span className="text-[10px] text-luxury-silver/60">Miami, FL</span>
                         </div>
                         {companyGroup.map((item) => {
-                          const isInternal = item.href.startsWith('/') && !item.href.includes('#')
+                          const isInternal = item.href.startsWith('/') && !item.href.includes('#') && item.href !== '/services/ai-assurance'
                           const ItemIcon = item.icon
                           const content = (
                             <div className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-all group">
@@ -459,7 +459,7 @@ const Navigation = () => {
                 </div>
                 <div className="flex flex-col gap-1">
                   {solutionsGroup.map((item) => {
-                    const isInternal = item.href.startsWith('/') && !item.href.includes('#')
+                    const isInternal = item.href.startsWith('/') && !item.href.includes('#') && item.href !== '/services/ai-assurance'
                     return isInternal ? (
                       <Link
                         key={item.href}
@@ -490,7 +490,7 @@ const Navigation = () => {
                 </div>
                 <div className="flex flex-col gap-1">
                   {companyGroup.map((item) => {
-                    const isInternal = item.href.startsWith('/') && !item.href.includes('#')
+                    const isInternal = item.href.startsWith('/') && !item.href.includes('#') && item.href !== '/services/ai-assurance'
                     return isInternal ? (
                       <Link
                         key={item.href}

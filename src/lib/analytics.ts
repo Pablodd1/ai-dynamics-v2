@@ -22,14 +22,25 @@ declare global {
     _linkedin_data_partner_ids?: string[]
     lintrk?: LintrkFn
     __aidynamicBooted?: boolean
+    __aidynamicPrivateDocument?: boolean
   }
+}
+
+export function isAssuranceRoute(pathname: string, search: string): boolean {
+  const path = pathname.replace(/\/+$/, '').toLowerCase()
+  const query = new URLSearchParams(search)
+  return path === '/services/ai-assurance' || (path === '/booking' && [...query.getAll('interest'), ...query.getAll('industry')].some(v => v.toLowerCase() === 'ai-assurance'))
+}
+
+export function isPrivateAssuranceDocument(): boolean {
+  return typeof window !== 'undefined' && (window.__aidynamicPrivateDocument === true || isAssuranceRoute(window.location.pathname, window.location.search))
 }
 
 export function trackEvent(
   eventName: string,
   eventParams?: Record<string, string | number | boolean>
 ) {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+  if (!isPrivateAssuranceDocument() && typeof window !== 'undefined' && typeof window.gtag === 'function') {
     try {
       window.gtag('event', eventName, eventParams)
       console.log(`[GA4 Tracked] ${eventName}:`, eventParams)
@@ -163,7 +174,7 @@ export const GA4_MEASUREMENT_ID = 'G-M1RHKRVS9M'
 
 // Automatically capture UTM parameters from Email Campaigns & Google Business Profile
 export function initAttributionTracking() {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || isPrivateAssuranceDocument()) return
   try {
     const params = new URLSearchParams(window.location.search)
     const utmSource = params.get('utm_source')
@@ -277,7 +288,7 @@ export function generateEventId(prefix = 'aid'): string {
 }
 
 export function initPaidAttributionAndPixels() {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || isPrivateAssuranceDocument()) return
 
   try {
     const params = new URLSearchParams(window.location.search)
@@ -417,7 +428,7 @@ export function getAttributionData(): AttributionBundle {
 
 export function trackConversionEvent(options: ConversionTrackingOptions): { eventId: string } {
   const eventId = options.eventId || generateEventId(options.eventName.toLowerCase())
-  if (typeof window === 'undefined') return { eventId }
+  if (typeof window === 'undefined' || isPrivateAssuranceDocument()) return { eventId }
 
   const env = metaEnv
   const value = typeof options.value === 'number' ? options.value : undefined
@@ -513,7 +524,7 @@ if (typeof window !== 'undefined') {
 }
 
 export function getAttributionSource(defaultSource: string): string {
-  if (typeof window === 'undefined') return defaultSource
+  if (typeof window === 'undefined' || isPrivateAssuranceDocument()) return defaultSource
   try {
     const bundle = getAttributionData()
     const touch = bundle.lastTouch || bundle.firstTouch
