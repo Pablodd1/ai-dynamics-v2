@@ -44,7 +44,7 @@ function sisterProofForSegment(seg) {
   if (seg === 'hospitality') {
     return 'live South Florida hotel parity engine hotelrateintel.com'
   }
-  return '22 production systems across Brickell & South Florida at aidynamic.pro'
+  return '21 production systems across Brickell & South Florida at aidynamic.pro'
 }
 
 async function generateWithOllama(lead) {
@@ -52,21 +52,23 @@ async function generateWithOllama(lead) {
   const proof = sisterProofForSegment(seg)
   const greetingName = lead.decision_maker ? lead.decision_maker.split(' ')[0] : 'Team'
 
-  const prompt = `You are Jasmel Acosta, Founder of AI Dynamic Pro in Miami Beach (aidynamic.pro). You are writing to ${greetingName} at "${lead.business_name}".
+  const prompt = `You are Jasmel Acosta, Founder of AI Dynamics in Miami Beach (aidynamic.pro). You are writing to ${greetingName} at "${lead.business_name}".
 Lead details:
 - Recipient Company: ${lead.business_name}
 - Industry: ${lead.category}
 - Neighborhood: ${lead.neighborhood || 'Miami'}
-- Focus: Cutting payroll/operating overhead ($999+/mo saved or $0), eliminating missed calls, and making staff 5x more efficient with zero bloat.
+- Focus: Lowering missed calls and repetitive admin work with staff-trained practical workflows.
 - Known Bottleneck: ${lead.buying_signal}
 
 Strict rules:
 - Write FROM Jasmel TO ${greetingName} at ${lead.business_name}. NEVER pretend to work at ${lead.business_name}. Never say "our clinic" or "our practice" for the recipient.
-- No urgency spam words ("urgent", "act fast", "limited time", emojis, exclamation marks).
+- No urgency spam words ("urgent", "act fast", "limited time", "guaranteed", "risk-free", emojis, exclamation marks, em-dashes).
+- No AI cliches ("I hope this finds you well", "delve", "unleash", "elevate", "game-changer", "seamless").
+- No "re:" or "fwd:" prefix in subject.
 - Output strictly valid JSON with two string keys:
 {
-  "subject": "calm lowercase 3 to 6 word subject about lowering overhead or calls at ${lead.business_name}",
-  "first_line": "one natural sentence (max 24 words) from Jasmel asking how ${lead.business_name} handles a specific ${lead.category} cost or intake workflow bottleneck in ${lead.neighborhood || 'Miami'}"
+  "subject": "calm lowercase 3 to 6 word subject about calls or workflow at ${lead.business_name}",
+  "first_line": "one natural sentence (max 24 words) from Jasmel asking how ${lead.business_name} handles a specific ${lead.category} intake or call bottleneck in ${lead.neighborhood || 'Miami'}"
 }`
 
   try {
@@ -163,17 +165,16 @@ async function main() {
       '',
       copy.first_line,
       '',
-      `I am Jasmel Acosta, founder of AI Dynamic Pro in Miami Beach (${sisterProofForSegment(seg)}). We build custom workflows and JAss ($297/mo or $997 turnkey 24/7 EN/ES voice/WhatsApp receptionist) around your exact operation in 48 hours, plus our $497 Corporate AI Bootcamp (up to 15 staff) so 1 trained employee does the work of 5.`,
+      `I am Jasmel Acosta, founder of AI Dynamics in Miami Beach (${sisterProofForSegment(seg)}). We build practical bilingual (EN/ES) phone, WhatsApp, and intake workflows around your operation and train your staff to run them.`,
       '',
-      `You can start with a free 15-minute call or our $99 60-minute efficiency audit + free 48-hour working prototype—backed by our $999+/mo ($12,000/yr) savings guarantee or you pay $0.`,
+      `Happy to share a short 15-minute walkthrough or build a quick 48-hour working sample for ${lead.business_name} before you decide anything.`,
       '',
-      `Test our live line: (786) 643-2099 | Preview JAss: https://www.aidynamic.pro/#instant-jass-preview`,
-      `Book free 15-min call or $99 audit: https://www.aidynamic.pro/booking?industry=${seg}&company=${encodeURIComponent(lead.business_name)}`,
+      `Book a quick call: https://www.aidynamic.pro/booking?industry=${seg}&company=${encodeURIComponent(lead.business_name)}`,
       '',
       'Jasmel Acosta',
-      'AI Dynamic Pro · +1 (786) 643-2099',
+      'AI Dynamics | +1 (786) 643-2099',
       '401 69th St, Miami Beach, FL 33141',
-      `Unsubscribe: ${unsubUrl}`,
+      `Opt out: ${unsubUrl}`,
     ].join('\n')
 
     batch.push({

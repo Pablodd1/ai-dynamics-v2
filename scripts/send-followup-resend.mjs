@@ -18,6 +18,13 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  PUBLIC_WEBMAIL_DOMAINS,
+  checkHoldLock,
+  cleanShortName,
+  humanDelayMs,
+  inspectOutboundEmail,
+} from './lib/deliverability-guard.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const BATCH_JSON = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.json')
@@ -64,34 +71,35 @@ function buildFollowUpMessage(step, lead) {
 
   let subject = ''
   let paragraphs = []
+  const shortCo = cleanShortName(company, 4)
 
   if (step === 2) {
-    subject = `re: cutting admin payroll and missed calls at ${company.toLowerCase()}`
+    subject = `quick workflow idea for ${shortCo}`
     paragraphs = [
-      `Following up briefly on my note about capturing missed after-hours calls and repetitive admin at ${company}. One detail I wanted to make clear:`,
-      `You do not need to buy software licenses or hire extra front-desk staff. We come in as hands-on engineers, map your exact bottleneck, and build a working bilingual (EN/ES) voice or workflow prototype in 48 hours before you commit—backed by our $999+/mo ($12,000/yr) savings guarantee or you pay $0.`,
-      `Would a free 15-minute call or our $99 60-minute efficiency audit at ${company} make sense this week?`,
+      `Following up briefly on my earlier note about missed after-hours calls and repetitive admin at ${company}.`,
+      `You do not need extra licenses or new front-desk hires. We map your exact bottleneck and show a working bilingual (EN/ES) voice or workflow prototype in 48 hours before you commit to anything.`,
+      `Would a quick 15-minute call or local Miami walkthrough at ${company} make sense this week?`,
     ]
   } else if (step === 3) {
-    subject = `training 1 staff to do the work of 5 at ${company.toLowerCase()}`
+    subject = `staff ai training for ${shortCo}`
     paragraphs = [
-      `Continuing from my earlier notes on lowering operating costs at ${company}: buying AI subscriptions rarely saves money unless someone sits with your team to wire them into daily operations.`,
-      `Through our $497 Half-Day Corporate AI Bootcamp (for up to 15 employees, in English or Spanish), my engineering team visits ${company} on-site so 1 AI-trained coordinator produces the output of 5—paired with JAss ($297/mo or $997 turnkey) answering 100% of Ring-1 calls and scheduling.`,
-      `Happy to start with a free 15-minute triage call or our $99 on-site efficiency audit + free 48-hour prototype ($0 if it does not prove $999+/mo saved).`,
+      `Most small businesses buy AI tools that sit unused unless someone sits with the team to wire them into daily work.`,
+      `We run a hands-on half-day bilingual (EN/ES) staff workshop alongside our 24/7 phone and WhatsApp intake setup so your existing team can actually run it.`,
+      `Happy to start with a short 15-minute call or send a 1-page breakdown for ${company}.`,
     ]
   } else if (step === 4) {
-    subject = `live test line + 20 audit checks for ${company.toLowerCase()}`
+    subject = `live test line for ${shortCo}`
     paragraphs = [
-      `Instead of just bumping this thread, here is live proof you can test in 30 seconds for ${company}:`,
-      `You can call our live Ring-1 bilingual AI engine directly at (786) 643-2099 (${proof}), and see the exact 20 failure checks we run before putting any workflow in front of your customers.`,
-      `If you want us to test ${company}'s call or intake flow on a free 15-minute call—or stop by for a $99 60-minute audit and ship a 48-hour prototype ($0 unless we prove $999+/mo saved)—pick any time below.`,
+      `If you want to hear how our bilingual call intake sounds in practice, you can test our live line at (786) 643-2099 (${proof}).`,
+      `Before putting any workflow in front of customers, we run a 20-case accuracy and human-oversight review.`,
+      `Let me know if you want to run a quick test on ${company}'s call or intake flow this week.`,
     ]
   } else {
-    subject = `last note on cutting overhead at ${company.toLowerCase()}`
+    subject = `closing the loop on ${shortCo}`
     paragraphs = [
-      `I have sent a few notes on replacing missed calls, manual data entry, and extra payroll overhead at ${company}. I will not crowd your inbox further, so this is my last follow-up.`,
-      `Whenever ${company} is ready to automate without long contracts—whether a 24/7 JAss voice agent ($297/mo), our $497 team AI bootcamp, or a $99 audit with our $999+/mo savings guarantee (or pay $0)—my calendar stays open below.`,
-      `Wishing you and the ${company} team a strong close to the year.`,
+      `I have sent a few notes on reducing missed calls and manual intake work at ${company}. I will not crowd your inbox further, so this is my last note.`,
+      `Whenever ${company} wants to look at practical automation or staff training without a long contract, my line stays open.`,
+      `Wishing you and the ${company} team a strong finish to the year.`,
     ]
   }
 
@@ -99,13 +107,12 @@ function buildFollowUpMessage(step, lead) {
     `Hi ${greeting},`,
     '',
     ...paragraphs.flatMap((p) => [p, '']),
-    `Book free 15-min call or $99 audit: ${bookingUrl}`,
-    `Preview JAss for ${company}: https://www.aidynamic.pro/#instant-jass-preview`,
+    `Book a 15-min walkthrough: ${bookingUrl}`,
     '',
     'Jasmel Acosta',
-    'AI Dynamic Pro · +1 (786) 643-2099',
+    'AI Dynamics · +1 (786) 643-2099',
     '401 69th St, Miami Beach, FL 33141',
-    `Unsubscribe: ${unsubUrl}`,
+    `Opt out: ${unsubUrl}`,
   ].join('\n')
 
   return { subject, textBody, unsubUrl }
@@ -276,10 +283,55 @@ async function main() {
     return
   }
 
+  const hold = checkHoldLock(ROOT)
+  if (hold.held) {
+    throw new Error(`OUTREACH_HOLD active (${hold.file}): refusing follow-up send until owner approves.`)
+  }
   if (!RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY.')
+
+  // CRITICAL: Follow-up runner now enforces the exact same 3% bounce / 1 complaint circuit breaker!
+  const recentRes = await fetch('https://api.resend.com/emails?limit=100', {
+    headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+  })
+  if (recentRes.ok) {
+    const recentJson = await recentRes.json()
+    const rows = recentJson.data || []
+    let bounces = 0
+    let complaints = 0
+    for (const r of rows) {
+      if (r.last_event === 'bounced') bounces += 1
+      if (r.last_event === 'complained') complaints += 1
+    }
+    const bounceRate = rows.length ? (bounces / rows.length) * 100 : 0
+    if (complaints > 0 || bounceRate >= 3.0) {
+      throw new Error(
+        `CIRCUIT BREAKER TRIGGERED: Resend rolling bounce rate is ${bounceRate.toFixed(1)}% (complaints=${complaints}). ` +
+          `Follow-up --send halted to protect aidynamic.pro / medicalbillingmb.com / cedexx.net.`
+      )
+    }
+  }
+
   const results = []
+  const sentDomains = new Set()
   for (const job of dispatchBatch) {
+    const dom = String(job.email || '').toLowerCase().split('@')[1] || ''
+    if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom) && sentDomains.has(dom)) {
+      results.push({ email: job.email, step: job.nextStep, ok: false, skipped: 'domain_cooldown_same_wave' })
+      continue
+    }
     const msg = buildFollowUpMessage(job.nextStep, job.lead)
+    const gate = inspectOutboundEmail({
+      toEmail: job.email,
+      subject: msg.subject,
+      textBody: msg.textBody,
+      isColdStep1: false,
+      hasReplyThread: false,
+      forbiddenBrandStrings: ['ai dynamic pro', 'ai dynamic.pro', '22+ production'],
+    })
+    if (!gate.ok) {
+      results.push({ email: job.email, step: job.nextStep, ok: false, skipped: `deliverability_guard:${gate.issues.join(';')}` })
+      continue
+    }
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -304,8 +356,9 @@ async function main() {
     if (ok) {
       seqState.contacts[job.email].lastStepSent = job.nextStep
       seqState.contacts[job.email].lastSentAt = new Date().toISOString()
+      if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom)) sentDomains.add(dom)
     }
-    await new Promise((r) => setTimeout(r, 1200))
+    await new Promise((r) => setTimeout(r, humanDelayMs(28, 62)))
   }
 
   seqState.updatedAt = new Date().toISOString()

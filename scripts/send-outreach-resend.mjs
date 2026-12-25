@@ -6,6 +6,12 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  PUBLIC_WEBMAIL_DOMAINS,
+  checkHoldLock,
+  humanDelayMs,
+  inspectOutboundEmail,
+} from './lib/deliverability-guard.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const BATCH_JSON = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.json')
@@ -137,12 +143,16 @@ async function main() {
     return
   }
 
+  const hold = checkHoldLock(ROOT)
+  if (hold.held && SHOULD_SEND) {
+    throw new Error(`OUTREACH_HOLD active (${hold.file}): refusing live send until owner approves.`)
+  }
   if (!RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY in .env.local or environment.')
   if (domainStatus !== 'verified') {
     throw new Error(`Blocked: Resend domain "${senderDomain}" is currently "${domainStatus}" (must be "verified" first).`)
   }
 
-  // Deliverability circuit breaker: sync live Resend bounces/complaints into suppression list and halt if >= 5%
+  // Deliverability circuit breaker: sync live Resend bounces/complaints into suppression list and halt if >= 3%
   const recentRes = await fetch('https://api.resend.com/emails?limit=100', {
     headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
   })
@@ -173,16 +183,34 @@ async function main() {
       )
     }
     const bounceRate = rows.length ? (bounces / rows.length) * 100 : 0
-    if (complaints > 0 || bounceRate >= 5.0) {
+    if (complaints > 0 || bounceRate >= 3.0) {
       throw new Error(
         `CIRCUIT BREAKER TRIGGERED: Account-wide Resend bounce rate is ${bounceRate.toFixed(1)}% (complaints=${complaints}). ` +
-          `Cold --send is halted to protect aidynamic.pro / medicalbillingmb.com / cedexx.net from an account ban.`
+          `Cold --send is halted to protect aidynamic.pro / medicalbillingmb.com / cedexx.net.`
       )
     }
   }
 
   const results = []
+  const sentDomains = new Set()
   for (const item of queue) {
+    const dom = String(item.email || '').toLowerCase().split('@')[1] || ''
+    if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom) && sentDomains.has(dom)) {
+      results.push({ email: item.email, ok: false, skipped: 'domain_cooldown_same_wave' })
+      continue
+    }
+    const gate = inspectOutboundEmail({
+      toEmail: item.email,
+      subject: item.subject,
+      textBody: item.text_body,
+      isColdStep1: true,
+      hasReplyThread: false,
+      forbiddenBrandStrings: ['ai dynamic pro', 'ai dynamic.pro', '22+ production', '22 production'],
+    })
+    if (!gate.ok) {
+      results.push({ email: item.email, ok: false, skipped: `deliverability_guard:${gate.issues.join(';')}` })
+      continue
+    }
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -204,8 +232,12 @@ async function main() {
     const data = await res.json().catch(() => ({}))
     const ok = res.ok && Boolean(data?.id)
     results.push({ email: item.email, ok, status: res.status, id: data?.id || null, error: data?.message || null })
-    if (ok) alreadySent.add(item.email.toLowerCase())
-    await new Promise((r) => setTimeout(r, 1200))
+    if (ok) {
+      alreadySent.add(item.email.toLowerCase())
+      if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom)) sentDomains.add(dom)
+    }
+    // Random human pacing (28-62s) instead of robotic 1.2s burst
+    await new Promise((r) => setTimeout(r, humanDelayMs(28, 62)))
   }
 
   fs.writeFileSync(

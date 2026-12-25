@@ -3,6 +3,12 @@
 const RANDOM_GIBBERISH_CASE_REGEX = /(?:[a-z][A-Z]){3,}|(?:[A-Z][a-z]){4,}/
 const DOTTED_GMAIL_REGEX = /^([^.@]+\.){4,}[^.@]+@gmail\.com$/i
 const INVALID_NANP_AREA_REGEX = /^(?:[01]\d\d|\d11|555|532|521|522|533|544|566|577|588)/
+const DISPOSABLE_DOMAINS = new Set([
+  'example.com', 'test.com', 'mailinator.com', 'guerrillamail.com',
+  'tempmail.com', '10minutemail.com', 'yopmail.com', 'sharklasers.com',
+  'trashmail.com', 'throwawaymail.com', 'dispostable.com', 'fakeinbox.com',
+  'getnada.com', 'maildrop.cc', 'temp-mail.org',
+])
 
 function isSuspiciousPhone(phone = '') {
   const digits = String(phone || '').replace(/\D/g, '')
@@ -41,6 +47,10 @@ export function detectBotSubmission({
   // Obfuscated dotted-gmail spammer addresses (e.g. k.a.x.o.doz.upa.fu3.1@gmail.com)
   if (cleanEmail && DOTTED_GMAIL_REGEX.test(cleanEmail)) {
     return 'dotted_gmail_spam'
+  }
+  const dom = cleanEmail.includes('@') ? cleanEmail.split('@')[1] : ''
+  if (dom && DISPOSABLE_DOMAINS.has(dom)) {
+    return 'disposable_email'
   }
 
   if (isSuspiciousPhone(phone)) {
