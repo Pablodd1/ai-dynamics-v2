@@ -8,6 +8,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { inspectOutboundEmail, isCleanDeliverableEmail } from './lib/deliverability-guard.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const ENRICHED_JSON = path.join(ROOT, 'data', 'leads', 'miami-b2b-leads-enriched.json')
@@ -116,6 +117,12 @@ async function main() {
       ? (JSON.parse(fs.readFileSync(SENT_LOG, 'utf8')).sent || []).map((x) => String(x.email || '').toLowerCase().trim())
       : []
   )
+  const mbmbSentPath = path.resolve(ROOT, '..', 'MBMB-website', 'MARKETING', 'leads', 'mbmb-resend-sent-log.json')
+  const mbmbSent = new Set(
+    fs.existsSync(mbmbSentPath)
+      ? Object.keys(JSON.parse(fs.readFileSync(mbmbSentPath, 'utf8'))).map((e) => e.toLowerCase().trim())
+      : []
+  )
   const existingOutreach = fs.existsSync(OUT_JSON)
     ? JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')).batch || []
     : []
@@ -125,13 +132,13 @@ async function main() {
   const raw = JSON.parse(fs.readFileSync(sourcePath, 'utf8'))
   const allLeads = Array.isArray(raw) ? raw : raw.leads || []
 
-  // Target local Miami SMBs (Medical/Dental, Legal, Contractors, Real Estate, CPA/Auto) — skip hotels & suppressed/bad emails
+  // Target local Miami SMBs (Medical/Dental, Legal, Contractors, Real Estate, CPA/Auto) — skip hotels & suppressed/bad/MBMB emails
   const seen = new Set()
   const emailLeads = []
   for (const l of allLeads) {
     const em = String(l.email || '').toLowerCase().trim()
     if (!em || !l.mx_verified) continue
-    if (suppressed.has(em) || BAD_FILTER_RE.test(em) || seen.has(em)) continue
+    if (suppressed.has(em) || mbmbSent.has(em) || BAD_FILTER_RE.test(em) || !isCleanDeliverableEmail(em).ok || seen.has(em)) continue
     if (segmentForLead(l) === 'hospitality' && !sentEmails.has(em)) continue
     seen.add(em)
     emailLeads.push(l)
@@ -177,6 +184,18 @@ async function main() {
       `Opt out: ${unsubUrl}`,
     ].join('\n')
 
+    const gate = inspectOutboundEmail({
+      toEmail: lead.email,
+      subject: copy.subject,
+      textBody,
+      isColdStep1: true,
+      hasReplyThread: false,
+      forbiddenBrandStrings: ['ai dynamic pro', 'ai dynamic.pro', '22+ production', '22 production'],
+    })
+    if (!gate.ok) {
+      console.warn(`Skipped ${lead.email} (guard): ${gate.issues.join('; ')}`)
+      continue
+    }
     batch.push({
       business_name: lead.business_name,
       category: lead.category,

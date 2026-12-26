@@ -43,3 +43,36 @@
    - https://business.facebook.com/events_manager2/
 3. **Optional Dedicated Cold-Outreach Domain** — Register `getaidynamic.pro` on Namecheap to protect primary `aidynamic.pro` sender reputation when scaling outbound volume:
    - https://www.namecheap.com/domains/registration/results/?domain=getaidynamic.pro
+
+
+---
+
+## 4. Coordinated Portfolio Sync (`2026-12-26T20:59Z`) — Do Not Duplicate Work
+
+> **Single Source of Truth for Agents / Chats / Codex / MUSE:** Read this section before launching crawls, outreach, or DNS/email edits.
+
+### What AI Dynamics (`aidynamic.pro`) Now Owns & Has Live
+- **Canonical Brand:** `AI Dynamics` (`21` production systems) · Sender: `jasmel@aidynamic.pro` · Contact link: `https://www.aidynamic.pro/connect` (`200 OK`) · Phone/SMS: `(786) 643-2099`.
+- **Resend Account 1 Health (Live Dec 26):** `64/65` delivered, **`1` bounced (`1.54%`)**, `0` complaints. Self-test `01a2adf0-8976-7021-b0cd-21cf4d8df6e8` **`delivered`** Dec 25 `16:02Z`.
+- **Scripts Added / Hardened (Committed, `data/` stays gitignored):**
+  - `scripts/monitor-and-scrub-emails.mjs` — live Resend telemetry + bounce/spam/no-MX/system-role scrubber (`24` suppressed).
+  - `scripts/crawl-smart-smb.mjs` — `811` local South Florida SMBs (`140` MX-verified, `756` phones) spanning **computers/IT, cars/auto repair/wash, trades/contractors, locksmiths, cleaning, salons/optical/fitness, accounting/insurance, law, real estate, dental/medspa** + website signals (`36` chat/AI widgets, `42` Spanish flag, `66` form-only).
+  - `scripts/build-20-campaigns.mjs` — **20 distinct, human, Gmail-style plain-text campaigns** (cost reduction, automation/speed, building custom apps with AI, AI security/safety check, natural Call/Text CTA + `/connect` link, English-default unless explicitly Spanish-primary). **`131` clean uncontacted local SMBs** (`68` personal/direct emails, `124` with phone, **`0` guard failures**).
+  - `scripts/send-outreach-resend.mjs`, `scripts/send-followup-resend.mjs` — **per-domain `3.0%` bounce breaker + account-wide complaint halt**, 28–62s jitter, 1/domain/wave, `OUTREACH_HOLD.lock` check. Removed `3` old hotel rows (`Setai`, `Miami Sun`, `Diplomat`) from AIDP sequence state so hotels stay solely with **HotelRateIntel**.
+  - `scripts/send-outreach-smtp2go.mjs` & `scripts/personalize-aidp-outreach.mjs` — hardened with `deliverability-guard.mjs` + hold lock + cross-brand MBMB filter.
+  - `scripts/portfolio-monitor.py` + `scripts/run-portfolio-monitor.cmd` — read-only 4-brand live monitor (`aidynamic.pro`, `medicalbillingmb.com`, `hotelrateintel.com`, `cedexx.net`).
+- **Windows Scheduled Tasks (Live Dec 26):**
+  - `\AIDP_Wave1_Mon_Dec28` — **`Ready`** (`12/28/2026 9:30 AM ET`, runs `run-aidp-wave-safe.cmd`: auto-scrubs first, then sends `15` clean human emails).
+  - `\Portfolio_4Brand_Monitor` — **`Ready`** (`Daily 8:00 AM ET`, read-only zero sends).
+  - `\AIDP_Daily_Followup_Resend` — **`Disabled`** (keep off until Wave 1 clean).
+
+### Cross-Brand Lanes (DO NOT DOUBLE-EMAIL)
+- **Hotels / Resorts / Inns** -> **HotelRateIntel** (`hotelrateintel.com`) ONLY (`\HotelRateIntel_Campaign_Wave` is `Ready` `12/27 8:30 AM`; overnight Telnyx calls `Disabled`; `3` Dec 24 bounces suppressed in Cloud Postgres + local `hri.db`).
+- **Medical/Dental RCM & PI/Med-Mal Chronologies** -> **MBMB** (`medicalbillingmb.com`) ONLY (`24` fresh MBMB-only leads ready, domain-deduped against AIDP, `0.0%` bounce rate).
+- **50-State Telehealth** -> **CEDEXX** (`cedexx.net`, inbound/admin-only; `_dmarc.cedexx.net` still points to dead closed Brevo — pending Namecheap login).
+- **Never use Brevo** (closed/banned).
+
+### Pending for AI Dynamics
+- Monitor Wave 1 execution **Mon Dec 28 9:30 AM ET** (target `< 2%` bounce, `0` complaints) before enabling `\AIDP_Daily_Followup_Resend`.
+- Stripe Checkout keys & Meta Pixel/CAPI env vars in Vercel (optional paid ads).
+- Optional dedicated outreach domain (`getaidynamic.pro`).

@@ -7,6 +7,12 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  PUBLIC_WEBMAIL_DOMAINS,
+  checkHoldLock,
+  humanDelayMs,
+  inspectOutboundEmail,
+} from './lib/deliverability-guard.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const BATCH_JSON = path.join(ROOT, 'data', 'leads', 'outreach-ready-batch.json')
@@ -68,12 +74,34 @@ async function main() {
     return
   }
 
+  const hold = checkHoldLock(ROOT)
+  if (hold.held) {
+    throw new Error(`OUTREACH_HOLD active (${hold.file}): refusing SMTP2GO send until owner approves.`)
+  }
   if (!SMTP2GO_API_KEY) {
     throw new Error('Missing SMTP2GO_API_KEY in .env.local or environment.')
   }
 
   const results = []
+  const sentDomains = new Set()
   for (const item of queue) {
+    const dom = String(item.email || '').toLowerCase().split('@')[1] || ''
+    if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom) && sentDomains.has(dom)) {
+      results.push({ email: item.email, ok: false, skipped: 'domain_cooldown_same_wave' })
+      continue
+    }
+    const gate = inspectOutboundEmail({
+      toEmail: item.email,
+      subject: item.subject,
+      textBody: item.text_body,
+      isColdStep1: true,
+      hasReplyThread: false,
+      forbiddenBrandStrings: ['ai dynamic pro', 'ai dynamic.pro', '22+ production', '22 production'],
+    })
+    if (!gate.ok) {
+      results.push({ email: item.email, ok: false, skipped: `deliverability_guard:${gate.issues.join(';')}` })
+      continue
+    }
     const res = await fetch('https://api.smtp2go.com/v3/email/send', {
       method: 'POST',
       headers: {
@@ -96,9 +124,12 @@ async function main() {
     const data = await res.json().catch(() => ({}))
     const ok = res.ok && (data?.data?.succeeded || 0) > 0
     results.push({ email: item.email, ok, status: res.status, requestId: data?.request_id || null, data: data?.data || data })
-    if (ok) alreadySent.add(item.email.toLowerCase())
-    // Gentle 1.5s spacing for deliverability
-    await new Promise((r) => setTimeout(r, 1500))
+    if (ok) {
+      alreadySent.add(item.email.toLowerCase())
+      if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom)) sentDomains.add(dom)
+    }
+    // Random human pacing (28-62s) instead of robotic 1.5s burst
+    await new Promise((r) => setTimeout(r, humanDelayMs(28, 62)))
   }
 
   fs.writeFileSync(

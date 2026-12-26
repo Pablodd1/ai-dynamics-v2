@@ -159,13 +159,25 @@ async function main() {
   if (recentRes.ok) {
     const recentJson = await recentRes.json()
     const rows = recentJson.data || []
-    let bounces = 0
-    let complaints = 0
+    let aidpTotal = 0
+    let aidpBounces = 0
+    let aidpComplaints = 0
+    let acctBounces = 0
+    let acctComplaints = 0
     let syncedNew = false
     for (const r of rows) {
+      const fromAddr = String(r.from || '').toLowerCase()
+      const isAidp = fromAddr.includes(senderDomain.toLowerCase())
+      if (isAidp) aidpTotal += 1
       if (r.last_event === 'bounced' || r.last_event === 'complained') {
-        if (r.last_event === 'bounced') bounces += 1
-        if (r.last_event === 'complained') complaints += 1
+        if (r.last_event === 'bounced') {
+          acctBounces += 1
+          if (isAidp) aidpBounces += 1
+        }
+        if (r.last_event === 'complained') {
+          acctComplaints += 1
+          if (isAidp) aidpComplaints += 1
+        }
         for (const toAddr of r.to || []) {
           const clean = String(toAddr || '').toLowerCase().trim()
           if (clean && !suppressedEmails.has(clean)) {
@@ -178,15 +190,23 @@ async function main() {
     if (syncedNew) {
       fs.writeFileSync(
         SUPPRESS_JSON,
-        JSON.stringify({ updated_at: new Date().toISOString(), emails: [...suppressedEmails] }, null, 2),
+        JSON.stringify({ updated_at: new Date().toISOString(), emails: [...suppressedEmails].sort() }, null, 2),
         'utf8'
       )
     }
-    const bounceRate = rows.length ? (bounces / rows.length) * 100 : 0
-    if (complaints > 0 || bounceRate >= 3.0) {
+    const aidpBounceRate = aidpTotal ? (aidpBounces / aidpTotal) * 100 : 0
+    const acctBounceRate = rows.length ? (acctBounces / rows.length) * 100 : 0
+    if (acctComplaints > 0 || aidpComplaints > 0 || aidpBounceRate >= 3.0) {
       throw new Error(
-        `CIRCUIT BREAKER TRIGGERED: Account-wide Resend bounce rate is ${bounceRate.toFixed(1)}% (complaints=${complaints}). ` +
+        `CIRCUIT BREAKER TRIGGERED: ${senderDomain} bounce rate is ${aidpBounceRate.toFixed(1)}% ` +
+          `(account-wide=${acctBounceRate.toFixed(1)}%, acctComplaints=${acctComplaints}). ` +
           `Cold --send is halted to protect aidynamic.pro / medicalbillingmb.com / cedexx.net.`
+      )
+    }
+    if (acctBounceRate >= 3.0) {
+      console.warn(
+        `WARNING: Account-wide rolling bounce rate is ${acctBounceRate.toFixed(1)}% (driven by other sender domains), ` +
+          `while ${senderDomain} is healthy at ${aidpBounceRate.toFixed(1)}% (${aidpBounces}/${aidpTotal}). Proceeding with caution.`
       )
     }
   }

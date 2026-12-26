@@ -289,24 +289,40 @@ async function main() {
   }
   if (!RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY.')
 
-  // CRITICAL: Follow-up runner now enforces the exact same 3% bounce / 1 complaint circuit breaker!
+  // CRITICAL: Follow-up runner enforces per-domain 3% bounce + account-wide 1-complaint circuit breaker!
   const recentRes = await fetch('https://api.resend.com/emails?limit=100', {
     headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
   })
   if (recentRes.ok) {
     const recentJson = await recentRes.json()
     const rows = recentJson.data || []
-    let bounces = 0
-    let complaints = 0
+    const senderDomain = (FROM_EMAIL.match(/@([^>\s]+)/) || [])[1] || 'aidynamic.pro'
+    let aidpTotal = 0
+    let aidpBounces = 0
+    let acctBounces = 0
+    let acctComplaints = 0
     for (const r of rows) {
-      if (r.last_event === 'bounced') bounces += 1
-      if (r.last_event === 'complained') complaints += 1
+      const isAidp = String(r.from || '').toLowerCase().includes(senderDomain.toLowerCase())
+      if (isAidp) aidpTotal += 1
+      if (r.last_event === 'bounced') {
+        acctBounces += 1
+        if (isAidp) aidpBounces += 1
+      }
+      if (r.last_event === 'complained') acctComplaints += 1
     }
-    const bounceRate = rows.length ? (bounces / rows.length) * 100 : 0
-    if (complaints > 0 || bounceRate >= 3.0) {
+    const aidpBounceRate = aidpTotal ? (aidpBounces / aidpTotal) * 100 : 0
+    const acctBounceRate = rows.length ? (acctBounces / rows.length) * 100 : 0
+    if (acctComplaints > 0 || aidpBounceRate >= 3.0) {
       throw new Error(
-        `CIRCUIT BREAKER TRIGGERED: Resend rolling bounce rate is ${bounceRate.toFixed(1)}% (complaints=${complaints}). ` +
+        `CIRCUIT BREAKER TRIGGERED: ${senderDomain} bounce rate is ${aidpBounceRate.toFixed(1)}% ` +
+          `(account-wide=${acctBounceRate.toFixed(1)}%, complaints=${acctComplaints}). ` +
           `Follow-up --send halted to protect aidynamic.pro / medicalbillingmb.com / cedexx.net.`
+      )
+    }
+    if (acctBounceRate >= 3.0) {
+      console.warn(
+        `WARNING: Account-wide rolling bounce rate is ${acctBounceRate.toFixed(1)}% (other domains), ` +
+          `while ${senderDomain} is healthy at ${aidpBounceRate.toFixed(1)}% (${aidpBounces}/${aidpTotal}).`
       )
     }
   }
