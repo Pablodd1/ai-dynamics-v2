@@ -21,6 +21,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/racepath3d", "destination": "/racepath3d/index.html" },
     { "source": "/", "destination": "/index.html" },
     { "source": "/hero-lab", "destination": "/_seo/hero-lab.html" },
     { "source": "/latam", "destination": "/_seo/latam.html" },
