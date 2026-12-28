@@ -586,7 +586,7 @@ const courses=[
   },
   "duration": 34,
   "ig": "https://www.instagram.com/reel/Dhd_BZdu56J/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/d-NAf1qf_8w"
  },
  {
   "slug": "mlk10",
@@ -610,7 +610,7 @@ const courses=[
   },
   "duration": 38,
   "ig": "https://www.instagram.com/reel/Dhd_H8OpsjU/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/lWnzMmWu5O4"
  },
  {
   "slug": "go-sprint",
@@ -710,7 +710,7 @@ const courses=[
   },
   "duration": 46,
   "ig": "https://www.instagram.com/reel/Dhd_OHIOEYQ/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/keRRo7Ffkzc"
  },
  {
   "slug": "quarter",
@@ -885,7 +885,7 @@ const courses=[
   },
   "duration": 44,
   "ig": "https://www.instagram.com/reel/Dhd_U9ABi1i/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/5pLKEUmINAk"
  },
  {
   "slug": "ftintl",
@@ -910,6 +910,6 @@ const courses=[
   },
   "duration": 44,
   "ig": "https://www.instagram.com/reel/Dhd_bDvNupy/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/23fTDxZISLo"
  }
 ]
