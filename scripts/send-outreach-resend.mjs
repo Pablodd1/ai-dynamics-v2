@@ -255,6 +255,12 @@ async function main() {
     if (ok) {
       alreadySent.add(item.email.toLowerCase())
       if (dom && !PUBLIC_WEBMAIL_DOMAINS.has(dom)) sentDomains.add(dom)
+      // Persist immediately after each accepted send so an interrupted run never double-sends
+      fs.writeFileSync(
+        SENT_LOG,
+        JSON.stringify({ updatedAt: new Date().toISOString(), sent: [...alreadySent].map((email) => ({ email })), lastRun: results }, null, 2),
+        'utf8'
+      )
     }
     // Random human pacing (28-62s) instead of robotic 1.2s burst
     await new Promise((r) => setTimeout(r, humanDelayMs(28, 62)))
