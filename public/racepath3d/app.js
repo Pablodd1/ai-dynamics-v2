@@ -1,3 +1,56 @@
+// Only courses with a measured, frame-indexed profile expose seeking.
+let profileStore
+function showElevation(course) {
+ const box=$('route-height')
+ box.hidden=true
+ if(!course.elevation)return
+ profileStore??=fetch('/racepath3d/miami-elevation.json').then(r=>{
+  if(!r.ok)throw new Error('Profile unavailable')
+  return r.json()
+ })
+ profileStore.then(data=>{
+  if(active!==course||!data[course.slug])return
+  const {z,length,metersAtFrame}=data[course.slug]
+  const range=$('height-seek'),readout=$('height-value'),jump=$('height-jump')
+  const canvas=$('height-chart')
+  $('height-title').textContent=tr('Estimated elevation','Elevación estimada')
+  $('height-instructions').textContent=tr('Drag the marker to choose where to start. Heights come from 2021 LiDAR.','Mueve el punto para elegir dónde empezar. Alturas estimadas con LiDAR de 2021.')
+  const at=i=>i===z.length-1?length:20*i
+  let frame=0
+  function refresh(){
+   const pct=Number(range.value)/100,d=pct*length
+   let lo=0,hi=metersAtFrame.length-1
+   while(lo<hi){const m=(lo+hi)>>1;if(metersAtFrame[m]<d)lo=m+1;else hi=m}
+   frame=lo
+   const a=Math.max(0,Math.min(z.length-2,Math.floor(d/20)))
+   const height=z[a]+(z[a+1]-z[a])*(d-at(a))/(at(a+1)-at(a))
+   const seconds=Math.floor(frame/24),stamp=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+   readout.textContent=Math.round(100*pct)+'%  ·  '+Math.round(height*3.28084)+' ft / '+height.toFixed(1).replace('.',es?',':'.')+' m'
+   range.setAttribute('aria-valuetext',readout.textContent)
+   jump.textContent=tr('▶ Watch from ','▶ Ver desde ')+stamp
+   const width=Math.max(1,canvas.clientWidth),h=84
+   canvas.width=width*2;canvas.height=h*2
+   const ctx=canvas.getContext('2d');ctx.scale(2,2)
+   const x=d=>10+(width-20)*d/length,y=m=>76-2.85*m
+   ctx.beginPath();ctx.moveTo(10,77)
+   z.forEach((v,i)=>ctx.lineTo(x(at(i)),y(v)))
+   ctx.lineTo(width-10,77);ctx.closePath()
+   ctx.fillStyle='#d2c5f0';ctx.fill()
+   ctx.save();ctx.clip();ctx.fillStyle='#7652ad';ctx.fillRect(0,0,x(d),84);ctx.restore()
+   ctx.strokeStyle='#372757';ctx.lineWidth=1.5;ctx.stroke()
+   ctx.beginPath();ctx.moveTo(x(d),4);ctx.lineTo(x(d),80);ctx.stroke()
+   ctx.beginPath();ctx.arc(x(d),y(height),6,0,2*Math.PI);ctx.fillStyle='#ff6439';ctx.fill()
+   ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke()
+  }
+  range.value='0';range.oninput=refresh;jump.onclick=()=>play(frame/24)
+  box.hidden=false;refresh()
+  if(!box.observed&&window.ResizeObserver){
+   box.observed=new ResizeObserver(()=>{if(!box.hidden)range.oninput()})
+   box.observed.observe(box)
+  }
+ }).catch(()=>{if(active===course)box.hidden=true})
+}
+
 const $=id=>document.getElementById(id),vid=$('film').querySelector('video'),base='https://www.aidynamic.pro/racepath3d',label=x=>x.event+' · '+T(x.race)
 let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='trimiami'),filter='All',selected,cache={}
 const get=k=>{try{return JSON.parse(localStorage.getItem('jmm:'+k))||[]}catch{return cache[k]||[]}}
@@ -147,7 +200,7 @@ function weather(x){
 
 function show(x){
  weather(x)
- active=x;$('meta').textContent=T(x.sport)+' / '+x.org+' / '+(x.year||2027)
+ active=x;showElevation(x);$('meta').textContent=T(x.sport)+' / '+x.org+' / '+(x.year||2027)
  $('title').innerHTML=x.event+'<span>'+T(x.race)+'</span>';$('venue').textContent=dateText(x)+(x.year?' · ':tr(', 2027 · ',' de 2027 · '))+x.city
  let keys=x.air?['Distance','Format','Event start']:x.sport==='Running'?['Distance','Format',x.slug==='keyhalf'?'Surface':x.landmarks?'Finish':x.year?'Venue':'Start']:x.sport==='Triathlon'?['Swim','Bike','Run']:['Run 1','Bike','Run 2']
  $('stats').innerHTML=x.stats.map((v,i)=>'<div><small>'+T(keys[i])+'</small><b>'+T(v).replace(' miles',' mi')+'</b></div>').join('')
@@ -176,7 +229,7 @@ function show(x){
  }
  $('cover').src='/racepath3d/'+x.slug+(x.landmarks?'.jpg':'-tile.webp')
  $('photo').classList.toggle('portrait-course',!!x.landmarks)
- $('filmNote').textContent=x.landmarks?tr('Independent 2026 preview · GPX unverified · English and Spanish captions','Recreación de 2026 · Sin GPX verificado · Subtítulos en español e inglés'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
+ $('filmNote').textContent=x.landmarks?tr('2026 · Estimated elevation from 2021 LiDAR · GPX unverified · EN / ES','2026 · Elevación estimada con LiDAR de 2021 · Sin GPX verificado · EN / ES'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
  vid.pause();vid.replaceChildren()
  if(x.landmarks){
   for(const lang of ['en','es']){
