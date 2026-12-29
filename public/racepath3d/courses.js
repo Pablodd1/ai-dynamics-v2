@@ -1,4 +1,63 @@
 const courses=[
+  {
+  "slug": "miami26",
+  "event": "Miami",
+  "race": "Marathon",
+  "org": "Life Time",
+  "year": 2026,
+  "date": "Jan 25, 2026",
+  "city": "Miami & Miami Beach",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 115,
+  "stats": [
+   "26.2 mi",
+   "Road",
+   "Bayfront Park"
+  ],
+  "source": "https://www.themiamimarathon.com/wp-content/uploads/2026/01/2026-MM-Traffic-Advisory-1.pdf#page=2",
+  "official": "https://www.themiamimarathon.com/marathon-course/",
+  "chapters": {
+   "Ocean Dr": 23,
+   "Split": 58,
+   "Vizcaya": 78,
+   "Finish": 110
+  },
+  "landmarks": true,
+  "ig": "",
+  "yt": "",
+  "note": "At SE 1st Street, the half turns left. Stay straight over the river for the full. Watch for Vizcaya on the way to Coconut Grove. Independent 2026 reconstruction from the organizer’s directions and map. No verified 2026 GPX.",
+  "noteES": "En SE 1st Street, el medio gira a la izquierda. Para el maratón sigue de frente y cruza el río. Busca Vizcaya camino a Coconut Grove. Recreación independiente con el mapa y las indicaciones del organizador. Sin GPX verificado de 2026."
+ },
+ {
+  "slug": "miami13",
+  "event": "Miami",
+  "race": "Half Marathon",
+  "org": "Life Time",
+  "year": 2026,
+  "date": "Jan 25, 2026",
+  "city": "Miami & Miami Beach",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 71,
+  "stats": [
+   "13.1 mi",
+   "Road",
+   "Bayfront Park"
+  ],
+  "source": "https://www.themiamimarathon.com/wp-content/uploads/2026/01/2026-MM-Traffic-Advisory-1.pdf#page=2",
+  "official": "https://www.themiamimarathon.com/half-marathon-course/",
+  "chapters": {
+   "Ocean Dr": 23,
+   "Split": 58,
+   "Finish": 66
+  },
+  "landmarks": true,
+  "ig": "",
+  "yt": "",
+  "note": "The half turns left on SE 1st Street before the bridge. Look for the Colony Hotel on Ocean Drive earlier in the run. Independent 2026 reconstruction from the organizer’s directions and map. No verified 2026 GPX.",
+  "noteES": "El medio maratón gira a la izquierda en SE 1st Street antes del puente. Al pasar por Ocean Drive, busca el Colony Hotel. Recreación independiente con el mapa y las indicaciones del organizador. Sin GPX verificado de 2026."
+ },
  {
   "slug": "coyote10",
   "event": "Nighthawk",

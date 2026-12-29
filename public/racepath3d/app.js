@@ -9,7 +9,7 @@ function dateText(x){
  return day+' de '+({Jan:'enero',Feb:'febrero',Mar:'marzo',Apr:'abril',May:'mayo',Jun:'junio',Jul:'julio',Aug:'agosto',Sep:'septiembre',Oct:'octubre',Nov:'noviembre',Dec:'diciembre'}[month]||month)
 }
 function courseNote(x){
- if(x.air)return es?x.noteES:x.note
+ if(x.air||x.landmarks)return es?x.noteES:x.note
  return es?esNotes[x.slug]+(x.year?' Mapa de 2026. Consulta la guía actualizada.':''):x.note
 }
 function btn(name,fn){let b=document.createElement('button');b.textContent=T(name);b.onclick=fn;return b}
@@ -21,11 +21,11 @@ $('print').onclick=()=>{let d=$('prep'),was=d.open;d.open=true;window.print();d.
 async function copy(txt,id){try{await navigator.clipboard.writeText(txt);$(id).textContent=T('Copied. Nothing was sent.')}catch{prompt(T('Copy this text'),txt)}}
 $('share').onclick=()=>copy(localized(base)+'#'+active.slug,'status')
 $('save').onclick=()=>{let set=new Set(get('saved'));if(set.has(active.slug))set.delete(active.slug);else set.add(active.slug);put('saved',[...set]);render()}
-const match=x=>filter==='All'||filter===x.sport||filter==='Saved'&&get('saved').includes(x.slug)||filter==='3D'&&!!x.air||(['Run','Swim','Bike'].includes(filter)&&x.segment?x.segment===filter:filter==='Swim'&&x.sport==='Triathlon'||filter==='Bike'&&x.sport!=='Running'||filter==='Run')
+const match=x=>filter==='All'||filter===x.sport||filter==='Saved'&&get('saved').includes(x.slug)||filter==='3D'&&!!(x.air||x.landmarks)||(['Run','Swim','Bike'].includes(filter)&&x.segment?x.segment===filter:filter==='Swim'&&x.sport==='Triathlon'||filter==='Bike'&&x.sport!=='Running'||filter==='Run')
 function render(){
  $('save').textContent=get('saved').includes(active.slug)?T('★ Saved'):T('☆ Save')
  let q=$('search').value.trim().toLowerCase().split(/\s+/)
- let list=courses.filter(x=>match(x)&&(!$('org').value||x.org===$('org').value)&&q.every(k=>[label(x),x.race,x.org,x.city,T(x.sport),x.sport,dateText(x),...x.stats].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(k.normalize('NFD').replace(/[\u0300-\u036f]/g,''))))
+ let list=courses.filter(x=>match(x)&&(!$('org').value||x.org===$('org').value)&&q.every(k=>[label(x),x.race,x.org,x.city,x.landmarks?T(x.race):'',T(x.sport),x.sport,dateText(x),...x.stats].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(k.normalize('NFD').replace(/[\u0300-\u036f]/g,''))))
  $('count').textContent=list.length+tr(' of ',' de ')+courses.length
  $('filters').replaceChildren(...['All','3D','Swim','Bike','Run','Running','Triathlon','Duathlon','Saved'].map(f=>{let b=btn(f==='Running'?'Running only':f,()=>{filter=f;render()});b.setAttribute('aria-pressed',f===filter);return b}))
  const leg=['Swim','Bike','Run'].includes(filter)
@@ -149,16 +149,44 @@ function show(x){
  weather(x)
  active=x;$('meta').textContent=T(x.sport)+' / '+x.org+' / '+(x.year||2027)
  $('title').innerHTML=x.event+'<span>'+T(x.race)+'</span>';$('venue').textContent=dateText(x)+(x.year?' · ':tr(', 2027 · ',' de 2027 · '))+x.city
- let keys=x.air?['Distance','Format','Event start']:x.sport==='Running'?['Distance','Format',x.slug==='keyhalf'?'Surface':x.year?'Venue':'Start']:x.sport==='Triathlon'?['Swim','Bike','Run']:['Run 1','Bike','Run 2']
+ let keys=x.air?['Distance','Format','Event start']:x.sport==='Running'?['Distance','Format',x.slug==='keyhalf'?'Surface':x.landmarks?'Finish':x.year?'Venue':'Start']:x.sport==='Triathlon'?['Swim','Bike','Run']:['Run 1','Bike','Run 2']
  $('stats').innerHTML=x.stats.map((v,i)=>'<div><small>'+T(keys[i])+'</small><b>'+T(v).replace(' miles',' mi')+'</b></div>').join('')
  $('note').textContent=courseNote(x);$('cover').src=base+'/'+x.slug+'-tile.webp';$('cover').alt=tr('Aerial route illustration for ','Vista aérea de ')+label(x);$('map').href=x.source
  $('printout').textContent=tr('Organizer map · ','Mapa oficial · ')+x.source+tr(' — Course film · ',' — Video · ')+localized(base)+'#'+x.slug
  $('watch').textContent=tr('▶ Watch ','▶ Ver ')+x.duration+'s';$('channels').innerHTML=(x.ig?'<a target=_blank rel=noopener href="'+x.ig+'">Instagram ↗</a>':'')+(x.yt?'<a target=_blank rel=noopener href="'+x.yt+'">YouTube ↗</a>':'')
  const featured=x.slug==='trimiami'
  $('example').hidden=!featured
- $('filmNote').textContent=x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
- vid.pause();vid.src='/racepath3d/'+(featured?'olympic-'+document.documentElement.lang:x.slug)+'.mp4';vid.setAttribute('aria-label',label(x));vid.load()
- for(let id of ['chapters','jump'])$(id).replaceChildren(...Object.entries(x.chapters).map(([name,t])=>{let b=btn(name,()=>play(t));if(id==='chapters')b.innerHTML+='<span>0:'+String(t).padStart(2,'0')+'</span>';return b}))
+ const box=$('landmarks')
+ box.hidden=!x.landmarks
+ box.replaceChildren()
+ if(x.landmarks){
+  const info=document.createElement('small')
+  info.textContent=tr('MIA airport · 74°F at 5:53 AM on race morning','Aeropuerto MIA · 23 °C a las 5:53 a. m. el día de la carrera')
+  box.append(info)
+  const sources=document.createElement('a')
+  sources.href='/racepath3d/miami-credits.html?lang='+(es?'es':'en')
+  sources.textContent=tr('Route sources & photo credits ↗','Fuentes y créditos de las fotos ↗')
+  box.append(sources)
+  $('official').href=x.official
+  $('official').hidden=false
+  for(const [name,key] of [['Facebook','fb'],['TikTok','tt']]){
+   if(!x[key])continue
+   const l=document.createElement('a');l.textContent=name+' ↗';l.target='_blank';l.rel='noopener';l.href=x[key];$('channels').append(l)
+  }
+ }
+ $('cover').src='/racepath3d/'+x.slug+(x.landmarks?'.jpg':'-tile.webp')
+ $('photo').classList.toggle('portrait-course',!!x.landmarks)
+ $('filmNote').textContent=x.landmarks?tr('Independent 2026 preview · GPX unverified · English and Spanish captions','Recreación de 2026 · Sin GPX verificado · Subtítulos en español e inglés'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
+ vid.pause();vid.replaceChildren()
+ if(x.landmarks){
+  for(const lang of ['en','es']){
+   const cc=document.createElement('track')
+   cc.kind='subtitles';cc.srclang=lang;cc.label=lang==='es'?'Español':'English'
+   cc.default=es&&lang==='es';cc.src='/racepath3d/'+x.slug+'.'+lang+'.vtt';vid.append(cc)
+  }
+ }
+ vid.src='/racepath3d/'+(featured?'olympic-'+document.documentElement.lang:x.slug)+'.mp4';vid.setAttribute('aria-label',label(x));vid.load()
+ for(let id of ['chapters','jump'])$(id).replaceChildren(...Object.entries(x.chapters).map(([name,t])=>{let b=btn(name,()=>play(t));if(id==='chapters')b.innerHTML+='<span>'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'</span>';return b}))
  $('status').textContent='';$('target').textContent=label(x);$('focus').textContent=(es?(x.noteES||esNotes[x.slug]).split('. ')[0]+'.':cue[x.slug]||x.note.split('. ')[0]+'.')+tr(' Choose your level of support. Ask me about availability.',' Elige tu nivel de apoyo y consulta la disponibilidad.')
  let multi=x.sport!=='Running',short=x.slug==='responders'||x.slug.startsWith('mlk')
  let tiers=[['Race week review','$29','A coach-led group walkthrough with a printable equipment checklist and time for course questions.']]

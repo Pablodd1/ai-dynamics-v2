@@ -131,3 +131,13 @@
 #stereoGuide p{margin:10px 0;font-size:16px}
 #stereoGuide details{margin:0;padding:8px 0 0}
 #official[hidden]{display:none}
+
+#landmarks:not([hidden]){display:flex;flex-direction:column;align-items:start;gap:.4rem;margin:16px 0}
+#landmarks small{letter-spacing:.025em}
+#miami-links{margin-bottom:12px;gap:22px}
+#photo.portrait-course{background:#071b24}
+#photo.portrait-course #cover{object-fit:contain}
+#photo.portrait-course #play{left:19%;top:44%}
+#photo.portrait-course #chapters{bottom:8px}
+#photo.portrait-course #chapters button{background:#172e3cfa}
+#film video::cue{font-size:14px;white-space:pre-line}

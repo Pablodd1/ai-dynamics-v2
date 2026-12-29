@@ -1,4 +1,9 @@
 const spanish={
+ "Jan 25, 2026":"25 de enero de 2026",
+ "Miami & Miami Beach":"Miami y Miami Beach",
+ "Marathon":"Maratón",
+ "Split":"Desvío",
+ "Road":"Asfalto",
  "Jas Miami Method · Florida course notes": "Jas Miami Method · Recorridos de Florida",
  "Find a race": "Buscar carrera",
  "Training": "Entrenamiento",
