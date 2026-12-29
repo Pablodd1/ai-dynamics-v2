@@ -235,10 +235,10 @@ const spanish={
  "Check your organizer’s latest map for the exact buoy layout and swim exit.": "Consulta el mapa actualizado para ubicar las boyas y la salida del agua."
 }
 Object.assign(spanish,{
- "50% off": "50% de descuento",
+ "Rates": "Tarifas",
  "All director and timing packages": "Todos los paquetes de organización y cronometraje",
  "Includes custom 3D production, race footage editing and sponsor options. Prices in USD. Glasses and equipment are separate.": "Incluye producción 3D a medida, edición de videos de la carrera y opciones de patrocinio. Precios en USD. Las gafas y los equipos se compran aparte.",
- "See discounted rates ↓": "Ver precios con descuento ↓",
+ "See rates ↓": "Ver precios ↓",
  "Show the turn while you hand out chips.": "Muestra el giro al entregar los chips.",
  "Play the route on a regular TV. Mark the split, the timing mats and the spot where athletes start another lap. We can add a spoken briefing and sound from your event.": "Reproduce el recorrido en un televisor normal. Señala el desvío, las alfombras de cronometraje y el inicio de la siguiente vuelta. Podemos añadir narración y sonido de tu evento.",
  "Switch on red/cyan mode. Wear red over your left eye and cyan over your right. The sample uses illustrative buoys and simulated water sounds.": "Activa el modo rojo/cian. Coloca el filtro rojo sobre el ojo izquierdo y el cian sobre el derecho. Las boyas son ilustrativas y el sonido del agua es simulado.",
@@ -259,7 +259,7 @@ Object.assign(spanish,{
  "My event": "Mi evento",
  "3D course flyover": "Vuelo en 3D del recorrido",
  "Race footage edit": "Edición del video de la carrera",
- "50% off · Custom quote": "50% de descuento · Cotización personalizada"
+ "Custom quote": "Cotización personalizada"
 })
 Object.assign(spanish,{
  "Aug 23, 2026": "23 de agosto de 2026",
