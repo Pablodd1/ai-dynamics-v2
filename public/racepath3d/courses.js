@@ -408,7 +408,7 @@ const courses=[
   "duration": 52,
   "note": "The first miles take you east through the park. When you come back from the far loop, the western trails are still ahead. Which turn would you want marked twice? Based on the 2026 map. Check the current athlete guide for changes.",
   "ig": "https://www.instagram.com/racepreview/reel/Dhfzp_BRPYD/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/AVgxpMU5Z1E"
  },
  {
   "slug": "ss10",
@@ -434,7 +434,7 @@ const courses=[
   "duration": 44,
   "note": "The long diagonal through the woods looks different on the way back. Watch how the southern loop connects to the smaller western one. Based on the 2026 map. Check the current athlete guide for changes.",
   "ig": "https://www.instagram.com/racepreview/reel/DhfzvzwOM37/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/yI0OPWKw0wo"
  },
  {
   "slug": "ss5",
@@ -460,7 +460,7 @@ const courses=[
   "duration": 36,
   "note": "The river is close at the start. Then the route swings south into the trees. Look for the diagonal across the woods that brings you back north. Based on the 2026 map. Check the current athlete guide for changes.",
   "ig": "https://www.instagram.com/racepreview/reel/Dhfzw7xPBhq/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/cxl0D_6F2EU"
  },
  {
   "slug": "lmhalf",
@@ -486,7 +486,7 @@ const courses=[
   "duration": 52,
   "note": "When you see Waterfront Park again, keep going. The half starts east, passes the start and takes you west for a second turnaround. Based on the 2026 map. Check the current athlete guide for changes.",
   "ig": "https://www.instagram.com/racepreview/reel/Dhfzy0uPeVS/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/t5PKgNOKyGo"
  },
  {
   "slug": "lm10",
@@ -512,7 +512,7 @@ const courses=[
   "duration": 44,
   "note": "Running with a friend doing the 5K? You split on the west side of the lake. The 10K keeps going past the bend before turning back. Based on the 2026 map. Check the current athlete guide for changes.",
   "ig": "https://www.instagram.com/racepreview/reel/Dhfz1HgNkO6/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/8rqbR73Xaqc"
  },
  {
   "slug": "lm5",
