@@ -254,6 +254,7 @@ function route(){
  let id=location.hash.slice(1),x=courses.find(v=>v.slug===id)
  $('directors').hidden=id!=='directors';$('athlete').hidden=id==='directors'
  if(x||!vid.getAttribute('src'))show(x||active)
+ if(x)window.dispatchEvent(new Event('racepreview:course'))
  if(id==='sample')$('sample').open=true
  if(id==='florida6'){filter='3D';$('org').value='';$('search').value='';render();$('library').scrollIntoView();return}
  if(id==='sommer'){filter='Running';$('org').value='Sommer Sports';$('search').value='';render();$('library').scrollIntoView();return}

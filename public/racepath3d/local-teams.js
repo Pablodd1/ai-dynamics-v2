@@ -39,7 +39,7 @@
   local.append(brief);local.hidden=false
  }
  showCredits()
- window.addEventListener('hashchange',showCredits)
+ window.addEventListener('racepreview:course',showCredits)
  const demo=document.createElement('article')
  demo.className='local-demo'
  demo.innerHTML=`<video playsinline controls preload="none" poster="/racepath3d/tropical5-tile.webp" aria-label="${t('Tropical 5K course example','Ejemplo del recorrido Tropical 5K')}" src="/racepath3d/tropical5.mp4">

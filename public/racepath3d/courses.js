@@ -25,8 +25,10 @@ const courses=[
  },
  "landmarks": true,
  "elevation": true,
- "ig": "",
- "yt": "",
+ "ig": "https://www.instagram.com/reel/DhlhoAPBIhn/",
+ "yt": "https://youtube.com/shorts/iYQmuQWcZec",
+ "fb": "https://www.facebook.com/reel/2658908444608927/",
+ "tt": "https://www.tiktok.com/@jasmel.acosta3/video/7725198370255490335",
  "note": "Start on Watson Island at 7:30 AM. Cross the bay, turn right on Alton Road and follow the marina toward South Pointe Drive. Independent reconstruction from the 2027 traffic advisory. No verified GPX. Check the final guide for exact start and finish lines.",
  "noteES": "Salida a las 7:30 a. m. en Watson Island. Cruza la bahía, gira a la derecha en Alton Road y sigue la marina hacia South Pointe Drive. Recreación independiente basada en el aviso de tránsito de 2027. Sin GPX verificado. Consulta la guía final para ubicar la salida y la meta."
 },
