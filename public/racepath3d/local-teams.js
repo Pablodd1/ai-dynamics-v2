@@ -2,8 +2,8 @@
 // Each slug belongs to a specific edition. Do not carry suppliers into later years.
 (()=>{
  const t=tr
- const integrity=['keyhalf','sprint','intermediate','trimiami','lasolas','half','quarter']
- const game=['treasure26','singer13','mlk5','mlk10','go-sprint','go-duathlon','go-olympic']
+ const integrity=['higgs5','keyhalf','sprint','intermediate','trimiami','lasolas','half','quarter']
+ const game=['treasure13','singer10','treasure26','singer13','mlk5','mlk10','go-sprint','go-duathlon','go-olympic']
  const local=document.createElement('aside')
  local.className='local-credit'
  $('channels').parentElement.after(local)

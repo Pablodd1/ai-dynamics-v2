@@ -1,6 +1,121 @@
 const courses=[
 
  {
+  "slug": "treasure13",
+  "event": "Treasure Coast",
+  "race": "Half Marathon",
+  "org": "Game On!",
+  "year": 2027,
+  "date": "Mar 7, 2027",
+  "city": "Stuart",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 40,
+  "stats": [
+   "13.1 mi",
+   "Road",
+   "Memorial Park"
+  ],
+  "source": "https://runsignup.com/Race/MarathonoftheTreasureCoast/Page/Course-Maps",
+  "official": "https://runsignup.com/Race/MarathonoftheTreasureCoast",
+  "chapters": {
+   "Start": 3,
+   "Evans Crary": 14,
+   "High Point": 20,
+   "Stuart": 29,
+   "Finish": 37
+  },
+  "landmarks": true,
+  "elevation": true,
+  "ig": "",
+  "yt": "",
+  "survey": 2018,
+  "obsTime": "5:55 AM",
+  "weatherLabel": [
+   "SUA · 73°F · Mar 7, 2026",
+   "SUA · 23 °C · 7 mar 2026"
+  ],
+  "note": "6:15 AM from Memorial Park. The half returns across Evans Crary Bridge after Sewall’s Point. Independent study. Approximate route and elevation. GPX unverified. Check the final guide.",
+  "noteES": "Salida a las 6:15 en Memorial Park. La media vuelve por el puente Evans Crary tras rodear Sewall’s Point. Estudio independiente. Recorrido y elevación aproximados. Sin GPX verificado. Consulta la guía final."
+ },
+ {
+  "slug": "singer10",
+  "event": "Run Singer Island",
+  "race": "10K",
+  "org": "Game On!",
+  "year": 2027,
+  "date": "Mar 27, 2027",
+  "city": "Riviera Beach",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 40,
+  "stats": [
+   "10 km",
+   "Road",
+   "Ocean Walk"
+  ],
+  "source": "https://runsignup.com/Race/GameOnRunSingerIsland/Page/Course-Maps",
+  "official": "https://runsignup.com/Race/GameOnRunSingerIsland",
+  "chapters": {
+   "Start": 3,
+   "Blue Heron": 13,
+   "Wilma Circle": 22,
+   "Lake Drive": 29,
+   "Finish": 37
+  },
+  "landmarks": true,
+  "elevation": true,
+  "ig": "",
+  "yt": "",
+  "survey": 2019,
+  "obsTime": "6:57 AM",
+  "weatherLabel": [
+   "F45 · 61°F · Mar 27, 2026",
+   "F45 · 16 °C · 27 mar 2026"
+  ],
+  "note": "6:30 AM from Ocean Walk. The northern turnaround is illustrative. Follow the 10K signs. Independent study. Approximate route and elevation. GPX unverified. Check the final guide.",
+  "noteES": "Salida a las 6:30 en Ocean Walk. El retorno al norte es aproximado. Sigue las señales de los 10 km. Estudio independiente. Recorrido y elevación aproximados. Sin GPX verificado. Consulta la guía final."
+ },
+ {
+  "slug": "higgs5",
+  "event": "Southernmost",
+  "race": "5K",
+  "org": "Integrity Multisport",
+  "year": 2027,
+  "date": "Oct 10, 2027",
+  "city": "Key West",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 40,
+  "stats": [
+   "5 km",
+   "Road",
+   "Higgs Beach"
+  ],
+  "source": "https://runconchrepublic.com/race-course/",
+  "official": "https://runconchrepublic.com/",
+  "chapters": {
+   "Start": 3,
+   "Smathers Beach": 13,
+   "Edward Knight Pier": 27,
+   "Finish": 37
+  },
+  "landmarks": true,
+  "elevation": true,
+  "ig": "",
+  "yt": "",
+  "survey": 2019,
+  "obsTime": "7:53 AM",
+  "weatherLabel": [
+   "EYW · 84°F · Oct 10, 2026",
+   "EYW · 29 °C · 10 oct 2026"
+  ],
+  "note": "7:30 AM from Higgs Beach. The final stretch includes the pier. Pier elevation is interpolated. Independent study. Approximate route and elevation. GPX unverified. Check the final guide.",
+  "noteES": "Salida a las 7:30 en Higgs Beach. El tramo final incluye el muelle. Su altura es interpolada. Estudio independiente. Recorrido y elevación aproximados. Sin GPX verificado. Consulta la guía final."
+ }
+,
+
+ {
   "slug": "treasure26",
   "event": "Treasure Coast",
   "race": "Marathon",
