@@ -25,8 +25,8 @@ const courses=[
   },
   "landmarks": true,
   "elevation": true,
-  "ig": "https://www.instagram.com/reel/DhjSDZiRFGv/",
-  "yt": "https://youtube.com/shorts/-tU4NI7TohU",
+  "ig": "https://www.instagram.com/reel/DhkUzsIhqnA/",
+  "yt": "https://youtube.com/shorts/JHc3TqiS0vg",
   "note": "At SE 1st Street, the half turns left. Stay straight over the river for the full. Watch for Vizcaya on the way to Coconut Grove. Independent 2026 reconstruction from the organizer’s directions and map. No verified 2026 GPX.",
   "noteES": "En SE 1st Street, el medio gira a la izquierda. Para el maratón sigue de frente y cruza el río. Busca Vizcaya camino a Coconut Grove. Recreación independiente con el mapa y las indicaciones del organizador. Sin GPX verificado de 2026."
  },
@@ -55,8 +55,8 @@ const courses=[
   },
   "landmarks": true,
   "elevation": true,
-  "ig": "https://www.instagram.com/reel/DhjSR4CtMMp/",
-  "yt": "https://youtube.com/shorts/oiXlgMfzOfY",
+  "ig": "https://www.instagram.com/reel/DhkU0LlBw99/",
+  "yt": "https://youtube.com/shorts/mfa1H5Nir_M",
   "note": "The half turns left on SE 1st Street before the bridge. Look for the Colony Hotel on Ocean Drive earlier in the run. Independent 2026 reconstruction from the organizer’s directions and map. No verified 2026 GPX.",
   "noteES": "El medio maratón gira a la izquierda en SE 1st Street antes del puente. Al pasar por Ocean Drive, busca el Colony Hotel. Recreación independiente con el mapa y las indicaciones del organizador. Sin GPX verificado de 2026."
  },
