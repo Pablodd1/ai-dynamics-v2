@@ -599,7 +599,7 @@ const courses=[
   "duration": 36,
   "note": "The shoreline bends north before you turn around. Watch that corner on the way out so you recognize the last stretch back to Waterfront Park. Based on the 2026 map. Check the current athlete guide for changes.",
   "ig": "https://www.instagram.com/racepreview/reel/Dhfz2akNfJP/",
-  "yt": ""
+  "yt": "https://youtube.com/shorts/xRG4cTj_BUs"
  },
  {
   "slug": "responders",
