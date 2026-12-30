@@ -14,7 +14,7 @@ function showElevation(course) {
   const range=$('height-seek'),readout=$('height-value'),jump=$('height-jump')
   const canvas=$('height-chart')
   $('height-title').textContent=tr('Estimated elevation','Elevación estimada')
-  $('height-instructions').textContent=tr('Drag the marker to choose where to start. Heights come from 2021 LiDAR.','Mueve el punto para elegir dónde empezar. Alturas estimadas con LiDAR de 2021.')
+  $('height-instructions').textContent=tr('Drag the marker to choose where to start. LiDAR survey year · '+(course.survey||2021)+'.','Mueve el punto para elegir dónde empezar. Alturas estimadas con LiDAR de '+(course.survey||2021)+'.')
   const at=i=>i===z.length-1?length:20*i
   let frame=0
   function refresh(){
@@ -52,7 +52,7 @@ function showElevation(course) {
 }
 
 const $=id=>document.getElementById(id),vid=$('film').querySelector('video'),base='https://www.aidynamic.pro/racepath3d',label=x=>x.event+' · '+T(x.race)
-let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='tropical5'),filter='All',selected,cache={}
+let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='treasure26'),filter='All',selected,cache={}
 const get=k=>{try{return JSON.parse(localStorage.getItem('jmm:'+k))||[]}catch{return cache[k]||[]}}
 function put(k,v){cache[k]=v;try{localStorage.setItem('jmm:'+k,JSON.stringify(v))}catch{$('status').textContent=T('Storage unavailable. Changes last for this visit only.')}}
 function dateText(x){
@@ -214,10 +214,10 @@ function show(x){
  box.replaceChildren()
  if(x.landmarks){
   const info=document.createElement('small')
-  info.textContent=x.slug==='tropical5'?tr('Historical weather · MIA airport · 64°F on Jan 30, 2026 at 7:53 AM','Dato histórico · Aeropuerto MIA · 18 °C el 30 de enero de 2026 a las 7:53 a. m.'):tr('MIA airport · 74°F at 5:53 AM on race morning','Aeropuerto MIA · 23 °C a las 5:53 a. m. el día de la carrera')
+  info.textContent=x.weatherLabel?tr('Historical weather · ','Dato histórico · ')+x.weatherLabel[es?1:0]+' · 5:55 AM':x.slug==='tropical5'?tr('Historical weather · MIA airport · 64°F on Jan 30, 2026 at 7:53 AM','Dato histórico · Aeropuerto MIA · 18 °C el 30 de enero de 2026 a las 7:53 a. m.'):tr('MIA airport · 74°F at 5:53 AM on race morning','Aeropuerto MIA · 23 °C a las 5:53 a. m. el día de la carrera')
   box.append(info)
   const sources=document.createElement('a')
-  sources.href='/racepath3d/miami-credits.html?lang='+(es?'es':'en')
+  sources.href=(x.survey?'/racepath3d/spring-credits.html?lang=':'/racepath3d/miami-credits.html?lang=')+(es?'es':'en')
   sources.textContent=tr('Route sources & photo credits ↗','Fuentes y créditos de las fotos ↗')
   box.append(sources)
   $('official').href=x.official
@@ -229,7 +229,7 @@ function show(x){
  }
  $('cover').src='/racepath3d/'+x.slug+(x.landmarks?'.jpg':'-tile.webp')
  $('photo').classList.toggle('portrait-course',!!x.landmarks)
- $('filmNote').textContent=x.landmarks?x.year+tr(' · Estimated elevation from 2021 LiDAR · GPX unverified · EN / ES',' · Elevación estimada con LiDAR de 2021 · Sin GPX verificado · EN / ES'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
+ $('filmNote').textContent=x.landmarks?x.year+tr(' · Estimated elevation from '+(x.survey||2021)+' LiDAR · GPX unverified · EN / ES',' · Elevación estimada con LiDAR de '+(x.survey||2021)+' · Sin GPX verificado · EN / ES'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
  vid.pause();vid.replaceChildren()
  if(x.landmarks){
   for(const lang of ['en','es']){

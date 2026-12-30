@@ -3,7 +3,7 @@
 (()=>{
  const t=tr
  const integrity=['keyhalf','sprint','intermediate','trimiami','lasolas','half','quarter']
- const game=['mlk5','mlk10','go-sprint','go-duathlon','go-olympic']
+ const game=['treasure26','singer13','mlk5','mlk10','go-sprint','go-duathlon','go-olympic']
  const local=document.createElement('aside')
  local.className='local-credit'
  $('channels').parentElement.after(local)

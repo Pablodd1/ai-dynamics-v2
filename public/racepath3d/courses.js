@@ -1,4 +1,80 @@
 const courses=[
+
+ {
+  "slug": "treasure26",
+  "event": "Treasure Coast",
+  "race": "Marathon",
+  "org": "Game On!",
+  "year": 2027,
+  "date": "Mar 7, 2027",
+  "city": "Stuart",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 58,
+  "stats": [
+   "26.2 mi",
+   "Road",
+   "Memorial Park"
+  ],
+  "source": "https://runsignup.com/Race/MarathonoftheTreasureCoast/Page/Course-Maps",
+  "official": "https://runsignup.com/Race/Events/FL/Stuart/MarathonoftheTreasureCoast",
+  "chapters": {
+   "Start": 3,
+   "Evans Crary": 13,
+   "Ernest Lyons": 24,
+   "Jensen Beach": 37,
+   "Finish": 55
+  },
+  "landmarks": true,
+  "elevation": true,
+  "ig": "",
+  "yt": "",
+  "survey": 2018,
+  "weatherLabel": [
+   "SUA · 73°F · Mar 7, 2026",
+   "SUA · 23 °C · 7 mar 2026"
+  ],
+  "note": "At Jensen Beach, turn back under the bridge in the park. The full marathon leaves Memorial Park at 6 AM. Independent map study. Approximate route and elevation. No verified GPX. Check the final athlete guide.",
+  "noteES": "En Jensen Beach, da la vuelta bajo el puente en el parque. El maratón sale de Memorial Park a las 6 a. m. Estudio independiente. Recorrido y elevación aproximados. Sin GPX verificado. Consulta la guía final."
+ },
+ {
+  "slug": "singer13",
+  "event": "Run Singer Island",
+  "race": "Half Marathon",
+  "org": "Game On!",
+  "year": 2027,
+  "date": "Mar 27, 2027",
+  "city": "Riviera Beach",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 48,
+  "stats": [
+   "13.1 mi",
+   "Road",
+   "Ocean Walk"
+  ],
+  "source": "https://runsignup.com/Race/GameOnRunSingerIsland/Page/Course-Maps",
+  "official": "https://runsignup.com/Race/Events/FL/RivieraBeach/GameOnRunSingerIsland",
+  "chapters": {
+   "Start": 3,
+   "A1A": 9,
+   "Blue Heron": 20,
+   "Lake Drive": 38,
+   "Finish": 45
+  },
+  "landmarks": true,
+  "elevation": true,
+  "ig": "",
+  "yt": "",
+  "survey": 2019,
+  "weatherLabel": [
+   "F45 · 61°F · Mar 27, 2026",
+   "F45 · 16 °C · 27 mar 2026"
+  ],
+  "note": "On the half, pass Ocean Walk on your return from A1A. Cross Blue Heron Bridge twice before the finish. Start at 6 AM. Independent map study. Approximate route and elevation. No verified GPX. Check the final athlete guide.",
+  "noteES": "En el medio maratón, sigue de largo por Ocean Walk al volver de A1A. Cruza dos veces el puente Blue Heron antes de terminar. Salida a las 6 a. m. Estudio independiente. Recorrido y elevación aproximados. Sin GPX verificado. Consulta la guía final."
+ }
+,
  {
  "slug": "tropical5",
  "event": "Miami",

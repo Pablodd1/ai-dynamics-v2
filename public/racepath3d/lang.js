@@ -1,4 +1,5 @@
 const spanish={
+ "Mar 7, 2027":"7 de marzo de 2027","Mar 27, 2027":"27 de marzo de 2027",
  "Jan 30, 2027":"30 de enero de 2027",
  "Jan 25, 2026":"25 de enero de 2026",
  "Miami & Miami Beach":"Miami y Miami Beach",
