@@ -84,7 +84,7 @@ const courses=[
   "note": "Back near the start already? Keep going. After the long northern loop, the Coyote 10K still has a western loop and a winding stretch between the lakes.",
   "noteES": "Cuando vuelvas a pasar cerca de la salida, sigue corriendo. Tras la vuelta larga al norte, todavía quedan el circuito del oeste y las curvas entre los lagos.",
   "ig": "https://www.instagram.com/reel/DhgF52LPWxg/",
-  "yt": "",
+  "yt": "https://youtube.com/shorts/VXHRbYSymbE",
   "air": {
    "station": "LAL",
    "place": "Lakeland",
@@ -148,7 +148,7 @@ const courses=[
   "note": "Despite the name, this one starts in daylight. Watch the first bend north and the turn back south before you wind between the lakes. The 10K starts earlier and goes farther north.",
   "noteES": "A pesar del nombre, esta carrera empieza de día. Fíjate en la primera curva al norte y el giro hacia el sur antes de pasar entre los lagos. Los 10 km salen antes y llegan más al norte.",
   "ig": "https://www.instagram.com/reel/DhgF9U8BuhI/",
-  "yt": "",
+  "yt": "https://youtube.com/shorts/DR6-uF_l3Lc",
   "air": {
    "station": "LAL",
    "place": "Lakeland",
@@ -212,7 +212,7 @@ const courses=[
   "note": "Which side is the lake on? Leaving Magnolia Park, keep the water on your left. The sharp bend north comes before the turnaround near mile four. Look for the lake on your right coming back. Based on the 2026 map.",
   "noteES": "Al salir de Magnolia Park, el lago queda a tu izquierda. La curva al norte va antes del retorno cerca de la milla cuatro. De regreso, el lago queda a tu derecha. Basado en el mapa de 2026.",
   "ig": "https://www.instagram.com/reel/DhgF_VdP89u/",
-  "yt": "",
+  "yt": "https://youtube.com/shorts/0AgfOnpxG9o",
   "air": {
    "station": "ORL",
    "place": "Orlando Executive",
@@ -276,7 +276,7 @@ const courses=[
   "note": "It looks like one big lap around Lake Minneola. Watch the last mile closely. You leave the shoreline before turning back toward transition. Bike leg only, based on the 8.2-mile map marked 2024 in the organizer’s library.",
   "noteES": "En la última milla te alejas de la orilla antes de volver a la transición. Solo se muestra el tramo de ciclismo de 8,2 millas según el mapa de 2024 que publica el organizador.",
   "ig": "https://www.instagram.com/reel/DhgGDI2x1r8/",
-  "yt": "",
+  "yt": "https://youtube.com/shorts/KhaqtXYh3v4",
   "air": {
    "station": "LEE",
    "place": "Leesburg",
@@ -340,7 +340,7 @@ const courses=[
   "note": "Find the pier from the beach. The exit is closer to it than the start. The 2026 swim diagram shows roughly 150 m out, 100 m across and 150 m back. The 2027 listing says 440 yards. Confirm buoy positions at the briefing.",
   "noteES": "Ubica el muelle desde la playa. La salida del agua queda más cerca del muelle que el inicio. El esquema de 2026 marca unos 150 m de ida, 100 m de cruce y 150 m de vuelta. Para 2027 se anuncian 440 yardas. Confirma las boyas en la charla técnica.",
   "ig": "https://www.instagram.com/reel/DhgGGBDpHzq/",
-  "yt": "",
+  "yt": "https://youtube.com/shorts/Fb7DZT0bBTY",
   "air": {
    "station": "LEE",
    "place": "Leesburg",
