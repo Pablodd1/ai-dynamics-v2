@@ -52,7 +52,7 @@ function showElevation(course) {
 }
 
 const $=id=>document.getElementById(id),vid=$('film').querySelector('video'),base='https://www.aidynamic.pro/racepath3d',label=x=>x.event+' · '+T(x.race)
-let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='trimiami'),filter='All',selected,cache={}
+let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='tropical5'),filter='All',selected,cache={}
 const get=k=>{try{return JSON.parse(localStorage.getItem('jmm:'+k))||[]}catch{return cache[k]||[]}}
 function put(k,v){cache[k]=v;try{localStorage.setItem('jmm:'+k,JSON.stringify(v))}catch{$('status').textContent=T('Storage unavailable. Changes last for this visit only.')}}
 function dateText(x){
@@ -204,7 +204,7 @@ function show(x){
  $('title').innerHTML=x.event+'<span>'+T(x.race)+'</span>';$('venue').textContent=dateText(x)+(x.year?' · ':tr(', 2027 · ',' de 2027 · '))+x.city
  let keys=x.air?['Distance','Format','Event start']:x.sport==='Running'?['Distance','Format',x.slug==='keyhalf'?'Surface':x.landmarks?'Finish':x.year?'Venue':'Start']:x.sport==='Triathlon'?['Swim','Bike','Run']:['Run 1','Bike','Run 2']
  $('stats').innerHTML=x.stats.map((v,i)=>'<div><small>'+T(keys[i])+'</small><b>'+T(v).replace(' miles',' mi')+'</b></div>').join('')
- $('note').textContent=courseNote(x);$('cover').src=base+'/'+x.slug+'-tile.webp';$('cover').alt=tr('Aerial route illustration for ','Vista aérea de ')+label(x);$('map').href=x.source
+ $('note').textContent=courseNote(x);$('cover').src=base+'/'+x.slug+'-tile.webp';$('cover').alt=tr('Aerial route illustration for ','Vista aérea de ')+label(x);$('map').href=x.source;$('map').textContent=x.slug==='tropical5'?tr('2027 road advisory ↗','Aviso vial 2027 ↗'):tr('Organizer map ↗','Mapa oficial ↗')
  $('printout').textContent=tr('Organizer map · ','Mapa oficial · ')+x.source+tr(' — Course film · ',' — Video · ')+localized(base)+'#'+x.slug
  $('watch').textContent=tr('▶ Watch ','▶ Ver ')+x.duration+'s';$('channels').innerHTML=(x.ig?'<a target=_blank rel=noopener href="'+x.ig+'">Instagram ↗</a>':'')+(x.yt?'<a target=_blank rel=noopener href="'+x.yt+'">YouTube ↗</a>':'')
  const featured=x.slug==='trimiami'
@@ -214,7 +214,7 @@ function show(x){
  box.replaceChildren()
  if(x.landmarks){
   const info=document.createElement('small')
-  info.textContent=tr('MIA airport · 74°F at 5:53 AM on race morning','Aeropuerto MIA · 23 °C a las 5:53 a. m. el día de la carrera')
+  info.textContent=x.slug==='tropical5'?tr('Historical weather · MIA airport · 64°F on Jan 30, 2026 at 7:53 AM','Dato histórico · Aeropuerto MIA · 18 °C el 30 de enero de 2026 a las 7:53 a. m.'):tr('MIA airport · 74°F at 5:53 AM on race morning','Aeropuerto MIA · 23 °C a las 5:53 a. m. el día de la carrera')
   box.append(info)
   const sources=document.createElement('a')
   sources.href='/racepath3d/miami-credits.html?lang='+(es?'es':'en')
@@ -229,7 +229,7 @@ function show(x){
  }
  $('cover').src='/racepath3d/'+x.slug+(x.landmarks?'.jpg':'-tile.webp')
  $('photo').classList.toggle('portrait-course',!!x.landmarks)
- $('filmNote').textContent=x.landmarks?tr('2026 · Estimated elevation from 2021 LiDAR · GPX unverified · EN / ES','2026 · Elevación estimada con LiDAR de 2021 · Sin GPX verificado · EN / ES'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
+ $('filmNote').textContent=x.landmarks?x.year+tr(' · Estimated elevation from 2021 LiDAR · GPX unverified · EN / ES',' · Elevación estimada con LiDAR de 2021 · Sin GPX verificado · EN / ES'):x.air?tr('English narration · Red/cyan 3D at 0:23. Red lens on the left.','Narración en inglés · 3D desde 0:23. Rojo a la izquierda y cian a la derecha.'):featured?tr('Tri-Miami · Example based on the Olympic course','Tri-Miami · Ejemplo del recorrido olímpico'):es?'Video original en inglés · '+courseNote(x):''
  vid.pause();vid.replaceChildren()
  if(x.landmarks){
   for(const lang of ['en','es']){
