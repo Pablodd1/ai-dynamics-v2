@@ -16,22 +16,23 @@ const DEFAULT_ORG_ID =
   process.env.BUFFER_ORG_ID || '6af1e3f0aede2cd4287eac43'
 
 const VISION_DECK_CAROUSEL = {
-  title: 'AI DYNAMIC PRO — Six Production AI Architectures Engineered Inside Your Company (7-Slide Obsidian & Gold Deck)',
-  text: `Comment "SCALE" — Six Production AI Architectures Engineered Inside Your Company.
+  title: 'AI DYNAMICS — Six Custom AI Workflow Architectures Built for Local Businesses (7-Slide Deck)',
+  text: `Comment "SCALE" — Six Practical AI Workflows Engineered for Local Miami Businesses.
 
-Every week a CEO delays AI integration, manual payroll and missed calls quietly drain $3,420+ per department.
+Manual data entry, missed calls, and disconnected tools quietly eat up hours every week.
 
-At AI Dynamic Pro, we do not sell generic software subscriptions. As hands-on AI Developers and Creators, we walk into your operation, engineer custom production architectures around your workflows in 48 hours, and stay on-site training your staff until 1 employee produces the output of 5:
+At AI Dynamics, we engineer custom AI workflows around how your team already operates — and train your staff on-site so your people get more done without adding headcount:
 
-01 / CLINICAL & HEALTHCARE AI — Ambient SOAP charting, automated 837 claim scrubbing, and bilingual patient intake (-45% admin overhead).
-02 / COMPUTER VISION & SPATIAL AI — YOLOv8 + DINOv2 macro authentication, 12-class property defect vision, and 3D LiDAR digital twins.
-03 / AUTONOMOUS REVOPS & VOICE (JAss) — 3-second Ring-1 bilingual voice and sub-minute multi-channel CRM conversion ($997 Turnkey / $297/mo).
-04 / PRIVATE RAG & DEAL INTELLIGENCE — Sovereign legal contract screening, escrow deadline telemetry, and vector real estate deal matching.
-05 / BIOMECHANICS & AGENTIC WEB — 33-joint markerless kinematics, daily biometric adaptation, and self-learning Agentic Websites built for LLM Answer Engines.
-06 / ON-SITE WORKFORCE MULTIPLICATION — $99 60-Min Department Efficiency Audit + Free 48-Hr Prototype (guaranteed to uncover $999+/mo in savings or you pay $0) + $497 Corporate Staff Bootcamp.
+01 / CLINICAL & HEALTHCARE WORKFLOWS — Ambient charting support, billing workflow automation, and bilingual intake.
+02 / COMPUTER VISION & SPATIAL AI — Inspection, defect detection, and 3D visual workflows.
+03 / VOICE & CRM FOLLOW-UP — Fast bilingual call/text intake and CRM routing built around your hours.
+04 / PRIVATE DOCUMENT & DEAL SEARCH — Private internal document Q&A, deadline tracking, and deal matching.
+05 / AGENTIC WEBSITES & LOCAL SEO — Search-ready, AI-discoverable websites built for Miami service businesses.
+06 / ON-SITE WORKFLOW AUDIT & TRAINING — Practical 60-min department audit, rapid working prototype, and hands-on staff training.
 
-Comment "SCALE" or schedule your $99 Audit / 48-Hour Prototype directly at https://www.aidynamic.pro/booking
-Direct Executive Line: +1 (786) 643-2099`,
+Comment "SCALE" or book a call at https://www.aidynamic.pro/connect
+Direct Line: +1 (786) 643-2099
+#MiamiBusiness #AIAutomation #MiamiTech #SmallBusinessAI`,
   slides: [
     'https://www.aidynamic.pro/social/vision-deck/vision_slide_01.png?v=bright3',
     'https://www.aidynamic.pro/social/vision-deck/vision_slide_02.png?v=bright3',
