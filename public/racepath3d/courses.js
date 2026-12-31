@@ -1,4 +1,40 @@
 const courses=[
+ {
+  "slug": "piccolo5",
+  "event": "Medal Madness",
+  "race": "5K",
+  "org": "US Road Running",
+  "year": 2027,
+  "date": "Jan 16, 2027",
+  "city": "Hollywood, FL · Brian Piccolo Park",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 32,
+  "stats": [
+    "5 km",
+    "2 × out & back",
+    "Cricket Field 2"
+  ],
+  "source": "https://usroadrunning.com/Races/FL/Hollywood/171251-Medal-Madness-5K-10K-at-Hollywood-FL-03/?race_date=2027-01-16",
+  "official": "https://usroadrunning.com/Races/FL/Hollywood/171251-Medal-Madness-5K-10K-at-Hollywood-FL-03/?race_date=2027-01-16",
+  "chapters": {
+    "Start": 3,
+    "Turn 1": 12,
+    "Lap 2": 18,
+    "Turn 2": 24,
+    "Finish": 30
+  },
+  "landmarks": true,
+  "elevation": true,
+  "survey": 2018,
+  "obsTime": "8:53 AM",
+  "weatherLabel": [
+    "FLL · 49°F · Jan 16, 2026",
+    "FLL · 9 °C · 16 ene 2026"
+  ],
+  "note": "The first return to Cricket Field 2 is halfway. Start at 9 AM at Brian Piccolo Park, 9501 Sheridan St. Run two out-and-backs. Independent illustration with estimated heights. Follow posted signs.",
+  "noteES": "Al volver por primera vez al campo de críquet 2, llevas la mitad. Salida a las 9 en Brian Piccolo Park, 9501 Sheridan St. Haz dos recorridos de ida y vuelta. Visualización independiente con alturas estimadas. Sigue la señalización."
+},
 
  {
   "slug": "treasure13",
