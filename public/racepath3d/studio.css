@@ -1,0 +1,54 @@
+body[data-theme]{--ink:#0b3035;--accent:#006b62;--fire:#53e5c8;--edge:#cfdfdb;--lilac:#dcf5ed;background:#f5faf8;color:var(--ink)}
+body[data-theme=track]{--ink:#121d39;--accent:#2649b3;--fire:#d1fa54;--edge:#cdd5e6;--lilac:#e1e9ff;background:#f4f6fb}
+body[data-theme=journal]{--ink:#382720;--accent:#963c20;--fire:#ffaf79;--edge:#e5d7c6;--lilac:#fae7cf;background:#fffaf0}
+[data-theme] :is(small,h1 span,#packages b,#height-value){color:var(--accent)}
+[data-theme] #languages{background:var(--lilac)}
+[data-theme] #languages [aria-pressed=true]{background:var(--ink)}
+header nav a{border-bottom:3px solid transparent;padding:10px 0}
+header nav a[aria-current]{color:var(--accent);border-color:currentColor}
+[data-theme] button.hot:hover{background:var(--ink);color:white}
+[data-theme=journal] :is(h1,h2,.brand){font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+[data-theme=journal] #photo{border-radius:6px;outline:1px solid var(--ink);outline-offset:4px}
+[data-theme=track] :is(h1,h2){font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:-.055em}
+[data-theme=track] :is(.card,button,#photo,.options article){border-radius:5px}
+@media(min-width:950px){[data-theme=track] #hero{grid-template-columns:1.08fr 1fr}[data-theme=track] #photo{order:-1}}
+#training[hidden],#athlete[hidden],#directors[hidden]{display:none!important}
+#training .coach-head,.home-test{background:var(--ink);color:white;border-radius:24px;padding:clamp(20px,4vw,54px);margin:0 0 30px}
+#training :is(.coach-head,.home-test) :is(small,p){color:#fff}
+#training :is(.coach-head,.home-test) small{color:var(--fire)}
+#training .coach-head h1{max-width:20ch}
+#training .home-test button{background:var(--fire);color:var(--ink);border:none}
+#training :is(.coach-head,.home-test) p{max-width:70ch}
+.race-picker{display:grid;gap:8px;font-weight:650;margin:22px 0}
+.race-picker select{width:min(100%,540px);min-width:0;background:white}
+#training .science{margin:3rem 0}
+#training #formNote{border-left:4px solid var(--accent);padding-left:16px}
+#training #plans article{background:white}
+#training #plans article:nth-last-child(2){background:var(--lilac)}
+@media(min-width:980px){#plans:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.businesses{border-top:1px solid var(--edge);margin-top:26px;padding:22px 0}
+.company-head,.companies,.belt,.companies a,.mark{display:flex;align-items:center}
+.company-head{justify-content:space-between;gap:12px;margin-bottom:14px}
+.company-head h2{font-size:clamp(19px,3vw,27px);margin:0}
+.company-head button{padding:6px 14px;min-height:44px}
+.rail{overflow:hidden}
+.belt{width:max-content;animation:companies-right 38s linear infinite}
+.companies{gap:14px;padding-right:14px}
+.companies a{gap:12px;background:white;border:1px solid var(--edge);border-radius:16px;padding:12px 18px;text-decoration:none;line-height:1.35;font-size:16px;min-width:232px}
+.companies a:hover{border-color:var(--accent)}
+.service{display:block;font-size:14px;font-weight:400;margin-top:3px}
+.mark{width:42px;height:42px;justify-content:center;background:var(--lilac);border-radius:12px;overflow:hidden;color:var(--accent)}
+.mark svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;width:26px}
+.mark img{width:100%}
+@keyframes companies-right{from{transform:translateX(-33.333333%)}to{transform:translateX(0)}}
+.rail:hover .belt{animation-play-state:paused}
+.paused .rail,.rail:has(a:focus-visible){overflow-x:auto;padding:5px}
+.paused .belt,.rail:has(a:focus-visible) .belt{animation:none}
+.paused .companies[aria-hidden],.rail:has(a:focus-visible) .companies[aria-hidden]{display:none}
+@media(max-width:640px){header nav{display:flex;justify-content:space-between;gap:5px}header nav a{font-size:clamp(12px,3.55vw,15px)}.race-picker{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.belt{animation:none}.rail{overflow:auto}.companies[aria-hidden],.company-head button{display:none}}
+
+#training,#directors{scroll-margin-top:190px}
+.director-actions{margin-bottom:24px}
+.companies a:first-child .mark{background:#102334}
+@media(max-width:460px){.director-actions button{width:100%}}

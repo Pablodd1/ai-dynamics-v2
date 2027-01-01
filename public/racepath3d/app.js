@@ -111,9 +111,11 @@ $('flyover').onclick=()=>openOffer('3D course flyover','Custom quote',false)
 $('footage').onclick=()=>openOffer('Race footage edit','Custom quote',false)
 $('race').add(new Option(T('My event'),''))
 $('correct').onclick=()=>openOffer('Course correction','Free',false)
-function openOffer(name,price,athlete){
- selected={name,price,athlete};$('offer').textContent=T(name)+' · '+T(price)
- $('level').hidden=!athlete;$('route').hidden=athlete;$('race').disabled=athlete;$('race').options[0].disabled=athlete||name==='Course correction';$('race').value=$('race').options[0].disabled?active.slug:'';$('url').value='';$('confirm').textContent=''
+function openOffer(name,price,athlete,general=false){
+ selected={name,price,athlete,general};
+ $('race').closest('label').hidden=general
+ $('offer').textContent=T(name)+' · '+T(price)
+ $('level').hidden=!athlete||general;$('route').hidden=athlete;$('race').disabled=athlete;$('race').options[0].disabled=athlete||name==='Course correction';$('race').value=$('race').options[0].disabled?active.slug:'';$('url').value='';$('confirm').textContent=''
  $('terms').textContent=athlete?T('Prices in USD. A coach must confirm timing, plan availability and fit. Copy and paste your inquiry into Instagram. No payment is taken here.'):T('Copy and paste your inquiry into Instagram. Confirm scope and usage rights before agreeing to a fee. Include only public links.')
  draft();$('request').showModal()
 }
@@ -121,6 +123,11 @@ courses.forEach(x=>$('race').add(new Option(label(x),x.slug)))
 function draft(){let x=courses.find(c=>c.slug===$('race').value),a=selected.athlete
  const service=selected.price==='Quote on request'
  const subject=T(selected.name)+(service?'':' ('+T(selected.price)+')')
+ if(selected.general){
+  $('message').value=tr('Hi Jasmel, I’m interested in '+subject+'. Could you explain how it works, availability and pricing?', 'Hola, Jasmel. Me interesa '+subject+'. ¿Me explicas cómo funciona, la disponibilidad y el precio?')
+  $('confirm').textContent=''
+  return
+ }
  if(!x){
   const material=selected.name==='Race footage edit'?tr('I can supply cleared footage. How should I send it?','Tengo material autorizado. ¿Cómo puedo enviarlo?'):tr('Which course details do you need?','¿Qué datos del recorrido necesitan?')
   $('message').value=tr('Hi Jasmel, could you quote '+subject+' for my event? ','Hola, Jasmel. ¿Me puedes cotizar '+subject+' para mi evento? ')+material+($('url').value?'\n'+$('url').value:'')+'\n'+localized(base)+'#directors'
@@ -252,13 +259,15 @@ function show(x){
 }
 function route(){
  let id=location.hash.slice(1),x=courses.find(v=>v.slug===id)
- $('directors').hidden=id!=='directors';$('athlete').hidden=id==='directors'
+ const coaching=['training','sample','technique'].includes(id)
+ $('training').hidden=!coaching
+ $('directors').hidden=id!=='directors';$('athlete').hidden=coaching||id==='directors'
  if(x||!vid.getAttribute('src'))show(x||active)
  if(x)window.dispatchEvent(new Event('racepreview:course'))
  if(id==='sample')$('sample').open=true
  if(id==='florida6'){filter='3D';$('org').value='';$('search').value='';render();$('library').scrollIntoView();return}
  if(id==='sommer'){filter='Running';$('org').value='Sommer Sports';$('search').value='';render();$('library').scrollIntoView();return}
- if(['training','library','sample','technique'].includes(id))$(id).scrollIntoView();else window.scrollTo(0,0)
+ if(['library','sample','technique'].includes(id))$(id).scrollIntoView();else window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);route()
 

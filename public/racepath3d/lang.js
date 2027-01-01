@@ -52,7 +52,6 @@ const spanish={
  "Ask about pilot availability. This site does not connect to your training data.": "Pregunta por el programa piloto. Este sitio no se conecta a tus datos de entrenamiento.",
  "AI-assisted bike fit and running form": "Ajuste de bicicleta y técnica de carrera con IA",
  "Start with a short video from your phone. No special camera, sensors or expensive equipment to buy. AI helps trace your movement frame by frame. Our coaching team reviews the footage with you and explains what to try next. Ask about pricing and availability for each service.": "Empieza con un video corto de tu celular. No necesitas comprar cámaras especiales, sensores ni equipos costosos. La IA ayuda a seguir tus movimientos cuadro por cuadro. Nuestro equipo de entrenadores revisa el video contigo y te explica qué puedes probar. Consulta el precio y la disponibilidad de cada servicio.",
- "Explore RunnerForm Pro ↗": "Conoce RunnerForm Pro ↗",
  "What the research says": "Qué dicen los estudios",
  "We look for peer-reviewed human trials in trained and elite athletes. Results from one group may not apply to everyone.": "Buscamos ensayos con atletas entrenados y de élite publicados con revisión por pares. Los resultados de un grupo pueden no aplicarse a todos.",
  "· Nine endurance cyclists and triathletes compared different sleep conditions.": "· Nueve ciclistas y triatletas de resistencia compararon distintas condiciones de sueño.",
