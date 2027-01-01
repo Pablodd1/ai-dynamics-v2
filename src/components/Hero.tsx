@@ -18,42 +18,32 @@ const SERVICE_OPTIONS: HeroServiceOption[] = [
   {
     id: 'audit_99',
     num: '01',
-    shortTitle: '$99 On-Site Office / HQ Visit + 48h Prototype',
+    shortTitle: 'Workflow Automation & On-Site Audit',
     price: '$99',
     detail:
-      'We come directly to your office or headquarters (or start with a free phone call), dissect bottlenecks, map how to reach your target population better, and ship a working custom AI prototype in 48h. Save $999+/mo documented or pay $0.',
-    ctaLabel: 'Book $99 Office / HQ Visit',
+      'We visit your Miami / South Florida office (or start with a free phone call), map repetitive admin bottlenecks, and build a working prototype in 48 hours so you can see the real workflow before scaling.',
+    ctaLabel: 'Book $99 Workflow Audit',
     ctaHref: '/offer?offer=audit_99',
   },
   {
-    id: 'training_497',
-    num: '02',
-    shortTitle: 'Hands-On Staff Training Until Everyone Knows It',
-    price: '$497',
-    detail:
-      'On-site in South Florida or live interactive bootcamp (up to 15 staff): role-by-role SOPs so 1 employee produces the output of 5—we do not leave until your team runs it cold.',
-    ctaLabel: 'Book $497 Staff AI Bootcamp',
-    ctaHref: '/offer?offer=training_497',
-  },
-  {
     id: 'turnkey_997',
-    num: '03',
-    shortTitle: 'Custom App & 24/7 Bilingual AI Implementation',
+    num: '02',
+    shortTitle: 'Custom AI Apps & Bilingual Intake',
     price: '$997',
     detail:
-      'Custom-built app, workflow automation, or 24/7 EN/ES voice & WhatsApp AI wired into your CRM/EHR ($997 turnkey or $297/mo managed)—launched in 7–14 days with full staff mastery.',
-    ctaLabel: 'Deploy $997 Turnkey App & AI',
+      'Custom internal apps, CRM/EHR workflow automation, and bilingual EN/ES call/text intake tailored to how your business already runs ($997 turnkey or $297/mo managed).',
+    ctaLabel: 'Build Custom AI App',
     ctaHref: '/offer?offer=turnkey_997',
   },
   {
-    id: 'enterprise_4900',
-    num: '04',
-    shortTitle: 'Full Company AI Takeover & Custom App Suite',
-    price: '$4,900+',
+    id: 'training_497',
+    num: '03',
+    shortTitle: 'AI Security Check & Staff Training',
+    price: '$497',
     detail:
-      'End-to-end embedded engineering: multi-department custom apps, vision/RAG pipelines, target-market conversion optimization & complete workforce certification until you are Gold.',
-    ctaLabel: 'Commission Enterprise Build',
-    ctaHref: '/offer?offer=enterprise_4900',
+      'Already using AI tools? We audit your setup for data privacy and compliance, then train your staff on-site in Miami with practical SOPs so your whole team uses it safely and confidently.',
+    ctaLabel: 'Book Security & Training',
+    ctaHref: '/offer?offer=training_497',
   },
 ]
 
@@ -226,8 +216,9 @@ export default function Hero() {
                 Stop Losing Hours to Paperwork and Missed Calls — We Build the AI. Your Staff Learns to Run It.
               </h2>
               <p className="text-sm text-[#07070c]/85 mt-1.5 leading-relaxed">
-                Start with a free 15-minute phone triage or a $99 on-site office / HQ visit with a 48-hour working prototype, backed by our{' '}
-                <strong className="font-bold text-[#07070c]">$999+/mo documented savings guarantee</strong> — or you pay $0.
+                Three clear local services for Miami &amp; Miami Beach businesses:{' '}
+                <strong className="font-bold text-[#07070c]">Workflow Automation, Custom AI Apps, and AI Security &amp; Staff Training</strong>{' '}
+                — start with a free 15-minute call or text directly at (786) 643-2099.
               </p>
             </div>
 
@@ -288,7 +279,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
             {SERVICE_OPTIONS.map((opt, idx) => {
               const selected = idx === selectedOptionIdx
               return (
