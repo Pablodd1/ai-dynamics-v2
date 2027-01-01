@@ -52,7 +52,7 @@ function showElevation(course) {
 }
 
 const $=id=>document.getElementById(id),vid=$('film').querySelector('video'),base='https://www.aidynamic.pro/racepath3d',label=x=>x.event+' · '+T(x.race)
-let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='higgs5'),filter='All',selected,cache={}
+let active=courses.find(x=>x.slug===new URLSearchParams(location.search).get('course'))||courses.find(x=>x.slug==='miami13'),filter='All',selected,cache={}
 const get=k=>{try{return JSON.parse(localStorage.getItem('jmm:'+k))||[]}catch{return cache[k]||[]}}
 function put(k,v){cache[k]=v;try{localStorage.setItem('jmm:'+k,JSON.stringify(v))}catch{$('status').textContent=T('Storage unavailable. Changes last for this visit only.')}}
 function dateText(x){
@@ -270,4 +270,5 @@ function route(){
  if(['library','sample','technique'].includes(id))$(id).scrollIntoView();else window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);route()
+
 
