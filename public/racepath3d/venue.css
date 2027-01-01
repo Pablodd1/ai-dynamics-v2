@@ -81,3 +81,33 @@ body .businesses{grid-template-columns:100%;padding:8px 0}
  .feature{background:#091018}
  .feature:before{background:linear-gradient(0deg,#091018 31%,#091018cc 44%,transparent 65%)}
 }
+/* Single compact strip, with a page-wide motion setting in the footer. */
+body[data-layout=venue] .businesses{display:block;padding:6px 0}
+.businesses .rail{scrollbar-width:none}
+.businesses:not(.paused) .rail:not(:has(a:focus-visible)){overflow:hidden}
+.businesses:not(.paused) .rail:not(:has(a:focus-visible)) .belt{animation:scroll-left 33s linear infinite}
+.businesses:not(.paused) .rail:not(:has(a:focus-visible)) .companies{display:flex}
+@keyframes scroll-left{to{transform:translate3d(-33.333333%,0,0)}}
+.businesses .companies{gap:16px;padding-right:16px}
+.businesses .companies a{gap:8px;padding:5px 12px;white-space:nowrap;font-size:13px}
+.businesses .mark{width:30px;height:30px;border-radius:8px}
+.businesses .mark svg{width:19px}
+.businesses .service{font-size:11px;margin:0}
+.extras{padding:28px 0 0;border-top:1px solid var(--edge)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px;margin-bottom:20px}
+.series a{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;gap:6px;background:#0d1920;color:white;border-radius:12px;overflow:hidden;min-height:190px;padding:22px;text-decoration:none}
+.series img,.series a:before{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-2;transition:transform .35s}
+.series a:before{content:'';z-index:-1;background:linear-gradient(#03151c20,#03151cf5 94%)}
+.series a:hover img{transform:scale(1.04)}
+.series b{font-size:22px;letter-spacing:-.035em;line-height:1.15}
+.series span{position:absolute;top:12px;right:14px;border-radius:100%;padding:4px 10px;background:var(--fire);color:var(--ink)}
+.series div{font-size:14px;font-weight:450}
+#library #miami-links{gap:9px}
+#miami-links a{padding:7px 12px;border:1px solid var(--edge);font-size:14px;border-radius:30px;text-decoration:none}
+#miami-links a:hover{background:var(--lilac)}
+.sports{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.sports button{padding:8px 13px;border-color:#ffffff70;font-size:15px}
+.sports button[aria-pressed=true]{background:var(--fire);color:var(--ink)}
+#training .goal{display:grid;width:min(100%,540px);grid-template-columns:minmax(0,1fr);gap:7px;color:white;font-weight:600;font-size:14px;margin-bottom:16px}
+#training .goal input{background:white;color:var(--ink);font-weight:400;font-size:16px;min-width:0}
+#training #plans:has(>:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}

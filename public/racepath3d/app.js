@@ -112,7 +112,9 @@ $('footage').onclick=()=>openOffer('Race footage edit','Custom quote',false)
 $('race').add(new Option(T('My event'),''))
 $('correct').onclick=()=>openOffer('Course correction','Free',false)
 function openOffer(name,price,athlete,general=false){
- selected={name,price,athlete,general};
+ const goal=athlete?window.coachingGoal?.():null
+ general=general||goal!=null
+ selected={name,price,athlete,general,goal};
  $('race').closest('label').hidden=general
  $('offer').textContent=T(name)+' · '+T(price)
  $('level').hidden=!athlete||general;$('route').hidden=athlete;$('race').disabled=athlete;$('race').options[0].disabled=athlete||name==='Course correction';$('race').value=$('race').options[0].disabled?active.slug:'';$('url').value='';$('confirm').textContent=''
@@ -124,6 +126,11 @@ function draft(){let x=courses.find(c=>c.slug===$('race').value),a=selected.athl
  const service=selected.price==='Quote on request'
  const subject=T(selected.name)+(service?'':' ('+T(selected.price)+')')
  if(selected.general){
+  if(selected.goal){
+   $('message').value=tr('Hi Jasmel, I’m interested in '+subject+'. My goal is '+selected.goal+'. What would you recommend and when could we start?', 'Hola, Jasmel. Me interesa '+subject+'. Mi meta es '+selected.goal+'. ¿Qué me recomiendas y cuándo podríamos empezar?')
+   $('confirm').textContent=''
+   return
+  }
   $('message').value=tr('Hi Jasmel, I’m interested in '+subject+'. Could you explain how it works, availability and pricing?', 'Hola, Jasmel. Me interesa '+subject+'. ¿Me explicas cómo funciona, la disponibilidad y el precio?')
   $('confirm').textContent=''
   return

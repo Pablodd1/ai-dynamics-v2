@@ -19,28 +19,63 @@
   for(const a of [routes,owners,coach]){if(a===focus)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   home.href='#'+active.slug
   document.title='Race Preview · '+(focus===routes?label(active):focus.textContent)
-  if(focus===coach) $('coachRace').value=active.slug
+  if(focus===coach) refreshPlan()
   if(focus!==routes)document.querySelectorAll('#athlete video').forEach(v=>v.pause())
   if(focus!==owners)document.querySelectorAll('#directors video').forEach(v=>v.pause())
  }
  const intro=el('div','coach-head')
  intro.append(el('small','',t('JAS MIAMI METHOD  /  JASMEL ACOSTA','JAS MIAMI METHOD  /  JASMEL ACOSTA')),
- el('h1','',t('Train for your sport.','Entrena para tu deporte.')),
- el('p','',t('From your first season to elite competition, we build around your sport, your schedule and how you recover. Bring a goal in any sport, even if your event isn’t in our library.','Desde tu primera temporada hasta la alta competición, adaptamos el plan a tu deporte, tu horario y tu recuperación. Puedes traer una meta de cualquier deporte, aunque tu prueba no aparezca aquí.')))
- const ask=btn(t('Discuss my goal','Hablar de mi objetivo'),()=>openOffer(t('Coaching for my sport','Entrenamiento para mi deporte'),'Quote on request',true,true))
- ask.className='hot'
- intro.append(ask)
- $('training').firstElementChild.replaceWith(intro)
+ el('h1','',t('What are you training for?','¿Para qué entrenas?')),
+ el('p','',t('Race close to home or travel out of state. Choose your sport and tell us your goal. All levels and distances are welcome, even if your race isn’t in our library.','Compite cerca de casa o en otro estado. Elige tu deporte y cuéntanos tu meta. Todos los niveles y distancias, aunque tu evento no esté en la biblioteca.')))
+ const sports=el('div','sports'),input=el('input','')
+ input.maxLength=130
+ input.placeholder=t('Race, city, distance or date','Evento, ciudad, distancia o fecha')
+ const goal=el('label','goal',t('Your event or goal (optional)','Tu evento o meta (opcional)'))
+ goal.append(input)
  const select=el('select','');select.id='coachRace'
+ select.add(new Option(t('My own event or goal','Mi propio evento o meta'),''))
  for(const x of courses)select.add(new Option(label(x),x.slug))
- const chooser=el('label','race-picker',t('Choose a course for your plan','Elige un recorrido para tu plan'))
- select.onchange=()=>{show(courses.find(x=>x.slug===select.value));sync();remember()}
- chooser.append(select);intro.after(chooser)
- function remember(){const u=new URL(location.href);u.searchParams.set('course',active.slug);history.replaceState(null,'',u)}
- window.addEventListener('hashchange',()=>{sync();if(!$('training').hidden)remember()})
- window.addEventListener('racepreview:course',sync)
+ const chooser=el('label','race-picker',t('Or choose a race from our library','O elige una carrera de la biblioteca'))
+ chooser.append(select)
+ let sport=''
+ const picks=['HYROX',t('Triathlon','Triatlón'),t('Swimming','Natación'),t('Cycling','Ciclismo'),t('Running','Carrera a pie'),t('Other','Otro')]
+ for(const name of picks){
+  const b=btn(name,()=>{sport=sport===name?'':name;select.value='';refreshPlan()})
+  b.setAttribute('aria-pressed','false')
+  sports.append(b)
+ }
+ const heading=$('target').parentElement
+ const original=heading.firstChild.textContent
+ function refreshPlan(){
+  if(select.value&&select.value!==active.slug)select.value=''
+  Array.from(sports.children).forEach((b,i)=>b.setAttribute('aria-pressed',picks[i]===sport))
+  if(select.value)return
+  heading.firstChild.textContent=sport?t('Coaching for ','Entrenamiento para '):t('Coaching options','Opciones de entrenamiento')
+  $('target').textContent=sport
+  $('focus').textContent=t('Choose monthly coaching for any distance. Ask about a one-time plan for your event.','Elige entrenamiento mensual para cualquier distancia. Consulta por un plan de pago único para tu evento.')
+  options('plans',[
+   ['Virtual coaching','$200/month','Any race distance. A personal calendar, weekly feedback, sleep and recovery review, fueling, hydration, supplement guidance, meditation and visualization.'],
+   ['Gold Premium','$500/month','Everything in virtual coaching, plus AI-assisted progress monitoring and coach-reviewed race predictions. Pilot inquiries only.']])
+ }
+ function coursePlan(){
+  sport='';input.value=''
+  heading.firstChild.textContent=original
+  show(courses.find(x=>x.slug===select.value))
+  refreshPlan()
+ }
+ select.onchange=()=>{if(select.value)coursePlan();else refreshPlan()}
+ input.oninput=()=>{if(select.value){select.value='';refreshPlan()}}
+ $('train').onclick=()=>{select.value=active.slug;coursePlan();location.hash='training'}
+ const ask=btn(t('Discuss my goal','Hablar de mi objetivo'),()=>openOffer(t('Coaching for my sport','Entrenamiento para mi deporte'),'Quote on request',true,!select.value))
+ ask.className='hot'
+ intro.append(sports,goal,ask)
+ $('training').firstElementChild.replaceWith(intro)
+ intro.after(chooser)
+ if(location.hash!=='#sample')$('sample').open=false
+ window.coachingGoal=()=>select.value?null:[sport,input.value.trim()].filter(Boolean).join(' · ')
+ window.addEventListener('hashchange',sync)
+ window.addEventListener('racepreview:course',()=>{select.value='';sync()})
  sync()
- if(['#training','#directors'].includes(location.hash))remember()
  const science=el('div','science')
  science.append(el('h2','',t('What changes with training?','¿Qué cambia al entrenar?')),
  el('p','',t('Endurance training can increase the mitochondria that supply energy in muscle and the capillaries that deliver oxygen. We use peer-reviewed human studies to choose sessions, then compare your pace or power at a similar effort over time. Your response guides the next week.','El entrenamiento de resistencia puede aumentar las mitocondrias que producen energía en el músculo y los capilares que llevan oxígeno. Usamos estudios en humanos revisados por pares para elegir las sesiones. Comparamos tu ritmo o potencia a un esfuerzo similar y ajustamos la próxima semana según tu respuesta.')))
