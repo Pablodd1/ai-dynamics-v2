@@ -1,0 +1,213 @@
+#languages button{padding-inline:13px;font-size:14px}
+@media(max-width:550px){
+ header .brand{font-size:18px;gap:5px}
+ header .brand img{width:32px;height:32px}
+ #languages button{font-size:13px;padding-inline:8px}
+ header{gap:4px}
+}
+@media(max-width:366px){
+ header .brand{font-size:16px}
+ header .brand img{width:25px;height:25px}
+ #languages button{font-size:12px;padding-inline:5px}
+}
+@media screen{
+body[data-layout]{--ink:#161c22;--accent:#225c56;--edge:#d4d5cf;--lilac:#ffedaf;--fire:#ffce3a;background:#f6f6f1;color:var(--ink);--road:#1c2025 url('/racepath3d/asphalt.svg');--line:repeating-linear-gradient(90deg,#ffce3a 0 36px,transparent 36px 54px)}
+[data-layout] header{flex-wrap:wrap;gap:10px;padding-block:16px}
+[data-layout] .brand{letter-spacing:-.045em}
+[data-layout] #languages{background:#e4e5de}
+[data-layout] header nav a[aria-current]{border-color:#dfa900;color:#14191d}
+[data-layout] :is(button,input,select){border-radius:8px}
+[data-layout] #watch,[data-layout] .hot{color:#131822}
+[data-layout] #watch:hover,[data-layout] .hot:hover{background:#ffe48d}
+[data-layout] .card[aria-current=true]{outline-color:#d6a411}
+[data-layout] #hero{padding:24px 0;display:block}
+[data-layout] #title{line-height:.97;font-size:clamp(40px,5.2vw,76px);font-weight:850;letter-spacing:-.055em}
+[data-layout] #title span:before{content:none}
+[data-layout] #title span{display:block}
+[data-layout] #hero #photo{margin:0;min-height:0}
+[data-layout] #play{background:#ffce3a;color:#111;border:none;border-radius:50%;padding:0 0 0 5px}
+[data-layout] .chapter-list #chapters{position:static;width:auto}
+[data-layout] .chapter-list h2,.asphalt-label{font:700 12px/1.3 system-ui;letter-spacing:.12em;text-transform:uppercase;margin:0}
+[data-layout] .chapter-list button{display:grid;text-align:left;grid-template-columns: auto 1fr;align-items:center;gap:1px 12px;color:white;background:transparent;border:none;font-size:15px;padding:12px}
+[data-layout] .chapter-list button:before{content:attr(data-num);font:600 13px monospace;grid-row:1/3;color:var(--fire)}
+[data-layout] .chapter-list button:hover{background:#ffffff20}
+[data-layout] .chapter-list span{grid-column:2;color:#dadddf;margin:3px 0 0}
+[data-layout] #directors > h1{font-size:clamp(36px,4vw,58px)}
+[data-layout] #training .coach-head,[data-layout] .home-test{background:var(--road)}
+[data-layout] #packages b{color:#1e534e}
+[data-layout] #library{scroll-margin-top:14px}
+[data-layout] #filters button[aria-pressed=true]{background:#202428;color:white}
+[data-layout] #filters button{padding-inline:14px}
+[data-layout] .card img{object-position:center 31%}
+[data-layout=cinema] .stage{display:grid;align-items:center;background:var(--road);position:relative;isolation:isolate;border-radius:20px 20px 0 0;overflow:hidden;min-height:clamp(390px,38vw,520px)}
+[data-layout=cinema] #hero #photo{position:absolute;inset:0 0 0 auto;width:69%;height:100%;border-radius:0}
+[data-layout=cinema] #hero #cover{object-fit:cover;object-position:center 28%}
+[data-layout=cinema] #hero #photo:after{background:linear-gradient(90deg,#1f2327,transparent 57%),linear-gradient(0deg,#11182055,transparent 40%)}
+[data-layout=cinema] #hero #play{left:56%;top:50%;width:78px;height:78px;box-shadow:0 0 0 10px #ffffff40}
+[data-layout=cinema] #hero .intro{display:block;position:relative;color:white;width:58%;padding:clamp(26px,4vw,62px);background:linear-gradient(90deg,#1d2125 52%,transparent);align-content:center;height:100%}
+[data-layout=cinema] #hero :is(#meta,#title span){color:var(--fire)}
+[data-layout=cinema] #venue{color:#f1f1ef;font-size:17px;margin:20px 0 26px}
+[data-layout=cinema] #train{background:#1b2127;color:white;border-color:#919599}
+[data-layout=cinema] .chapter-list{background:var(--road);color:white;border-radius:0 0 20px 20px;display:flex;align-items:center;padding:16px 3%;gap:22px;position:relative}
+[data-layout=cinema] .chapter-list:before{content:'';background:var(--line);height:3px;position:absolute;inset:0 0 auto}
+[data-layout=cinema] .chapter-list h2{width:11ch;color:#e5e7e7}
+[data-layout=cinema] .chapter-list #chapters{display:grid;flex:1;grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}
+[data-layout=cinema] .route-details{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 4%;margin-top:20px}
+[data-layout=cinema] .route-details #stats{border:0}
+[data-layout=cinema] .route-details #note{margin:0;max-width:none}
+[data-layout=cinema] .route-details #landmarks{grid-column:1/-1}
+[data-layout=cinema] #directors .local-demo{background:var(--road);color:white}
+[data-layout=cinema] #directors .local-demo p{color:#efefef}
+[data-layout=cinema] #directors .local-demo small{color:var(--fire)}
+[data-layout=roadbook] #hero{display:grid;grid-template-columns:minmax(205px,.72fr) minmax(260px,1fr) minmax(310px,1.2fr);gap:clamp(14px,2.1vw,32px);align-items:stretch}
+[data-layout=roadbook] .race-index{background:var(--road);border-radius:13px;color:white;padding:24px;position:relative;overflow:hidden}
+[data-layout=roadbook] .race-index:before{content:'';position:absolute;inset:0 auto 0 0;width:6px;background:repeating-linear-gradient(var(--fire) 0 32px,transparent 32px 48px)}
+[data-layout=roadbook] .asphalt-label{color:var(--fire)}
+[data-layout=roadbook] .race-index #stats{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 24px;border-block:1px solid #ffffff50}
+[data-layout=roadbook] .race-index #stats small{color:#c7cdd2;font-size:11px}
+[data-layout=roadbook] .race-index #stats b{display:block;font-size:20px}
+[data-layout=roadbook] #chapters{margin-top:14px;flex-direction:column;gap:0}
+[data-layout=roadbook] .chapter-list button{padding:11px 0;grid-template-columns:auto 1fr auto;width:100%;border-top:1px solid #ffffff29;border-radius:0}
+[data-layout=roadbook] .chapter-list button:before{grid-row:1}
+[data-layout=roadbook] .chapter-list span{grid-column:3;color:var(--fire)}
+[data-layout=roadbook] #hero #photo{height:auto;min-height:500px;border-radius:13px;background:#081d24}
+[data-layout=roadbook] #hero #play{left:50%;top:47%;width:64px;height:64px}
+[data-layout=roadbook] #hero .intro{display:block;align-self:center}
+[data-layout=roadbook] #title{font-size:clamp(36px,4.1vw,60px)}
+[data-layout=roadbook] #title span{color:#32404c}
+[data-layout=roadbook] .guide{margin-top:26px;border-top:2px solid #222}
+[data-layout=roadbook] #note{line-height:1.6}
+[data-layout=roadbook] #hero #cover{object-fit:contain}
+[data-layout=roadbook] #directors #packages article{background:white;border-left:5px solid #f4bb26;border-radius:4px}
+[data-layout=atlas].browsing #athlete>:not(#library){display:none!important}
+[data-layout=atlas] #library{padding-top:18px}
+.atlas-mast{position:relative;background:var(--road);color:white;border-radius:16px;padding:clamp(22px,3vw,40px);isolation:isolate;overflow:hidden}
+.atlas-mast:after{content:'';position:absolute;right:10%;top:-50%;width:95px;height:200%;transform:rotate(31deg);border-inline:3px solid #fff9;background:repeating-linear-gradient(#ffcd35 0 34px,transparent 34px 54px) center / 5px 100% no-repeat;z-index:-1}
+.atlas-mast small{color:var(--fire)}
+.atlas-mast h2{font-size:clamp(36px,5vw,66px);margin:6px 0 24px;max-width:74%}
+.atlas-mast .tools{max-width:820px;margin:0}
+.atlas-mast :is(input,select){color:#171c21;background:white;min-height:54px}
+.atlas-mast #count{font-weight:bold;background:#ffce3a;color:#171c21;padding:15px;border-radius:8px}
+[data-layout=atlas] #filters{margin-block:18px;gap:7px}
+[data-layout=atlas] #context{display:none}
+[data-layout=atlas] .collections{border:0;margin:0 0 18px;padding:0}
+[data-layout=atlas] .collections summary{font-size:15px}
+[data-layout=atlas] #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+[data-layout=atlas] .card{border-radius:12px;background:white;position:relative}
+[data-layout=atlas] .card:before{content:'▶';position:absolute;left:14px;top:14px;background:var(--fire);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#151a1e}
+[data-layout=atlas] .card img{aspect-ratio:1.85;object-position:50% 30%}
+[data-layout=atlas] .card:hover{box-shadow:0 8px 22px #20242720}
+[data-layout=atlas] #hero{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.atlas-back{display:inline-block;margin-bottom:18px}
+[data-layout=atlas] #meta{display:block}
+[data-layout=atlas] #hero #photo{min-height:420px}
+}
+@media screen and (max-width:940px){
+ [data-layout] header nav{width:100%;order:3;justify-content:space-between}
+ [data-layout=roadbook] #hero{grid-template-columns:minmax(185px, .75fr) 1fr 1.12fr;gap:14px}
+ [data-layout=roadbook] .race-index{padding:18px 13px 18px 18px}
+ [data-layout=roadbook] #hero .intro .row{display:flex}
+ [data-layout=roadbook] #hero #photo{min-height:410px}
+ [data-layout=cinema] .chapter-list{gap:8px}
+ [data-layout=cinema] .chapter-list #chapters{grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}
+ [data-layout=cinema] .chapter-list button{gap:1px 6px;padding:7px}
+ [data-layout=atlas] #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:760px){
+ [data-layout] header{padding:10px 0 2px;gap:3px}
+ [data-layout] header nav{display:flex}
+ [data-layout] #hero{padding:15px 0}
+ [data-layout] #hero #title{font-size:clamp(32px,8vw,46px)}
+ [data-layout=cinema] .stage{display:flex;flex-direction:column;background:#1e2327;border-radius:14px 14px 0 0}
+ [data-layout=cinema] #hero #photo{position:relative;height:clamp(208px,58vw,340px);width:100%}
+ [data-layout=cinema] #hero #photo:after{background:linear-gradient(0deg,#1e2327,transparent 38%)}
+ [data-layout=cinema] #hero #play{left:50%;top:45%;height:54px;width:54px}
+ [data-layout=cinema] #hero .intro{width:100%;padding:0 18px 22px;background:none;height:auto}
+ [data-layout=cinema] #hero #venue{margin:12px 0 15px;font-size:14px}
+ [data-layout=cinema] .chapter-list{display:block;padding:18px 12px 12px}
+ [data-layout=cinema] .chapter-list h2{width:auto;margin:0 6px 8px}
+ [data-layout=cinema] .chapter-list #chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-layout=cinema] .chapter-list button{font-size:14px}
+ [data-layout=cinema] .route-details{display:block}
+ [data-layout=cinema] .route-details #stats{margin-bottom:10px}
+ [data-layout=roadbook] #hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px}
+ [data-layout=roadbook] #hero .intro,[data-layout=roadbook] .race-index{display:contents}
+ [data-layout=roadbook] .asphalt-label,[data-layout=roadbook] .race-index:before{display:none}
+ [data-layout=roadbook] #hero #photo{grid-column:1;grid-row:4;min-height:0;height:auto;aspect-ratio:9/16;width:100%;align-self:center}
+ [data-layout=roadbook] #hero #play{width:42px;height:42px;font-size:15px}
+ [data-layout=roadbook] .chapter-list{grid-row:4;grid-column:2;background:var(--road);border-radius:12px;padding:14px 8px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ [data-layout=roadbook] .chapter-list h2{font-size:11px;color:var(--fire);letter-spacing:.04em}
+ [data-layout=roadbook] .chapter-list button{font-size:13px;grid-template-columns:auto 1fr;gap:1px 8px;padding:8px 0}
+ [data-layout=roadbook] .chapter-list button:before{grid-row:1/3;font-size:11px}
+ [data-layout=roadbook] .chapter-list span{grid-column:2}
+ [data-layout=roadbook] #hero #stats{grid-column:1/-1;grid-row:5;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:10px 0;color:var(--ink);border-bottom:1px solid var(--edge)}
+ [data-layout=roadbook] #hero #stats small{color:var(--accent)}
+ [data-layout=roadbook] #hero #stats b{font-size:16px}
+ [data-layout=roadbook] #hero :is(#meta,#title,#venue,.intro .row,.guide){grid-column:1/-1;margin:0}
+ [data-layout=roadbook] #hero #meta{grid-row:1}
+ [data-layout=roadbook] #hero #title{grid-row:2}
+ [data-layout=roadbook] #hero #title span{display:inline}
+ [data-layout=roadbook] #hero #title span:before{content:' · '}
+ [data-layout=roadbook] #hero #venue{grid-row:3}
+ [data-layout=roadbook] #hero .intro .row{display:grid;grid-row:6}
+ [data-layout=roadbook] .guide{border:0;grid-row:7}
+ [data-layout=atlas] #hero{display:flex;flex-direction:column;align-items:stretch}
+ [data-layout=atlas] #hero .intro{display:block}
+ [data-layout=atlas] #hero #photo{min-height:280px;order:-1}
+ .atlas-mast .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .atlas-mast #search{grid-column:1/-1;min-width:0}
+ .atlas-mast :is(input,select){padding:10px 8px;min-height:46px;width:100%}
+ .atlas-mast #count{padding:10px;font-size:14px;text-align:center}
+ .atlas-mast:after{right:0;width:54px;opacity:.7}
+ [data-layout=atlas] #filters{flex-wrap:nowrap;overflow:auto;margin:12px 0}
+ [data-layout=atlas] #filters button{flex:none;padding:8px 12px;font-size:14px}
+ [data-layout=atlas] #grid{gap:10px}
+ [data-layout=atlas] .card img{aspect-ratio:1.25;margin-bottom:9px}
+ [data-layout=atlas] .card div{padding:0 10px;font-size:13px;overflow-wrap:anywhere}
+ [data-layout=atlas] .card h3{font-size:18px}
+ [data-layout=atlas] .card small{letter-spacing:.02em;font-size:10px}
+ [data-layout=atlas] .card:before{width:29px;height:29px;left:7px;top:7px}
+}
+@media screen{
+ [data-layout=atlas] .atlas-mast small{color:var(--fire)}
+ [data-layout] .chapter-list #chapters button{background:transparent;color:white;border:0;border-radius:0}
+ [data-layout] .chapter-list #chapters button:hover{background:#ffffff19}
+ [data-layout] .chapter-list #chapters span{color:#e6e6df}
+ [data-layout=roadbook] .chapter-list #chapters button{border-top:1px solid #ffffff44}
+ [data-layout=cinema] #hero #cover{object-position:center 27%}
+ [data-layout=cinema] .stage{min-height:clamp(365px,35vw,465px)}
+ [data-layout=cinema] #hero .intro{background:linear-gradient(90deg,#1d2125 36%,transparent)}
+ [data-layout=cinema] .chapter-list #chapters button{border-left:1px solid #ffffff42}
+ [data-layout=atlas] .card{display:flex;flex-direction:column}
+ [data-layout=atlas] .card img{object-position:50% 27%}
+ [data-layout=atlas] .card div{width:100%}
+}
+@media screen and (max-width:760px){
+ [data-layout=cinema] .stage{min-height:0}
+ [data-layout=cinema] #hero #title span:before{content:' · '}
+ [data-layout=cinema] .chapter-list #chapters button{border-left:none;border-top:1px solid #ffffff42}
+ [data-layout=atlas] .card img{aspect-ratio:1.45}
+}
+@media screen{
+ body[data-layout=atlas] #library .atlas-mast small{color:#ffda61}
+ body[data-layout=atlas] #library{border-top:none;margin-top:0}
+ body[data-layout=atlas] #hero .intro{display:block}
+ body[data-layout=atlas] #hero #photo{grid-row:auto}
+ body[data-layout=cinema] .stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d2125 0 31%,transparent 50%);z-index:-1}
+ body[data-layout=cinema] #hero #photo{mask-image:linear-gradient(to right,transparent,#000 35%)}
+ body[data-layout=cinema] .stage{background:#1d2125}
+}
+@media screen and (min-width:761px){
+ body[data-layout=roadbook] #hero #photo{grid-row:auto}
+ body[data-layout=roadbook] #hero #title span{display:block}
+ body[data-layout=roadbook] #hero #title span:before{content:none}
+ body[data-layout=roadbook] #hero{grid-template-columns:minmax(175px,.72fr) minmax(200px,1fr) minmax(0,1.2fr)}
+}
+@media screen and (max-width:760px){
+ body[data-layout=cinema] #hero #photo{mask-image:none}
+ body[data-layout=roadbook] #hero .race-index #stats small{color:#225c56}
+}
+.compare-layouts{width:min(1170px,92%);margin:18px auto;padding:16px 22px;background:var(--road);color:white;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;border-radius:12px}
+.compare-layouts a{padding:9px 0}
+.compare-layouts [aria-current]{color:var(--fire)}
+@media print{.compare-layouts{display:none}}
