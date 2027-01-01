@@ -10,7 +10,7 @@
  coach.textContent=t('Coaching','Entrenamiento')
  $('train').textContent=t('Training plans','Planes')
  const actions=el('div','row director-actions')
- actions.append(btn(t('See packages and pricing','Ver paquetes y precios'),()=>$('rates').scrollIntoView()),btn(t('Preview my course','Vista previa de mi recorrido'),()=>$('courseLab').scrollIntoView()))
+ actions.append(btn(t('Watch a sample','Ver un ejemplo'),()=>document.querySelector('.local-demo').scrollIntoView()),btn(t('Preview my course','Vista previa de mi recorrido'),()=>$('courseLab').scrollIntoView()))
  actions.firstChild.className='hot'
  document.querySelector('#directors > p').after(actions)
  const home=document.querySelector('.brand')

@@ -102,11 +102,8 @@ function checklist(x){
  const done=new Set(get(key)),update=()=> $('progress').textContent=done.size+' / '+items.length
  $('checks').replaceChildren(...items.map((item,i)=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=done.has(i);c.onchange=()=>{c.checked?done.add(i):done.delete(i);put(key,[...done]);update()};l.append(c,T(item));return l}));update()
 }
-const packages=[['Existing course update','$29.80','$59.60','An unchanged route, new date and approved branding on an existing film. One proof.'],['Single course','$69.80','$139.60','One vertical film, a hosted course page, a QR code, email copy and one revision. Includes a seven-day report for a social release.'],['Race weekend','$149.80','$299.60','Up to three distances at one venue, each with its own briefing. One sponsor credit and one consolidated revision.'],['Event series','From $599.80','From $1,199.60','An annual production calendar with a shared design and review process. We quote the number of events and updates before booking.']]
 function options(id,data){$(id).replaceChildren(...data.map(([name,price,third,fourth])=>{let a=document.createElement('article');const previous=''
  a.innerHTML='<h3>'+T(name)+'</h3>'+previous+'<b>'+T(price)+'</b><p>'+T(fourth||third)+'</p>';a.append(btn(id==='plans'?'Ask Jasmel':'Request a quote',()=>openOffer(name,price,id==='plans')));return a}))}
-options('packages',packages)
-$('showRates').onclick=e=>{e.preventDefault();$('rates').tabIndex=-1;$('rates').focus();$('rates').scrollIntoView()}
 $('flyover').onclick=()=>openOffer('3D course flyover','Custom quote',false)
 $('footage').onclick=()=>openOffer('Race footage edit','Custom quote',false)
 $('race').add(new Option(T('My event'),''))
