@@ -1,6 +1,10 @@
 const courses=[
  {
   "slug": "piccolo10",
+  "ig": "https://www.instagram.com/reel/Dhqg8OhtUFo/",
+  "yt": "https://youtube.com/shorts/RiY9PO-du6A",
+  "fb": "https://www.facebook.com/reel/2936712643363796/",
+  "tt": "https://www.tiktok.com/@jasmel.acosta3/video/7725917629054995742",
   "event": "Medal Madness",
   "race": "10K",
   "org": "US Road Running",
