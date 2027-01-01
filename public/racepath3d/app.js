@@ -231,7 +231,7 @@ function show(x){
   info.textContent=x.weatherLabel?tr('Historical weather · ','Dato histórico · ')+x.weatherLabel[es?1:0]+' · '+(x.obsTime||'5:55 AM'):x.slug==='tropical5'?tr('Historical weather · MIA airport · 64°F on Jan 30, 2026 at 7:53 AM','Dato histórico · Aeropuerto MIA · 18 °C el 30 de enero de 2026 a las 7:53 a. m.'):tr('MIA airport · 74°F at 5:53 AM on race morning','Aeropuerto MIA · 23 °C a las 5:53 a. m. el día de la carrera')
   box.append(info)
   const sources=document.createElement('a')
-  sources.href=x.slug==='piccolo5'?'/racepath3d/piccolo5-credits.html?lang='+(es?'es':'en'):x.obsTime?'/racepath3d/coast-credits.html?lang='+(es?'es':'en'):(x.survey?'/racepath3d/spring-credits.html?lang=':'/racepath3d/miami-credits.html?lang=')+(es?'es':'en')
+  sources.href=x.slug==='piccolo10'?'/racepath3d/piccolo10-credits.html?lang='+(es?'es#es':'en'):x.slug==='piccolo5'?'/racepath3d/piccolo5-credits.html?lang='+(es?'es':'en'):x.obsTime?'/racepath3d/coast-credits.html?lang='+(es?'es':'en'):(x.survey?'/racepath3d/spring-credits.html?lang=':'/racepath3d/miami-credits.html?lang=')+(es?'es':'en')
   sources.textContent=tr('Route sources & photo credits ↗','Fuentes y créditos de las fotos ↗')
   box.append(sources)
   $('official').href=x.official
