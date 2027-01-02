@@ -69,6 +69,10 @@ for(const lang of ['en','es']){
  <ul><li>○ ${t('Ridge','Cresta')}</li><li>◆ ${t('Sand','Arena')}</li><li>● ${t('Profile point','Punto del perfil')}</li></ul></div>
  <p class="fine">${t('NOAA gives 5–35 ft (1.5–10.7 m) for the whole preservation area. The graph shows surveyed elevation. Never use this film for navigation or dive planning.','La NOAA indica entre 5 y 35 pies (1,5–10,7 m) para toda la zona protegida. El gráfico indica elevaciones del estudio. Nunca uses el video para navegar ni planificar inmersiones.')}</p>
  </section></article>
+ <div class="jump"><strong>${t('Watch on','Ver en')}</strong>
+ <a href="https://www.instagram.com/reel/Dhs8o_suFP9/">Instagram ↗</a>
+ <a href="https://youtube.com/shorts/a2Pf_JmLMlk">YouTube ↗</a>
+ <a href="https://www.tiktok.com/@jasmel.acosta3/video/7726268028815494430">TikTok ↗</a></div>
  <details><summary>${t('How we made the film','Cómo hicimos el video')}</summary>
  <p>${t('We built the terrain from the USGS elevation model and underwater photo mosaic for tile C_2. The profile smooths 501 measured samples. The camera, water effects, AI narration and sound are simulated. Steep sides and hidden overhangs have limited detail. The reef may have changed since 2021.','Reconstruimos el relieve con el modelo de elevación y el mosaico de fotos submarinas del USGS, sector C_2. El perfil suaviza 501 mediciones. La cámara, la iluminación y el sonido son simulados. La narración usa IA. Las paredes verticales y salientes tienen detalle limitado. El arrecife puede haber cambiado desde 2021.')}</p></details>
  <details><summary>${t('Read the narration','Leer la narración')}</summary><p>${esc(transcript)}</p></details>
