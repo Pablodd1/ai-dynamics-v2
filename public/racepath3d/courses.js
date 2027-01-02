@@ -1,6 +1,9 @@
 const courses=[
  {
   "slug": "viking5",
+  "ig": "https://www.instagram.com/reel/DhtFMkKhJzO/",
+  "yt": "https://youtube.com/shorts/AZZX3ClZIY0",
+  "tt": "https://www.tiktok.com/@jasmel.acosta3/video/7726287350703131935",
   "event": "Viking",
   "race": "5K",
   "org": "US Road Running",
