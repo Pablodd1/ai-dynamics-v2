@@ -1,5 +1,41 @@
 const courses=[
  {
+  "slug": "viking5",
+  "event": "Viking",
+  "race": "5K",
+  "org": "US Road Running",
+  "year": 2027,
+  "date": "Feb 20, 2027",
+  "city": "Hollywood, FL · Brian Piccolo Park",
+  "sport": "Running",
+  "segment": "Run",
+  "duration": 32,
+  "stats": [
+    "5 km",
+    "2 × out & back",
+    "Cricket Field 2"
+  ],
+  "source": "https://usroadrunning.com/Races/FL/Hollywood/171252-Viking-5K-10K-at-Hollywood-FL-08/?race_date=2027-02-20",
+  "official": "https://usroadrunning.com/Races/FL/Hollywood/171252-Viking-5K-10K-at-Hollywood-FL-08/?race_date=2027-02-20",
+  "chapters": {
+    "Start": 3,
+    "Turn 1": 10.1,
+    "Lap 2": 17.1,
+    "Turn 2": 24.2,
+    "Finish": 30
+  },
+  "landmarks": true,
+  "elevation": true,
+  "survey": 2018,
+  "obsTime": "8:53 AM",
+  "weatherLabel": [
+    "FLL · 76°F · Feb 20, 2026",
+    "FLL · 24 °C · 20 feb 2026"
+  ],
+  "note": "Each leg is a quarter of the race. The first return to Cricket Field 2 is halfway. Start at 9 AM at Brian Piccolo Park, 9501 Sheridan St. Run two out-and-backs. Independent illustration with estimated heights. Follow posted signs.",
+  "noteES": "Cada tramo es un cuarto de la carrera. Al volver por primera vez al campo de críquet 2, llevas la mitad. Salida a las 9 en Brian Piccolo Park, 9501 Sheridan St. Haz dos recorridos de ida y vuelta. Visualización independiente con alturas estimadas. Sigue la señalización."
+},
+ {
   "slug": "piccolo10",
   "ig": "https://www.instagram.com/reel/Dhqg8OhtUFo/",
   "yt": "https://youtube.com/shorts/RiY9PO-du6A",
