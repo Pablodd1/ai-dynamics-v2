@@ -72,7 +72,7 @@ $('watch').onclick=$('play').onclick=()=>play()
 $('train').onclick=()=>location.hash='training'
 $('print').onclick=()=>{let d=$('prep'),was=d.open;d.open=true;window.print();d.open=was}
 async function copy(txt,id){try{await navigator.clipboard.writeText(txt);$(id).textContent=T('Copied. Nothing was sent.')}catch{prompt(T('Copy this text'),txt)}}
-$('share').onclick=()=>copy(localized(base)+'#'+active.slug,'status')
+$('share').onclick=()=>copy($('guideLink').href,'status')
 $('save').onclick=()=>{let set=new Set(get('saved'));if(set.has(active.slug))set.delete(active.slug);else set.add(active.slug);put('saved',[...set]);render()}
 const match=x=>filter==='All'||filter===x.sport||filter==='Saved'&&get('saved').includes(x.slug)||filter==='3D'&&!!(x.air||x.landmarks)||(['Run','Swim','Bike'].includes(filter)&&x.segment?x.segment===filter:filter==='Swim'&&x.sport==='Triathlon'||filter==='Bike'&&x.sport!=='Running'||filter==='Run')
 function render(){
@@ -205,7 +205,16 @@ function weather(x){
  d.querySelector('.fine').textContent=tr('These are historical station readings. Conditions in the Crandon Park swim channel can differ. Check the race briefing for current conditions.','Son datos históricos de la estación. Las condiciones del canal de natación en Crandon Park pueden variar. Confirma los datos actuales en la charla técnica.')
 }
 
+const guideNav=document.querySelectorAll('.guide-links a')
+if(es){
+ guideNav[0].textContent='Videos por distancia'
+ guideNav[1].textContent='Aguas abiertas y buceo ↗'
+ guideNav.forEach(a=>a.href=a.href.replace('/en/','/es/'))
+}
 function show(x){
+ const slug=(x.event+' '+x.race+' '+(x.year||2027)).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')
+ $('guideLink').href='/racepath3d/'+(es?'es':'en')+'/'+slug+'.html'
+ $('guideLink').textContent=tr('Film page ↗','Página del video ↗')
  weather(x)
  active=x;showElevation(x);$('meta').textContent=T(x.sport)+' / '+x.org+' / '+(x.year||2027)
  $('title').innerHTML=x.event+'<span>'+T(x.race)+'</span>';$('venue').textContent=dateText(x)+(x.year?' · ':tr(', 2027 · ',' de 2027 · '))+x.city

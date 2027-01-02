@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Swim Miami",
+    "place": "Miami Marine Stadium",
+    "date": "2027-04-11",
+    "en": "The Miami Mile is one of four swim distances, alongside 800 m, 5 km and 10 km. Check the race briefing for your wave and buoy order.",
+    "es": "Además de la milla, hay pruebas de 800 m, 5 km y 10 km. Confirma tu tanda y el orden de las boyas en la charla de la carrera.",
+    "url": "https://swimmiami.net/event-2-2-2-2/",
+    "group": "races"
+  },
+  {
+    "name": "Swim Around Key West",
+    "place": "Higgs Beach · Key West",
+    "date": "2027-09-05",
+    "en": "The shorter open-water swims start after the island swim. Look for the start at Higgs Beach and check the event page for your distance.",
+    "es": "Las pruebas cortas salen después de la vuelta a la isla. Busca la salida en Higgs Beach y consulta los detalles de tu distancia.",
+    "url": "https://swimaroundkeywest.org/event-details-open-water/",
+    "group": "races"
+  },
+  {
+    "name": "Maritime Heritage Trail",
+    "place": "Biscayne National Park",
+    "date": null,
+    "en": "Six mapped shipwrecks, all reached by boat. The park distinguishes sites for snorkeling from those best explored with scuba gear.",
+    "es": "Seis naufragios cartografiados con acceso en embarcación. El parque distingue los sitios para esnórquel de los que recomienda para buceo con tanque.",
+    "url": "https://www.nps.gov/bisc/learn/historyculture/maritime-heritage-trail.htm",
+    "group": "dives"
+  },
+  {
+    "name": "Mandalay",
+    "place": "Long Reef · Biscayne National Park",
+    "date": null,
+    "en": "A schooner wreck in shallow water. The park’s photographs show how the ship looked before it ran aground and what remains today.",
+    "es": "Una goleta naufragada en aguas poco profundas. El parque documenta la historia del barco y los restos que se conservan.",
+    "url": "https://www.nps.gov/bisc/learn/historyculture/mandalay.htm",
+    "group": "dives"
+  },
+  {
+    "name": "Team Hammerheads",
+    "place": "Tri Beach · Key Biscayne",
+    "date": null,
+    "en": "The club usually meets on Tuesdays, Thursdays and Saturdays. Members receive the weekly schedule. Ask about guest access first.",
+    "es": "El club suele reunirse los martes, jueves y sábados. Sus miembros reciben el horario semanal. Pregunta si puedes asistir como invitado.",
+    "url": "https://www.teamhammerheads.com/",
+    "group": "clubs"
+  },
+  {
+    "name": "The Miami Tri Club",
+    "place": "Key Biscayne",
+    "date": null,
+    "en": "The club lists a Saturday swim from 7 to 8 a.m. Confirm the meeting point and participation requirements with the club.",
+    "es": "El club anuncia una sesión los sábados de 7 a 8 de la mañana. Confirma el punto de encuentro y los requisitos con el club.",
+    "url": "https://www.themiamitriclub.com/group-workouts",
+    "group": "clubs"
+  },
+  {
+    "name": "John Pennekamp Coral Reef State Park",
+    "place": "Key Largo",
+    "date": null,
+    "en": "Visiting with people who prefer to stay dry? The park offers glass-bottom boat trips as well as snorkeling and scuba excursions. Check departures with the operator.",
+    "es": "¿Viajas con alguien que prefiere quedarse a bordo? El parque ofrece paseos en barcos con fondo de cristal, además de esnórquel y buceo. Confirma la salida con el operador.",
+    "url": "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park/experiences-amenities",
+    "group": "dives"
+  },
+  {
+    "name": "Swim for Alligator Lighthouse",
+    "place": "Islamorada · Amara Cay Resort",
+    "date": "2027-09-11",
+    "en": "An eight-mile swim in the Florida Keys. Review the event’s support requirements and check-in schedule before making travel plans.",
+    "es": "Una travesía de ocho millas en los Cayos de Florida. Revisa los requisitos de apoyo y el horario de acreditación antes de viajar.",
+    "url": "https://saltsportssociety.squarespace.com/swim-for-alligator-lighthouse",
+    "group": "races"
+  }
+]

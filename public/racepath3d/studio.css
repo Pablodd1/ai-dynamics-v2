@@ -52,3 +52,5 @@ header nav a[aria-current]{color:var(--accent);border-color:currentColor}
 .director-actions{margin-bottom:24px}
 .companies a:first-child .mark{background:#102334}
 @media(max-width:460px){.director-actions button{width:100%}}
+
+.guide-links{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin:0 0 25px;font-size:16px}.guide-links a:last-child{color:white;background:#095859;padding:10px 16px;border-radius:9px;text-decoration:none}.guide-links a:hover{text-decoration:underline}
