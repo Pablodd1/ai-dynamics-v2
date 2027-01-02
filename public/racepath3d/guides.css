@@ -38,3 +38,29 @@ main{padding:20px 0}.watch,.entry{display:flex;flex-direction:column;align-items
 video{max-width:min(100%,32svh);margin:auto;max-height:57svh}.entry .source,.source{margin:0}.jump{gap:10px 20px;font-size:15px}.water{background-position:60% center}.water p{font-size:16px}.watch h1{font-size:32px}}
 @media(max-width:385px){.logo{font-size:17px;gap:5px}nav{gap:10px;font-size:13px}.switch{padding:7px}.water{padding:20px}}
 @media(max-width:720px){nav{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:6px}.switch,nav a:nth-child(3){justify-self:end}.logo{margin:0}.logo:after{display:none}}
+
+.reef-card{display:flex;align-items:center;gap:clamp(15px,4vw,42px);margin:24px 0;overflow:hidden;border-radius:16px;background:#102831;color:#fff;text-decoration:none}
+.reef-card img{width:clamp(100px,25%,225px);height:184px;object-fit:cover;object-position:center}
+.reef-card span{padding:14px 14px 14px 0;font-size:15px}
+.reef-card small{color:#71f6d7}.reef-card b{display:block;font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;line-height:1.07;margin:8px 0 12px}
+.reef-watch video{max-height:86svh}
+.reef-watch video::cue{font-size:16px;color:#fff;background:#031b24eb}
+.reef-jumps,.reef-profile ul,.reef-profile label{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.reef-jumps button{border:1px solid #b4c0bf;color:#102831;padding:10px 12px;border-radius:10px;background:#fff;font:700 14px/1.5 system-ui;min-height:44px;cursor:pointer}
+.reef-jumps button:hover{background:#ffda60}
+.reef-profile{margin-top:16px;background:#102831;color:#fff;padding:18px;border-radius:16px;font-size:14px}
+.reef-profile label{justify-content:space-between;font-weight:bold;font-size:17px}
+.reef-profile output{color:#71f6d7;font-variant-numeric:tabular-nums}
+.reef-profile svg,.reef-profile input{display:block;width:100%;margin:6px 0 0;accent-color:#71f6d7}
+.reef-profile input{height:32px;cursor:ew-resize;margin:0}
+.reef-profile ul{list-style:none;padding:0;gap:6px 15px;margin:12px 0 0;font-weight:600}
+.reef-profile li:first-child{color:#71f6d7}.reef-profile li:nth-child(2){color:#ffcf63}
+@media(max-width:720px){.reef-watch video{max-width:min(100%,35svh);max-height:62svh}.reef-watch section{width:100%}.reef-watch .reef-jumps button{padding:8px;font-size:13px}.reef-profile{padding:14px}.reef-card small{font-size:12px}}
+@media(max-width:720px){
+ .reef-watch{gap:10px}
+ .reef-watch section{display:flex;flex-direction:column}
+ .reef-watch .reef-jumps{order:-2;justify-content:center}
+ .reef-watch .reef-profile{order:-1;margin:10px 0 24px}
+ .reef-watch .by,.reef-watch p{margin:5px 0}
+ .reef-watch video{max-height:56svh;max-width:min(100%,31.5svh)}
+}

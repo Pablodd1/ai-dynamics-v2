@@ -221,6 +221,7 @@ if(es){
  guideNav[0].textContent='Videos por distancia'
  guideNav[1].textContent='Aguas abiertas y buceo ↗'
  if(guideNav[2])guideNav[2].textContent="Leyenda del recorrido ↗"
+ if(guideNav[3])guideNav[3].textContent="Buceo en 3D ↗"
  guideNav.forEach(a=>a.href=a.href.replace('/en/','/es/'))
 }
 function show(x){

@@ -44,9 +44,41 @@ for(const lang of ['en','es']){
  const legend=t('Course legend by sport','Leyenda del recorrido por deporte')
  const description=t('Read the dots, route colors and elevation in a Race Preview film. Check landmarks, turns, buoys and lap counts by sport.', 'Interpreta los puntos, colores y elevaciones de un video de Race Preview. Verifica referencias, giros, boyas y vueltas por deporte.')
  page('legend',legend,description,'basin.jpg',CourseKey.guide(es),{'@type':'WebPage',name:legend,description,author,inLanguage:lang})
+ const reefKey='eastern-dry-rocks'
+ const reefTitle=t('Eastern Dry Rocks in 3D · Key West','Eastern Dry Rocks en 3D · Cayo Hueso')
+ const reefDesc=t('Watch a 51-second reconstruction of the reef off Key West. Find a coral ridge and a sand channel, then follow a 33.3 m section of the seafloor surveyed in May 2021.','Explora en 51 segundos el arrecife frente a Cayo Hueso. Localiza una cresta y un canal de arena y recorre un perfil del fondo de 33,3 m medido en mayo de 2021.')
+ const [uploaded,runtime]=dates[reefKey]
+ const profile=json(reefKey)
+ if(profile.length!==501||!profile.every(Number.isFinite)||!['.mp4','.jpg','.en.vtt','.es.vtt'].every(ext=>exists(out+'/'+reefKey+ext)))throw Error('Incomplete reef study')
+ const reefFile=base+'/'+reefKey, reefURL=host+url(reefKey)
+ const usgs='https://doi.org/10.5066/P93RIIG9',noaa='https://floridakeys.noaa.gov/zones/spas/eastern.html'
+ const underwater=t('Underwater in 3D','Bajo el agua en 3D')
+ const reefCard=`<a class="reef-card" href="${url(reefKey)}"><img src="${reefFile}.jpg" alt="" width="165" height="190"><span><small>${underwater} · 51 s</small><b>Eastern Dry Rocks</b>${t('Key West · Watch the reef film','Cayo Hueso · Ver el arrecife')} →</span></a>`
+ const transcript=get(reefKey+'.'+lang+'.vtt').split('\n').map(s=>s.trim()).filter(s=>s&&!s.includes('-->')&&s!=='WEBVTT').join(' ')
+ page(reefKey,reefTitle,reefDesc,reefKey+'.jpg',`<article class="watch reef-watch">
+ <video controls playsinline preload="metadata" aria-label="${reefTitle}" poster="${reefFile}.jpg" src="${reefFile}.mp4"><track kind="subtitles" srclang="es" src="${reefFile}.es.vtt" label="Español"${es?' default':''}></video>
+ <section><small>${underwater} / ${t('Key West','Cayo Hueso')}</small>
+ <h1>Eastern Dry Rocks</h1><p class="by">51 s · ${t('Scuba · May 2021 survey','Buceo · Estudio de mayo de 2021')}</p>
+ <p>${t('Can you spot the fingers of the reef? Follow the raised ridges to see where sand collects between them.','¿Distingues los dedos del arrecife? Sigue las crestas y fíjate dónde se acumula la arena entre ellas.')}</p>
+ <div class="reef-jumps">${[[0,t('Start','Inicio')],[20.5,t('Ridge','Cresta')],[24,t('Sand','Arena')],[27.55,t('Profile','Perfil')]].map(([sec,label])=>`<button type="button" data-chapter="${sec}">0:${String(Math.ceil(sec)).padStart(2,'0')} ${label}</button>`).join('')}</div>
+ <div class="reef-profile" data-section='${JSON.stringify(profile)}'>
+ <label for="sectionPoint">${t('Explore the profile','Explora el perfil')} <output for="sectionPoint" aria-live="off">≈ −${(profile[0]/1000).toFixed(1)} m</output></label>
+ <svg viewBox="0 0 520 105" aria-hidden="true"><polyline points="${profile.map((h,i)=>[10+i,((h-3000)*.022+10).toFixed(1)].join(',')).join(' ')}" stroke="#71f6d7" stroke-width="2.8" fill="none"/><line x1="10" x2="10" y1="4" y2="102" stroke="white"/><circle cx="10" cy="${(profile[0]-3000)*.022+10}" r="6.5" fill="white" stroke="#102831" stroke-width="2"/></svg>
+ <input id="sectionPoint" type="range" min="0" max="500" value="0" aria-describedby="datum">
+ <div id="datum">${t('Drag to pause and explore 33.3 m of reef. Elevation uses a fixed reference (NAVD 88).','Desliza para pausar y explorar 33,3 m de arrecife. La elevación usa una referencia fija (NAVD 88).')}</div>
+ <ul><li>○ ${t('Ridge','Cresta')}</li><li>◆ ${t('Sand','Arena')}</li><li>● ${t('Profile point','Punto del perfil')}</li></ul></div>
+ <p class="fine">${t('NOAA gives 5–35 ft (1.5–10.7 m) for the whole preservation area. The graph shows surveyed elevation. Never use this film for navigation or dive planning.','La NOAA indica entre 5 y 35 pies (1,5–10,7 m) para toda la zona protegida. El gráfico indica elevaciones del estudio. Nunca uses el video para navegar ni planificar inmersiones.')}</p>
+ </section></article>
+ <details><summary>${t('How we made the film','Cómo hicimos el video')}</summary>
+ <p>${t('We built the terrain from the USGS elevation model and underwater photo mosaic for tile C_2. The profile smooths 501 measured samples. The camera, water effects, AI narration and sound are simulated. Steep sides and hidden overhangs have limited detail. The reef may have changed since 2021.','Reconstruimos el relieve con el modelo de elevación y el mosaico de fotos submarinas del USGS, sector C_2. El perfil suaviza 501 mediciones. La cámara, la iluminación y el sonido son simulados. La narración usa IA. Las paredes verticales y salientes tienen detalle limitado. El arrecife puede haber cambiado desde 2021.')}</p></details>
+ <details><summary>${t('Read the narration','Leer la narración')}</summary><p>${esc(transcript)}</p></details>
+ <p>${t('Survey by Hatcher and colleagues, USGS. Area depths from NOAA. Independent visualization by Jasmel Acosta.','Estudio de Hatcher y colaboradores, USGS. Profundidades de la zona según la NOAA. Visualización independiente de Jasmel Acosta.')}</p>
+ <div class="jump"><a class="source" href="${usgs}">USGS · ${t('Survey','Estudio')} ↗</a><a class="source" href="${noaa}">NOAA · ${t('Site details','Ficha del arrecife')} ↗</a><a href="${url('water')}#dives">${sea} →</a></div>
+ <script defer src="${base}/reef.js"></script>`,{'@type':'VideoObject',name:reefTitle,description:reefDesc,author,mainEntityOfPage:reefURL,inLanguage:'en',subtitleLanguage:['en','es'],thumbnailUrl:host+reefFile+'.jpg',contentUrl:host+reefFile+'.mp4',uploadDate:uploaded,duration:'PT'+runtime+'S',citation:[usgs,noaa]})
+ videos.push(`<url><loc>${reefURL}</loc><video:video><video:thumbnail_loc>${host+reefFile}.jpg</video:thumbnail_loc><video:title>${esc(reefTitle)}</video:title><video:description>${esc(reefDesc)}</video:description><video:content_loc>${host+reefFile}.mp4</video:content_loc><video:publication_date>${uploaded}</video:publication_date></video:video></url>`)
  const directory=t('Florida race videos by course and distance','Videos de carreras en Florida por recorrido y distancia')
  page('films',directory,t('Watch independent 3D course previews with local landmarks, turnarounds and race sources.','Explora recorridos en 3D con puntos de referencia, giros y fuentes de cada carrera.'),courses[0].slug+'-tile.webp',
- `<small>Florida · ${courses.length} ${t('films','videos')}</small><h1>${directory}</h1><p>${t('Choose the year and distance you plan to race. Past editions show the course used for that preview.','Elige el año y la distancia de tu carrera. Las ediciones anteriores muestran el recorrido de esa edición.')}</p><a href="${hub}#library">${t('Filter by sport or organizer','Filtrar por deporte u organizador')} →</a><p><a href="${url('legend')}">${legend} →</a></p>${grid(courses)}`,
+ `<small>Florida · ${courses.length} ${t('films','videos')}</small><h1>${directory}</h1><p>${t('Choose the year and distance you plan to race. Past editions show the course used for that preview.','Elige el año y la distancia de tu carrera. Las ediciones anteriores muestran el recorrido de esa edición.')}</p><a href="${hub}#library">${t('Filter by sport or organizer','Filtrar por deporte u organizador')} →</a><p><a href="${url('legend')}">${legend} →</a></p>${grid(courses)}${reefCard}`,
  {'@type':'ItemList',name:directory,itemListElement:courses.map((x,i)=>({'@type':'ListItem',position:i+1,url:host+url(slug(x)),name:name(x)}))})
  for(const x of courses){
  const k=slug(x),asset=x.slug==='trimiami'?'olympic-'+lang:x.slug
@@ -71,12 +103,12 @@ for(const lang of ['en','es']){
  const groups={races:t('Open-water races','Travesías en aguas abiertas'),clubs:t('Weekly group swims','Entrenamientos semanales'),dives:t('Scuba & snorkeling','Buceo y esnórquel')}
  const intro=t('Find a Florida swim race, join a local group or plan a visit to a shipwreck or reef.','Encuentra una travesía en Florida, un grupo local o un sitio para explorar naufragios y arrecifes.')
  page('water',sea+' · Florida',intro,'basin.jpg',`<div class="water"><small>${t('South Florida','Sur de Florida')} / 2027</small><h1>${sea}</h1><p>${intro}</p><span>Miami Marine Stadium · USDA NAIP 2025</span></div>
- <div class="jump"><a href="${url('legend')}#swim">${legend} ↗</a>${Object.entries(groups).map(([g,v])=>`<a href="#${g}">${v} ↓</a>`).join('')}</div>
+ ${reefCard}<div class="jump"><a href="${url('legend')}#swim">${legend} ↗</a>${Object.entries(groups).map(([g,v])=>`<a href="#${g}">${v} ↓</a>`).join('')}</div>
  <p class="fine">${t('Sources checked January 2, 2027. Confirm dates, access and conditions with the organizer or operator. This guide is for trip planning only. Never use it for navigation or dive planning.','Fuentes consultadas el 2 de enero de 2027. Confirma las fechas, el acceso y las condiciones con el organizador u operador. Esta guía de visitas no sirve para navegar ni para planificar inmersiones.')}</p>
  ${Object.entries(groups).map(([g,v])=>`<section id="${g}"><h2>${v}</h2>${water.filter(a=>a.group===g).map(a=>`<article class="entry"><div><small>${a.date?date(a.date):esc(a.place)}</small><h3>${esc(a.name)}</h3>${a.date?esc(a.place):''}</div><p>${esc(a[lang])}</p><a class="source" href="${a.url}">${t('Visit site','Ver sitio')} ↗</a></article>`).join('')}</section>`).join('')}
  <h2>${t('Watch a swim preview','Explora un tramo de natación')}</h2>${grid(courses.filter(x=>['girlzswim','nonaswim'].includes(x.slug)))}
  <a class="action" href="${hub}#directors">${t('Ask about a venue preview','Consultar sobre una vista de la sede')} →</a>`,
- {'@type':'CollectionPage',name:sea,description:intro,author,citation:water.map(a=>a.url),inLanguage:lang})
+ {'@type':'CollectionPage',name:sea,description:intro,author,hasPart:{"@type":"WebPage",url:reefURL,name:reefTitle},citation:water.map(a=>a.url),inLanguage:lang})
 }
 const append=(file,s)=>write('dist/'+file,read('public/'+file,'utf8').trimEnd()+'\n'+s+'\n')
 const videoMap=root+'/videos.xml'
@@ -85,5 +117,5 @@ const original=read('public/sitemap.xml','utf8')
 if(!original.includes('</urlset>'))throw Error('Missing sitemap root')
 write('dist/sitemap.xml',original.replace('</urlset>',[...pages].map(loc=>'<url><loc>'+loc+'</loc></url>').join('\n')+'\n</urlset>'))
 append('robots.txt','Sitemap: '+videoMap)
-append('llms.txt','\n## Race Preview · Independent course films by Jasmel Acosta\n'+['en','es'].map(l=>'- [Florida course films ('+l+')]('+host+path(l,'films')+')\n- [Open water and diving ('+l+')]('+host+path(l,'water')+')').join('\n'))
+append('llms.txt','\n## Race Preview · Independent course films by Jasmel Acosta\n'+['en','es'].map(l=>'- [Florida course films ('+l+')]('+host+path(l,'films')+')\n- [Open water and diving ('+l+')]('+host+path(l,'water')+')\n- [Eastern Dry Rocks 3D ('+l+')]('+host+path(l,'eastern-dry-rocks')+')').join('\n'))
 console.log(pages.size,'Race Preview pages including home,',videos.length,'video entries')
