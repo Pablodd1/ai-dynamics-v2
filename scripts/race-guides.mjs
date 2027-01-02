@@ -8,6 +8,7 @@ const dates=json('race-film-dates'),water=json('race-water')
 const courses=JSON.parse(get('courses.js').replace(/^const courses\s*=\s*/,'').trim().replace(/;$/,''))
 // Reuse the public language dictionary, without executing the browser UI.
 const {spanish,esNotes}=runInNewContext(get('lang.js').split('const langParam')[0]+'\n;({spanish,esNotes})',{}, {timeout:1000})
+const CourseKey=runInNewContext(get('legend.js')+'\n;CourseKey',{}, {timeout:1000})
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const path=(lang,key)=>base+'/'+lang+'/'+key+'.html'
 const title=x=>x.event+' '+x.race+' '+(x.year||2027)
@@ -30,7 +31,7 @@ for(const lang of ['en','es']){
  <title>${esc(h)} | Race Preview</title><meta name="description" content="${esc(desc)}">
  <link rel="canonical" href="${canonical}">${['en','es'].map(l=>`<link rel="alternate" hreflang="${l}" href="${host+path(l,k)}">`).join('')}
  <meta name="robots" content="max-image-preview:large,max-video-preview:-1"><meta property="og:title" content="${esc(h)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${root+'/'+img}"><meta property="og:type" content="${schema['@type']==='VideoObject'?'video.other':'website'}"><meta name="twitter:card" content="summary_large_image">
- <link rel="icon" href="${base}/racepreview.png"><link rel="stylesheet" href="${base}/guides.css">${data(schema)}
+ <link rel="icon" href="${base}/racepreview.png"><link rel="stylesheet" href="${base}/guides.css"><link rel="stylesheet" href="${base}/legend.css">${data(schema)}
  <script defer src="${base}/guide-events.js"></script></head><body data-guide="${k}">
  <header><nav><a class="logo" href="${hub}#home"><img width="34" height="34" alt="" src="${base}/racepreview.png">Race Preview</a><a href="${url('films')}">${films}</a><a href="${url('water')}">${sea}</a><a class="switch" lang="${t('es','en')}" href="${path(t('es','en'),k)}">${t('Español','English')}</a></nav></header>
  <main>${body}</main><footer><b>Race Preview · Jasmel Acosta</b><a href="${hub}#directors">${t('Race directors','Organizadores')}</a><a href="${hub}#training">${t('Coaching','Entrenamiento')}</a><a href="${base}/privacy.html?lang=${lang}">${t('Privacy & corrections','Privacidad y correcciones')}</a></footer></body></html>`
@@ -40,9 +41,12 @@ for(const lang of ['en','es']){
  }
  const card=x=>`<a class="card" href="${url(slug(x))}"><img loading="lazy" width="180" height="168" src="${base}/${x.slug}-tile.webp" alt=""><span><b>${esc(name(x))}</b>${esc(x.city)}</span></a>`
  const grid=list=>'<div class="grid">'+list.map(card).join('')+'</div>'
+ const legend=t('Course legend by sport','Leyenda del recorrido por deporte')
+ const description=t('Read the dots, route colors and elevation in a Race Preview film. Check landmarks, turns, buoys and lap counts by sport.', 'Interpreta los puntos, colores y elevaciones de un video de Race Preview. Verifica referencias, giros, boyas y vueltas por deporte.')
+ page('legend',legend,description,'basin.jpg',CourseKey.guide(es),{'@type':'WebPage',name:legend,description,author,inLanguage:lang})
  const directory=t('Florida race videos by course and distance','Videos de carreras en Florida por recorrido y distancia')
  page('films',directory,t('Watch independent 3D course previews with local landmarks, turnarounds and race sources.','Explora recorridos en 3D con puntos de referencia, giros y fuentes de cada carrera.'),courses[0].slug+'-tile.webp',
- `<small>Florida · ${courses.length} ${t('films','videos')}</small><h1>${directory}</h1><p>${t('Choose the year and distance you plan to race. Past editions show the course used for that preview.','Elige el año y la distancia de tu carrera. Las ediciones anteriores muestran el recorrido de esa edición.')}</p><a href="${hub}#library">${t('Filter by sport or organizer','Filtrar por deporte u organizador')} →</a>${grid(courses)}`,
+ `<small>Florida · ${courses.length} ${t('films','videos')}</small><h1>${directory}</h1><p>${t('Choose the year and distance you plan to race. Past editions show the course used for that preview.','Elige el año y la distancia de tu carrera. Las ediciones anteriores muestran el recorrido de esa edición.')}</p><a href="${hub}#library">${t('Filter by sport or organizer','Filtrar por deporte u organizador')} →</a><p><a href="${url('legend')}">${legend} →</a></p>${grid(courses)}`,
  {'@type':'ItemList',name:directory,itemListElement:courses.map((x,i)=>({'@type':'ListItem',position:i+1,url:host+url(slug(x)),name:name(x)}))})
  for(const x of courses){
  const k=slug(x),asset=x.slug==='trimiami'?'olympic-'+lang:x.slug
@@ -60,14 +64,14 @@ for(const lang of ['en','es']){
  const more=x.elevation?t('The interactive view shows estimated elevation along the route.','La vista interactiva muestra la elevación estimada a lo largo del recorrido.'):''
  page(k,h,note,poster,`<article class="watch"><video controls playsinline preload="none" aria-label="${esc(h)}" poster="${base+'/'+poster}" src="${base}/${asset}.mp4">${tracks.map(l=>`<track kind="subtitles" srclang="${l}" label="${l==='en'?'English':'Español'}" src="${base}/${x.slug}.${l}.vtt" ${lang===l?'default':''}>`).join('')}</video>
  <section><small>${esc(x.city)}</small><h1>${esc(name(x))}</h1><p class="by">${esc(x.org)} · ${seconds} s · 3D</p><p>${esc(note)}</p><p>${more}</p>
- <a class="action" href="${hub}#${x.slug}">${t('Explore the course','Explorar el recorrido')} →</a> <a class="source" href="${esc(x.source)}">${t('Course source','Fuente del recorrido')} ↗</a>${detail}
+ <a class="action" href="${hub}#${x.slug}">${t('Explore the course','Explorar el recorrido')} →</a> <a class="source" href="${esc(x.source)}">${t('Course source','Fuente del recorrido')} ↗</a>${CourseKey.render(x,es)}${detail}
  <p class="fine">${info}</p></section></article><h2>${t('More courses','Más recorridos')}</h2>${grid(related)}`,stamp?video:{'@type':'WebPage',name:h,description:note,author})
  if(stamp)videos.push(`<url><loc>${host+url(k)}</loc><video:video><video:thumbnail_loc>${video.thumbnailUrl}</video:thumbnail_loc><video:title>${esc(h.slice(0,100))}</video:title><video:description>${esc(note)}</video:description><video:content_loc>${film}</video:content_loc><video:publication_date>${stamp}</video:publication_date></video:video></url>`)
  }
  const groups={races:t('Open-water races','Travesías en aguas abiertas'),clubs:t('Weekly group swims','Entrenamientos semanales'),dives:t('Scuba & snorkeling','Buceo y esnórquel')}
  const intro=t('Find a Florida swim race, join a local group or plan a visit to a shipwreck or reef.','Encuentra una travesía en Florida, un grupo local o un sitio para explorar naufragios y arrecifes.')
  page('water',sea+' · Florida',intro,'basin.jpg',`<div class="water"><small>${t('South Florida','Sur de Florida')} / 2027</small><h1>${sea}</h1><p>${intro}</p><span>Miami Marine Stadium · USDA NAIP 2025</span></div>
- <div class="jump">${Object.entries(groups).map(([g,v])=>`<a href="#${g}">${v} ↓</a>`).join('')}</div>
+ <div class="jump"><a href="${url('legend')}#swim">${legend} ↗</a>${Object.entries(groups).map(([g,v])=>`<a href="#${g}">${v} ↓</a>`).join('')}</div>
  <p class="fine">${t('Sources checked January 2, 2027. Confirm dates, access and conditions with the organizer or operator. This guide is for trip planning only. Never use it for navigation or dive planning.','Fuentes consultadas el 2 de enero de 2027. Confirma las fechas, el acceso y las condiciones con el organizador u operador. Esta guía de visitas no sirve para navegar ni para planificar inmersiones.')}</p>
  ${Object.entries(groups).map(([g,v])=>`<section id="${g}"><h2>${v}</h2>${water.filter(a=>a.group===g).map(a=>`<article class="entry"><div><small>${a.date?date(a.date):esc(a.place)}</small><h3>${esc(a.name)}</h3>${a.date?esc(a.place):''}</div><p>${esc(a[lang])}</p><a class="source" href="${a.url}">${t('Visit site','Ver sitio')} ↗</a></article>`).join('')}</section>`).join('')}
  <h2>${t('Watch a swim preview','Explora un tramo de natación')}</h2>${grid(courses.filter(x=>['girlzswim','nonaswim'].includes(x.slug)))}

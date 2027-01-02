@@ -93,6 +93,7 @@ file.onchange=async()=>{
  }catch{file.value='';custom=null;sel.querySelector('[value=own]')?.remove();sel.value='1';sel.onchange();q('fileReport').textContent=t('Choose a valid single-segment GPX or send a map link below.','Elige un GPX válido de un solo tramo o envía el enlace del mapa.')}
  finally{file.disabled=false;q('submitCourse').disabled=busy}
 }
+if(typeof CourseKey!=='undefined') CourseKey.brief(form,es)
 form.onsubmit=async e=>{
  e.preventDefault();if(busy)return
  const data=Object.fromEntries(new FormData(form));data.started=started;data.track=sel.value==='own'?custom:[]

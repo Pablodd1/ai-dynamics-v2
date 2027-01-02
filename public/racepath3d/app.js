@@ -67,7 +67,18 @@ function courseNote(x){
 }
 function btn(name,fn){let b=document.createElement('button');b.textContent=T(name);b.onclick=fn;return b}
 function play(t=0){if(!$('film').open)$('film').showModal();vid.currentTime=t;vid.play().catch(()=>{})}
-$('film').onclose=()=>vid.pause()
+function toggleFilmKey(open){
+ if(!$('playerKey'))return
+ if(open)vid.pause()
+ $('playerKey').hidden=!open
+ $('showKey').setAttribute('aria-expanded',String(open))
+}
+if($('showKey')){
+ $('showKey').textContent=tr('Legend','Leyenda')
+ $('showKey').onclick=()=>toggleFilmKey($('playerKey').hidden)
+ vid.addEventListener('play',()=>toggleFilmKey(false))
+}
+$('film').onclose=()=>{vid.pause();toggleFilmKey(false)}
 $('watch').onclick=$('play').onclick=()=>play()
 $('train').onclick=()=>location.hash='training'
 $('print').onclick=()=>{let d=$('prep'),was=d.open;d.open=true;window.print();d.open=was}
@@ -209,6 +220,7 @@ const guideNav=document.querySelectorAll('.guide-links a')
 if(es){
  guideNav[0].textContent='Videos por distancia'
  guideNav[1].textContent='Aguas abiertas y buceo ↗'
+ if(guideNav[2])guideNav[2].textContent="Leyenda del recorrido ↗"
  guideNav.forEach(a=>a.href=a.href.replace('/en/','/es/'))
 }
 function show(x){
@@ -216,6 +228,15 @@ function show(x){
  $('guideLink').href='/racepath3d/'+(es?'es':'en')+'/'+slug+'.html'
  $('guideLink').textContent=tr('Film page ↗','Página del video ↗')
  weather(x)
+ if(typeof CourseKey!=='undefined' && $('filmLegend')){
+  const key=CourseKey.render(x,es)
+  $('filmLegend').innerHTML=key
+  if($('playerKey')){
+   toggleFilmKey(false)
+   $('showKey').hidden=!key
+   $('playerKey').innerHTML=key
+  }
+ }
  active=x;showElevation(x);$('meta').textContent=T(x.sport)+' / '+x.org+' / '+(x.year||2027)
  $('title').innerHTML=x.event+'<span>'+T(x.race)+'</span>';$('venue').textContent=dateText(x)+(x.year?' · ':tr(', 2027 · ',' de 2027 · '))+x.city
  let keys=x.air?['Distance','Format','Event start']:x.sport==='Running'?['Distance','Format',x.slug==='keyhalf'?'Surface':x.landmarks?'Finish':x.year?'Venue':'Start']:x.sport==='Triathlon'?['Swim','Bike','Run']:['Run 1','Bike','Run 2']
